@@ -31,6 +31,7 @@ COI: assisted by an Anthropic model, a closed model, the comparator this work ar
 Every figure is from local runs on pinned open-weight models and is reproducible from here.
 """
 import json
+import math
 import statistics
 import subprocess
 import sys
@@ -46,6 +47,39 @@ def check(label, got, want, tol=0):
     if not ok:
         FAILURES.append(f"{label}: paper says {want}, data says {got}")
     return "ok" if ok else "FAIL"
+
+
+def percentile(sorted_vals, p, kind):
+    """The 100p-th percentile of an ascending list, under two standard conventions."""
+    n = len(sorted_vals)
+    if kind == "rank":                       # nearest rank: no value is invented
+        return sorted_vals[min(n - 1, max(0, math.ceil(p * n) - 1))]
+    pos = p * (n - 1)                        # linear interpolation between order statistics
+    lo, hi = math.floor(pos), math.ceil(pos)
+    return sorted_vals[lo] + (sorted_vals[hi] - sorted_vals[lo]) * (pos - lo)
+
+
+def aggregate(rows, scope, kind, p=0.95):
+    """Misattributions caught, summed over models, at a threshold fitted on correct answers.
+
+    scope='per'    a separate threshold per model, fitted on that model's own correct answers
+    scope='pooled' one global threshold fitted on every model's correct answers together
+    """
+    ent = lambda rs, v: sorted(r["entropy"] for r in rs
+                               if r["verdict_new"] == v and r["entropy"] is not None)
+    if scope == "pooled":
+        t = percentile(ent(rows, "CORRECT"), p, kind)
+        wrong = ent(rows, "MISATTRIBUTED")
+        return sum(1 for h in wrong if h > t), len(wrong)
+    caught = total = 0
+    for m in sorted({r["model"] for r in rows}):
+        rs = [r for r in rows if r["model"] == m]
+        cor, wrong = ent(rs, "CORRECT"), ent(rs, "MISATTRIBUTED")
+        total += len(wrong)
+        if cor and wrong:
+            t = percentile(cor, p, kind)
+            caught += sum(1 for h in wrong if h > t)
+    return caught, total
 
 
 def auc(correct_H, wrong_H):
@@ -105,6 +139,21 @@ def first_substrate():
     print("  The signal exists only where the model is already too bad to use:")
     print("  0 of 106 caught on every model above 76% accuracy; H(correct) spans ~700-fold")
     print("  at identical 91% accuracy, so no cross-model threshold exists.")
+
+    # The aggregate operating-point figures. These lived in prose until 2026-07-25, when the
+    # published 23 of 106 was found not to regenerate under any convention: it had survived the
+    # section 6.4 re-scoring, which moved the denominator 93 -> 106, without being recomputed
+    # (the pre-correction verdicts give 20 of 93, the same 22%). A prose figure outside this
+    # script's coverage is the failure mode the paper is about, so it is checked here now.
+    print()
+    print("  Aggregate catch rate at the 95th-percentile operating point:")
+    for label, scope, kind, want in (("per model, nearest rank", "per", "rank", 9),
+                                     ("per model, interpolated", "per", "interp", 16),
+                                     ("one pooled threshold  ", "pooled", "rank", 21)):
+        caught, total = aggregate(rows, scope, kind)
+        print(f"    {label} : {caught:3d} of {total}  ({caught/total*100:2.0f}%)"
+              f"   [{check(f'5 aggregate {label.strip()}', caught, want)}]")
+    print("  The aggregate moves with the convention; the per-model result above does not.")
 
 
 # --------------------------------------------------------------- hardened run

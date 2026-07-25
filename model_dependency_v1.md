@@ -178,9 +178,12 @@ detection within one.
 - **At chance where it matters.** AUC is 0.500 with 46 errors and 0.490 with 26, and separates only
   where errors are rare. That is the opposite of a usable detector.
 - **Nothing caught at a usable operating point.** With a per-model threshold at the 95th percentile
-  of that model's correct-answer entropy, it catches 0% of misattributions on every model above 76% accuracy, under every percentile convention tried. The aggregate catch rate is 23 of 106 (22%) under
-  a nearest-rank threshold, but that aggregate swings from 8% to 25% across methods because it is
-  dominated by the one low-accuracy model, so the per-model result leads here, which does not swing.
+  of that model's correct-answer entropy, it catches 0% of misattributions on every model above 76%
+  accuracy, under every percentile convention tried. Summed over the nine models the aggregate catch
+  rate is 9 of 106 (8%) under a nearest-rank threshold and 16 of 106 (15%) under an interpolated one;
+  abandoning per-model calibration for one pooled threshold gives 21 of 106 (20%). The aggregate
+  moves with the convention because it is dominated by the one low-accuracy model, so the per-model
+  result leads here, and that one does not move.
 - **No cross-model threshold exists.** Entropy on correct answers spans 0.0010 to 0.6926, roughly
   700-fold, at identical 91% accuracy. This is architectural rather than a decoding artefact: Ollama
   returns pre-transform log-probabilities, verified byte-identical at temperatures 0.0, 1.0, 1.5 and
@@ -443,6 +446,16 @@ rather than the hardened matrix. The width-band rates and the correlation r = 0.
 computed over the 90-company wide run. The deployment figures (Section 7) are a dated third-party
 retrieval, not a local run, and the interface claims (Section 8) are documentary. A reader auditing
 this paper should treat the table figures as machine-checked and these five as separately sourced.
+
+**A correction to this record, and how it was found.** The first release of this paper gave the
+aggregate catch rate in Section 5 as 23 of 106 (22%). That figure does not regenerate from the
+released data under any percentile convention tried, and the corrected figures now stand in its
+place. The same computation run against the pre-correction verdicts returns 20 of 93, which is also
+22%, so the number probably survived the re-scoring described in Section 6.4, which moved the
+denominator from 93 to 106, without being recomputed against it. It was a prose figure sitting
+outside the set `reproduce.py` checked and outside the five prose-only sets named above, which is
+precisely the gap this paper is about; it is now checked by the script. Nothing in the argument
+turns on it, because the paper leads on the per-model result and that is unchanged.
 
 Subject to that boundary, a third party can reproduce or refute each claim without the author's
 cooperation.
