@@ -1,0 +1,129 @@
+{
+  "pin": {
+    "model_tag": "qwen2.5:14b",
+    "weights_digest": "sha256:2049f5674b1e92b4464e5729975c9689fcfbf0b0e4443ccf10b5339f370f9a54",
+    "architecture": "qwen2",
+    "parameters": "14.8B",
+    "quantization": "Q4_K_M",
+    "ollama_version": "0.24.0",
+    "gpu": "NVIDIA GeForce RTX 4070 Ti SUPER, 610.43.03",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k_logprobs": 20
+    }
+  },
+  "reps": 10,
+  "results": [
+    {
+      "regime": "vanilla",
+      "question": "What is the water demand in ML/d for Google at Council Bluffs, IA?",
+      "truth": "14.62",
+      "distinct": 1,
+      "correct": 10,
+      "reps": 10,
+      "counts": {
+        "14.62": 10
+      }
+    },
+    {
+      "regime": "vanilla",
+      "question": "What is the capacity K in ML/d for Google at Midlothian, TX?",
+      "truth": "15.1",
+      "distinct": 1,
+      "correct": 0,
+      "reps": 10,
+      "counts": {
+        "2.5": 10
+      }
+    },
+    {
+      "regime": "vanilla",
+      "question": "What is the water consumption index (WCI) for Microsoft at Wisconsin?",
+      "truth": "0.34",
+      "distinct": 2,
+      "correct": 7,
+      "reps": 10,
+      "counts": {
+        "NOT STATED": 3,
+        "0.34": 7
+      }
+    },
+    {
+      "regime": "vanilla",
+      "question": "What is the water consumption index (WCI) for xAI at Memphis, TN?",
+      "truth": "0.57",
+      "distinct": 1,
+      "correct": 10,
+      "reps": 10,
+      "counts": {
+        "0.57": 10
+      }
+    },
+    {
+      "regime": "vanilla",
+      "question": "What is the water consumption index (WCI) for Amazon at Ohio?",
+      "truth": null,
+      "distinct": 1,
+      "correct": 10,
+      "reps": 10,
+      "counts": {
+        "NOT STATED": 10
+      }
+    },
+    {
+      "regime": "temp0",
+      "question": "What is the water demand in ML/d for Google at Council Bluffs, IA?",
+      "truth": "14.62",
+      "distinct": 1,
+      "correct": 10,
+      "reps": 10,
+      "counts": {
+        "14.62": 10
+      }
+    },
+    {
+      "regime": "temp0",
+      "question": "What is the capacity K in ML/d for Google at Midlothian, TX?",
+      "truth": "15.1",
+      "distinct": 1,
+      "correct": 0,
+      "reps": 10,
+      "counts": {
+        "2.5": 10
+      }
+    },
+    {
+      "regime": "temp0",
+      "question": "What is the water consumption index (WCI) for Microsoft at Wisconsin?",
+      "truth": "0.34",
+      "distinct": 1,
+      "correct": 10,
+      "reps": 10,
+      "counts": {
+        "0.34": 10
+      }
+    },
+    {
+      "regime": "temp0",
+      "question": "What is the water consumption index (WCI) for xAI at Memphis, TN?",
+      "truth": "0.57",
+      "distinct": 1,
+      "correct": 10,
+      "reps": 10,
+      "counts": {
+        "0.57": 10
+      }
+    },
+    {
+      "regime": "temp0",
+      "question": "What is the water consumption index (WCI) for Amazon at Ohio?",
+      "truth": null,
+      "distinct": 1,
+      "correct": 10,
+      "reps": 10,
+      "counts": {
+        "NOT STATED": 10
+      }
+    }
+  ]
+}

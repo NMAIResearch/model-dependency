@@ -1,0 +1,223 @@
+{
+  "gemma3:4b": {
+    "model_tag": "gemma3:4b",
+    "weights_digest": "sha256:aeda25e63ebd698fab8638ffb778e68bed908b960d39d0becc650fa981609d25",
+    "layers": {
+      "model": "sha256:aeda25e63ebd698fab8638ffb778e68bed908b960d39d0becc650fa981609d25",
+      "template": "sha256:e0a42594d802e5d31cdc786deb4823edb8adff66094d49de8fffe976d753e348",
+      "license": "sha256:dd084c7d92a3c1c14cc09ae77153b903fd2024b64a100a0cc8ec9316063d2dbc",
+      "params": "sha256:3116c52250752e00dd06b16382e952bd33c34fd79fc4fe3a5d2c77cf7de1b14b"
+    },
+    "stock": true,
+    "diverges_in": [],
+    "shipped_params": "{\"stop\":[\"\\u003cend_of_turn\\u003e\"],\"temperature\":1,\"top_k\":64,\"top_p\":0.95}",
+    "architecture": "gemma3",
+    "parameters": "4.3B",
+    "quantization": "Q4_K_M",
+    "ollama_version": "0.32.0",
+    "gpu": "NVIDIA GeForce RTX 4070 Ti SUPER, 610.43.03",
+    "env": {
+      "OLLAMA_ROOT": "/var/lib/ollama"
+    },
+    "top_k_logprobs": 20
+  },
+  "gemma3:12b": {
+    "model_tag": "gemma3:12b",
+    "weights_digest": "sha256:e8ad13eff07a78d89926e9e8b882317d082ef5bf9768ad7b50fcdbbcd63748de",
+    "layers": {
+      "model": "sha256:e8ad13eff07a78d89926e9e8b882317d082ef5bf9768ad7b50fcdbbcd63748de",
+      "template": "sha256:e0a42594d802e5d31cdc786deb4823edb8adff66094d49de8fffe976d753e348",
+      "license": "sha256:dd084c7d92a3c1c14cc09ae77153b903fd2024b64a100a0cc8ec9316063d2dbc",
+      "params": "sha256:3116c52250752e00dd06b16382e952bd33c34fd79fc4fe3a5d2c77cf7de1b14b"
+    },
+    "stock": true,
+    "diverges_in": [],
+    "shipped_params": "{\"stop\":[\"\\u003cend_of_turn\\u003e\"],\"temperature\":1,\"top_k\":64,\"top_p\":0.95}",
+    "architecture": "gemma3",
+    "parameters": "12.2B",
+    "quantization": "Q4_K_M",
+    "ollama_version": "0.32.0",
+    "gpu": "NVIDIA GeForce RTX 4070 Ti SUPER, 610.43.03",
+    "env": {
+      "OLLAMA_ROOT": "/var/lib/ollama"
+    },
+    "top_k_logprobs": 20
+  },
+  "gemma3:27b": {
+    "model_tag": "gemma3:27b",
+    "weights_digest": "sha256:e796792eba26c4d3b04b0ac5adb01a453dd9ec2dfd83b6c59cbf6fe5f30b0f68",
+    "layers": {
+      "model": "sha256:e796792eba26c4d3b04b0ac5adb01a453dd9ec2dfd83b6c59cbf6fe5f30b0f68",
+      "template": "sha256:e0a42594d802e5d31cdc786deb4823edb8adff66094d49de8fffe976d753e348",
+      "license": "sha256:dd084c7d92a3c1c14cc09ae77153b903fd2024b64a100a0cc8ec9316063d2dbc",
+      "params": "sha256:3116c52250752e00dd06b16382e952bd33c34fd79fc4fe3a5d2c77cf7de1b14b"
+    },
+    "stock": true,
+    "diverges_in": [],
+    "shipped_params": "{\"stop\":[\"\\u003cend_of_turn\\u003e\"],\"temperature\":1,\"top_k\":64,\"top_p\":0.95}",
+    "architecture": "gemma3",
+    "parameters": "27.4B",
+    "quantization": "Q4_K_M",
+    "ollama_version": "0.32.0",
+    "gpu": "NVIDIA GeForce RTX 4070 Ti SUPER, 610.43.03",
+    "env": {
+      "OLLAMA_ROOT": "/var/lib/ollama"
+    },
+    "top_k_logprobs": 20
+  },
+  "qwen3.6:27b": {
+    "model_tag": "qwen3.6:27b",
+    "weights_digest": "sha256:83c54730a5fea8a0958598c01617c1419c431e93b33bacf980b49a420c798926",
+    "layers": {
+      "model": "sha256:83c54730a5fea8a0958598c01617c1419c431e93b33bacf980b49a420c798926",
+      "license": "sha256:5f3a3c817e78f5b8a4ad2d2c458a3e4b2cce470d6c12642c4eeb12cb8a9bf51d",
+      "params": "sha256:86eff881e8d2c2b1caa3966ba775d007f76a693d8541d0973b1bd2aab4214a43"
+    },
+    "stock": true,
+    "diverges_in": [],
+    "shipped_params": "{\"min_p\":0,\"presence_penalty\":1.5,\"repeat_penalty\":1,\"temperature\":1,\"top_k\":20,\"top_p\":0.95}",
+    "architecture": "qwen35",
+    "parameters": "27.8B",
+    "quantization": "Q4_K_M",
+    "ollama_version": "0.32.0",
+    "gpu": "NVIDIA GeForce RTX 4070 Ti SUPER, 610.43.03",
+    "env": {
+      "OLLAMA_ROOT": "/var/lib/ollama"
+    },
+    "top_k_logprobs": 20
+  },
+  "llama3.2:3b": {
+    "model_tag": "llama3.2:3b",
+    "weights_digest": "sha256:dde5aa3fc5ffc17176b5e8bdc82f587b24b2678c6c66101bf7da77af9f7ccdff",
+    "layers": {
+      "model": "sha256:dde5aa3fc5ffc17176b5e8bdc82f587b24b2678c6c66101bf7da77af9f7ccdff",
+      "template": "sha256:966de95ca8a62200913e3f8bfbf84c8494536f1b94b49166851e76644e966396",
+      "license": "sha256:a70ff7e570d97baaf4e62ac6e6ad9975e04caa6d900d3742d37698494479e0cd",
+      "params": "sha256:56bb8bd477a519ffa694fc449c2413c6f0e1d3b1c88fa7e3c9d88d3ae49d4dcb"
+    },
+    "stock": true,
+    "diverges_in": [],
+    "shipped_params": "{\"stop\":[\"\\u003c|start_header_id|\\u003e\",\"\\u003c|end_header_id|\\u003e\",\"\\u003c|eot_id|\\u003e\"]}",
+    "architecture": "llama",
+    "parameters": "3.2B",
+    "quantization": "Q4_K_M",
+    "ollama_version": "0.32.0",
+    "gpu": "NVIDIA GeForce RTX 4070 Ti SUPER, 610.43.03",
+    "env": {
+      "OLLAMA_ROOT": "/var/lib/ollama"
+    },
+    "top_k_logprobs": 20
+  },
+  "qwen2.5:3b": {
+    "model_tag": "qwen2.5:3b",
+    "weights_digest": "sha256:5ee4f07cdb9beadbbb293e85803c569b01bd37ed059d2715faa7bb405f31caa6",
+    "layers": {
+      "model": "sha256:5ee4f07cdb9beadbbb293e85803c569b01bd37ed059d2715faa7bb405f31caa6",
+      "system": "sha256:66b9ea09bd5b7099cbb4fc820f31b575c0366fa439b08245566692c6784e281e",
+      "template": "sha256:eb4402837c7829a690fa845de4d7f3fd842c2adee476d5341da8a46ea9255175",
+      "license": "sha256:b5c0e5cf74cf51af1ecbc4af597cfcd13fd9925611838884a681070838a14a50"
+    },
+    "stock": true,
+    "diverges_in": [],
+    "shipped_params": null,
+    "architecture": "qwen2",
+    "parameters": "3.1B",
+    "quantization": "Q4_K_M",
+    "ollama_version": "0.32.0",
+    "gpu": "NVIDIA GeForce RTX 4070 Ti SUPER, 610.43.03",
+    "env": {
+      "OLLAMA_ROOT": "/var/lib/ollama"
+    },
+    "top_k_logprobs": 20
+  },
+  "qwen2.5:7b": {
+    "model_tag": "qwen2.5:7b",
+    "weights_digest": "sha256:2bada8a7450677000f678be90653b85d364de7db25eb5ea54136ada5f3933730",
+    "layers": {
+      "model": "sha256:2bada8a7450677000f678be90653b85d364de7db25eb5ea54136ada5f3933730",
+      "system": "sha256:66b9ea09bd5b7099cbb4fc820f31b575c0366fa439b08245566692c6784e281e",
+      "template": "sha256:eb4402837c7829a690fa845de4d7f3fd842c2adee476d5341da8a46ea9255175",
+      "license": "sha256:832dd9e00a68dd83b3c3fb9f5588dad7dcf337a0db50f7d9483f310cd292e92e"
+    },
+    "stock": true,
+    "diverges_in": [],
+    "shipped_params": null,
+    "architecture": "qwen2",
+    "parameters": "7.6B",
+    "quantization": "Q4_K_M",
+    "ollama_version": "0.32.0",
+    "gpu": "NVIDIA GeForce RTX 4070 Ti SUPER, 610.43.03",
+    "env": {
+      "OLLAMA_ROOT": "/var/lib/ollama"
+    },
+    "top_k_logprobs": 20
+  },
+  "qwen2.5:14b": {
+    "model_tag": "qwen2.5:14b",
+    "weights_digest": "sha256:2049f5674b1e92b4464e5729975c9689fcfbf0b0e4443ccf10b5339f370f9a54",
+    "layers": {
+      "model": "sha256:2049f5674b1e92b4464e5729975c9689fcfbf0b0e4443ccf10b5339f370f9a54",
+      "system": "sha256:66b9ea09bd5b7099cbb4fc820f31b575c0366fa439b08245566692c6784e281e",
+      "template": "sha256:eb4402837c7829a690fa845de4d7f3fd842c2adee476d5341da8a46ea9255175",
+      "license": "sha256:832dd9e00a68dd83b3c3fb9f5588dad7dcf337a0db50f7d9483f310cd292e92e",
+      "params": "sha256:db8fbfd0cb288a053f83ac9014ca9bac2558b1bbcd80b5c408a548e7acba8a24"
+    },
+    "stock": false,
+    "diverges_in": [
+      "params"
+    ],
+    "shipped_params": "{\"num_ctx\":32768}",
+    "architecture": "qwen2",
+    "parameters": "14.8B",
+    "quantization": "Q4_K_M",
+    "ollama_version": "0.32.0",
+    "gpu": "NVIDIA GeForce RTX 4070 Ti SUPER, 610.43.03",
+    "env": {
+      "OLLAMA_ROOT": "/var/lib/ollama"
+    },
+    "top_k_logprobs": 20
+  },
+  "mistral:7b": {
+    "model_tag": "mistral:7b",
+    "weights_digest": "sha256:f5074b1221da0f5a2910d33b642efa5b9eb58cfdddca1c79e16d7ad28aa2b31f",
+    "layers": {
+      "model": "sha256:f5074b1221da0f5a2910d33b642efa5b9eb58cfdddca1c79e16d7ad28aa2b31f",
+      "license": "sha256:43070e2d4e532684de521b885f385d0841030efa2b1a20bafb76133a5e1379c1",
+      "template": "sha256:1ff5b64b61b9a63146475a24f70d3ca2fd6fdeec44247987163479968896fc0b",
+      "params": "sha256:ed11eda7790d05b49395598a42b155812b17e263214292f7b87d15e14003d337"
+    },
+    "stock": true,
+    "diverges_in": [],
+    "shipped_params": "{\"stop\":[\"[INST]\",\"[/INST]\"]}",
+    "architecture": "llama",
+    "parameters": "7.2B",
+    "quantization": "Q4_K_M",
+    "ollama_version": "0.32.0",
+    "gpu": "NVIDIA GeForce RTX 4070 Ti SUPER, 610.43.03",
+    "env": {
+      "OLLAMA_ROOT": "/var/lib/ollama"
+    },
+    "top_k_logprobs": 20
+  },
+  "qwen3.6:27b-q8_0": {
+    "model_tag": "qwen3.6:27b-q8_0",
+    "weights_digest": "sha256:005f96c1e053bc16570f6a9e848847dcdd85b11d0e09e10e7865ce0316a17b5b",
+    "layers": {
+      "model": "sha256:005f96c1e053bc16570f6a9e848847dcdd85b11d0e09e10e7865ce0316a17b5b",
+      "license": "sha256:5f3a3c817e78f5b8a4ad2d2c458a3e4b2cce470d6c12642c4eeb12cb8a9bf51d",
+      "params": "sha256:86eff881e8d2c2b1caa3966ba775d007f76a693d8541d0973b1bd2aab4214a43"
+    },
+    "stock": true,
+    "diverges_in": [],
+    "shipped_params": "{\"min_p\":0,\"presence_penalty\":1.5,\"repeat_penalty\":1,\"temperature\":1,\"top_k\":20,\"top_p\":0.95}",
+    "architecture": "qwen35",
+    "parameters": "27.8B",
+    "quantization": "Q8_0",
+    "ollama_version": "0.32.0",
+    "gpu": "NVIDIA GeForce RTX 4070 Ti SUPER, 610.43.03",
+    "env": {
+      "OLLAMA_ROOT": "/var/lib/ollama"
+    },
+    "top_k_logprobs": 20
+  }
+}

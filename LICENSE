@@ -1,0 +1,29 @@
+Creative Commons Attribution 4.0 International (CC BY 4.0)
+
+SPDX-License-Identifier: CC-BY-4.0
+
+Copyright (c) 2026 NM AI Research (ORCID 0009-0003-4213-7769)
+
+This work, comprising the paper, its source, the analysis scripts and the released
+data files, is licensed under the Creative Commons Attribution 4.0 International
+License.
+
+You are free to share and adapt the material for any purpose, including
+commercially, provided you give appropriate credit, link to the license, and
+indicate if changes were made.
+
+Full legal code:  https://creativecommons.org/licenses/by/4.0/legalcode
+Human-readable summary:  https://creativecommons.org/licenses/by/4.0/
+
+Attribution for reuse:
+
+    NM AI Research (2026). The Model Is a Dependency: Testing the Audit Case
+    for Open Weights in Finance. Version 1.0. CC BY 4.0.
+    ORCID 0009-0003-4213-7769
+
+NOTE ON THIS FILE. This is the standard short-form notice plus the canonical
+links, not a hand-transcribed copy of the ~7,500-word legal code. The full text
+was deliberately not reproduced here by hand, because transcribing legal text
+from memory is the exact failure mode this paper documents. When this ships as a
+GitHub repository, use GitHub's license picker to insert the verbatim CC-BY-4.0
+text, which is authoritative and machine-verified.
