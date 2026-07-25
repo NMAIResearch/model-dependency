@@ -3,3 +3,6 @@ __pycache__/
 .DS_Store
 *.html
 *.pdf
+
+# the generated explorer is the published artefact, not a build leftover
+!index.html

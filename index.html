@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Does entropy catch the errors? An operating-point explorer</title>
+<meta name="description" content="Set the false-alarm budget yourself and watch token entropy fail to detect misattribution in numeric extraction from SEC filings. Interactive front-end to The Model Is a Dependency.">
+<style>
+  :root{
+    --navy:#1a365d; --slate:#4a5568; --body:#2d3748; --alt:#f7fafc;
+    --line:#e2e8f0; --accent:#2b6cb0; --good:#276749; --goodbg:#f0fff4;
+    --warn:#975a16; --warnbg:#fffaf0; --bad:#9b2c2c; --badbg:#fff5f5;
+    /* Data marks. The house navy is ink, not a fill: it fails the chroma floor and reads
+       gray as a mark. These two are the house accent and bad steps, and they pass the
+       categorical checks (CVD dE 20.2 deutan, normal-vision dE 25.7, both >= 3:1 on white). */
+    --mCorrect:#2b6cb0; --mError:#9b2c2c;
+  }
+  *{box-sizing:border-box}
+  body{font-family:Arial,Helvetica,sans-serif;color:var(--body);margin:0;
+    background:#fff;line-height:1.45;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1180px;margin:0 auto;padding:28px 22px 60px}
+  a{color:var(--accent)}
+  h1{color:var(--navy);font-size:26px;margin:0 0 4px}
+  h2{color:var(--navy);font-size:17px;margin:34px 0 2px}
+  .sub{color:var(--slate);font-size:14px;margin:0 0 2px;max-width:860px}
+  .stamp{color:var(--slate);font-size:12.5px;margin:6px 0 0}
+  .stamp a{text-decoration:none}
+  .note{color:var(--slate);font-size:13px;margin:4px 0 14px;max-width:860px}
+
+  .controls{display:flex;flex-wrap:wrap;gap:22px;align-items:flex-end;
+    background:var(--alt);border:1px solid var(--line);border-radius:8px;
+    padding:14px 18px;margin:20px 0 8px}
+  .ctl label{display:block;font-size:11.5px;text-transform:uppercase;letter-spacing:.6px;
+    color:var(--slate);font-weight:bold;margin-bottom:6px}
+  .ctl.grow{flex:1;min-width:240px}
+  .seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden;
+    background:#fff}
+  .seg button{border:0;background:#fff;color:var(--body);font:inherit;font-size:13px;
+    padding:6px 12px;cursor:pointer;border-right:1px solid var(--line)}
+  .seg button:last-child{border-right:0}
+  .seg button.on{background:var(--navy);color:#fff}
+  input[type=range]{width:100%;accent-color:var(--accent)}
+  .budget{font-size:22px;color:var(--navy);font-weight:bold;font-variant-numeric:tabular-nums}
+
+  .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;
+    margin:16px 0 6px}
+  .tile{border:1px solid var(--line);border-left:4px solid var(--navy);border-radius:8px;
+    padding:13px 16px}
+  .tile .k{font-size:11.5px;text-transform:uppercase;letter-spacing:.6px;color:var(--slate);
+    font-weight:bold}
+  .tile .v{font-size:27px;color:var(--navy);font-weight:bold;margin:3px 0 1px;
+    font-variant-numeric:tabular-nums;line-height:1.15}
+  .tile .d{font-size:12.5px;color:var(--slate)}
+  .tile.bad{border-left-color:var(--bad)} .tile.bad .v{color:var(--bad)}
+
+  table{border-collapse:collapse;width:100%;font-size:13.5px;margin-top:6px}
+  th,td{padding:7px 10px;text-align:right;border-bottom:1px solid var(--line);
+    font-variant-numeric:tabular-nums}
+  th{color:var(--navy);font-size:11.5px;text-transform:uppercase;letter-spacing:.5px;
+    text-align:right;border-bottom:2px solid var(--navy);white-space:nowrap}
+  th:first-child,td:first-child{text-align:left;font-variant-numeric:normal}
+  tbody tr:nth-child(even){background:var(--alt)}
+  .z{color:var(--bad);font-weight:bold}
+  .dim{color:var(--slate)}
+
+  .legend{display:flex;gap:20px;align-items:center;font-size:12.5px;color:var(--slate);
+    margin:14px 0 2px;flex-wrap:wrap}
+  .key{display:inline-flex;align-items:center;gap:7px}
+  .strips{border:1px solid var(--line);border-radius:8px;padding:12px 14px 6px;margin-top:8px}
+  .srow{display:flex;align-items:center;gap:10px;margin-bottom:1px}
+  .slab{width:112px;font-size:12px;color:var(--body);text-align:right;flex:none;
+    white-space:nowrap}
+  .sacc{width:38px;font-size:11.5px;color:var(--slate);text-align:right;flex:none;
+    font-variant-numeric:tabular-nums}
+  .strip{flex:1;min-width:0}
+  .axis{font-size:11px;fill:var(--slate)}
+  .grid{stroke:var(--line);stroke-width:1}
+
+  .matrix{border-collapse:separate;border-spacing:2px;font-size:12px;margin-top:8px;width:auto}
+  .matrix th{border:0;font-size:11px;letter-spacing:0;text-transform:none;color:var(--slate);
+    font-weight:normal;padding:2px 5px}
+  .matrix th.rowh{text-align:right;white-space:nowrap}
+  .matrix th.colh{writing-mode:vertical-rl;transform:rotate(180deg);height:88px;
+    text-align:left;padding:3px 2px}
+  .matrix td{border:0;border-radius:3px;padding:6px 4px;text-align:center;width:56px;
+    font-variant-numeric:tabular-nums;cursor:default}
+  .matrix td.diag{outline:2px solid var(--navy);outline-offset:-2px}
+
+  .tip{position:fixed;pointer-events:none;background:var(--navy);color:#fff;font-size:12px;
+    padding:6px 9px;border-radius:5px;opacity:0;transition:opacity .08s;z-index:9;
+    max-width:280px;line-height:1.35}
+  .foot{margin-top:34px;border-top:1px solid var(--line);padding-top:14px;
+    font-size:13px;color:var(--slate)}
+  .foot p{margin:0 0 9px;max-width:900px}
+  .foot b{color:var(--body)}
+  @media(max-width:700px){
+    .slab{width:82px;font-size:11px} .matrix th.colh{height:74px}
+    table{font-size:12.5px} th,td{padding:6px 6px}
+  }
+</style>
+</head>
+<body data-palette="#2b6cb0,#9b2c2c">
+<div class="wrap">
+
+  <p style="margin:0 0 10px;font-size:13px"><a href="https://nmairesearch.github.io/" style="text-decoration:none">&larr; NM AI Research &middot; research portfolio</a></p>
+  <h1>Does entropy catch the errors?</h1>
+  <p class="sub">An open-weight deployment gets token-level uncertainty for free, and it is the usual answer to &ldquo;how would you know the model got it wrong?&rdquo;. Set the operating point yourself and watch what it catches. The task is numeric extraction from SEC compensation tables, scored against each filer&rsquo;s own XBRL tags, so a wrong answer is a specific wrong figure rather than a matter of opinion.</p>
+  <p class="stamp">Interactive front-end over the frozen v1.0 dataset (Section 3.4) &middot; canonical record: <a href="https://doi.org/10.5281/zenodo.21543579" target="_blank" rel="noopener">DOI 10.5281/zenodo.21543579</a> &middot; <a href="https://github.com/NMAIResearch/model-dependency" target="_blank" rel="noopener">code &amp; data</a> &middot; NM AI Research, ORCID 0009-0003-4213-7769 &middot; CC BY 4.0</p>
+
+  <div class="controls">
+    <div class="ctl grow">
+      <label for="fa">False-alarm budget: how many correct answers you accept flagging</label>
+      <input id="fa" type="range" min="0" max="20" step="0.5" value="5">
+      <div><span class="budget" id="fav">5.0%</span> <span class="dim" id="fad"></span></div>
+    </div>
+    <div class="ctl">
+      <label>Threshold convention</label>
+      <div class="seg" id="conv">
+        <button data-v="rank" class="on">Nearest rank</button>
+        <button data-v="interp">Interpolated</button>
+      </div>
+    </div>
+    <div class="ctl">
+      <label>Decoding regime</label>
+      <div class="seg" id="reg">
+        <button data-v="both" class="on">Both</button>
+        <button data-v="0">Vanilla</button>
+        <button data-v="1">Temp 0</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="tiles" id="tiles"></div>
+
+  <h2>Per model, at your operating point</h2>
+  <p class="note">The threshold is fitted <em>per model</em> on that model&rsquo;s own correct answers, which is the most favourable case for the detector: it is allowed to calibrate on the answer key. Every rate is shown as a count over its denominator.</p>
+  <table id="tbl">
+    <thead><tr>
+      <th>model</th><th>accuracy</th><th>misattributions</th><th>threshold H</th>
+      <th>caught</th><th>catch rate</th><th>false alarms</th><th>AUC</th>
+    </tr></thead>
+    <tbody id="rows"></tbody>
+    <tfoot id="tfoot"></tfoot>
+  </table>
+
+  <h2>Where the errors actually sit</h2>
+  <p class="note">One row per model, one mark per model call, positioned by entropy. The axis is logarithmic because the values span seven orders of magnitude, which is itself the finding below. If entropy detected misattribution, the red marks would sit to the right of the line and the blue ones to the left.</p>
+  <div class="legend">
+    <span class="key"><svg width="14" height="14"><circle cx="7" cy="7" r="4.5" fill="var(--mCorrect)" fill-opacity=".55" stroke="var(--mCorrect)"></circle></svg> correct answer</span>
+    <span class="key"><svg width="14" height="14"><path d="M7 2.2 L12 11.4 L2 11.4 Z" fill="var(--mError)" fill-opacity=".75" stroke="var(--mError)"></path></svg> misattribution</span>
+    <span class="key"><svg width="16" height="14"><line x1="8" y1="1" x2="8" y2="13" stroke="var(--navy)" stroke-width="2" stroke-dasharray="3 2"></line></svg> your threshold: anything to the right is flagged</span>
+  </div>
+  <div class="strips" id="strips"></div>
+
+  <h2>Does a threshold transfer between models?</h2>
+  <p class="note">Fit the threshold on the model in the row, then apply that same number to the model in the column, and read off how many of <em>its</em> correct answers get flagged. The outlined diagonal is your chosen budget by construction. Every other cell is what happens if you carry a calibrated threshold across to another model.</p>
+  <div style="overflow-x:auto"><table class="matrix" id="mx"></table></div>
+  <p class="note" id="mxsum"></p>
+
+  <div class="foot">
+    <p><b>What this shows.</b> Top-20 truncated token entropy, the uncertainty signal an open-weight deployment gets without extra work, tested as a detector for misattribution: the model returning a real figure from the wrong row or column. It is at chance where the errors concentrate (AUC 0.490 and 0.500 on the two models carrying 46 and 26 errors), and it separates only where errors are already rare. Move the budget to its maximum and watch what still is not caught on the models you would actually deploy.</p>
+    <p><b>Why the convention toggle is here.</b> The aggregate catch rate is convention-dependent, swinging roughly 8% to 25% across percentile methods because it is dominated by one low-accuracy model. The per-model result does not swing. That is why the paper leads with the per-model figure, and the toggle is exposed so you can reproduce the swing rather than take it on trust. Every aggregate on this page is computed per model and then summed, at the operating point you set, so the tile is a count of what your own threshold would have caught rather than a pooled figure.</p>
+    <p><b>What it does not show.</b> This is one signal (entropy) on one task (numeric extraction) against one ground truth (the filer&rsquo;s own XBRL tags), on nine small open-weight models run locally. It is not a claim that no uncertainty method works, and semantic-entropy and self-consistency methods are discussed and cited in the paper rather than tested here. The two interventions that did raise accuracy, model capacity and majority voting over presentations, are black-box and need no weights, which is the paper&rsquo;s point.</p>
+    <p><b>Denominators.</b> 594 model calls, 9 models over 2 decoding regimes. <span id="dropnote"></span> Counts, not percentages, are the primary display throughout; where an N is small the count makes that visible.</p>
+    <p><b>Reproducing this.</b> The page is generated by <code>build.py</code> from <code>rescored.json</code>, both in the <a href="https://github.com/NMAIResearch/model-dependency" target="_blank" rel="noopener">repository</a> and on the <a href="https://doi.org/10.5281/zenodo.21543579" target="_blank" rel="noopener">Zenodo record</a>. Python 3 standard library, no dependencies. The build recomputes the paper&rsquo;s Section 3.4 table and refuses to write this page if the two disagree.</p>
+    <p><b>Conflict of interest.</b> Drafting was assisted by a closed frontier model made by Anthropic, the comparator class this work argues against. Every empirical claim here comes from local runs on pinned open-weight models and is reproducible from the bundle without the author&rsquo;s cooperation. Stated in full in Section 12 of the paper.</p>
+    <p>NM AI Research &middot; ORCID <a href="https://orcid.org/0009-0003-4213-7769" target="_blank" rel="noopener">0009-0003-4213-7769</a> &middot; CC BY 4.0 &middot; independent research, not investment advice.</p>
+  </div>
+
+</div>
+<div class="tip" id="tip"></div>
+
+<script>
+const D = {"models":["llama3.2:3b","qwen2.5:3b","mistral:7b","gemma3:4b","gemma3:12b","qwen2.5:7b","gemma3:27b","qwen3.6:27b","qwen3.6:35b"],"acc":{"llama3.2:3b":20,"qwen2.5:3b":36,"mistral:7b":64,"gemma3:4b":76,"gemma3:12b":83,"qwen2.5:7b":83,"gemma3:27b":91,"qwen3.6:27b":91,"qwen3.6:35b":91},"auc":{"llama3.2:3b":0.5,"qwen2.5:3b":0.49,"mistral:7b":0.844,"gemma3:4b":0.704,"gemma3:12b":0.811,"qwen2.5:7b":0.564,"gemma3:27b":null,"qwen3.6:27b":null,"qwen3.6:35b":null},"rows":[[3,0,0,0.002420746],[3,0,0,0.214727616],[3,0,0,0.030012828],[3,0,0,0.015247661],[3,0,0,0.011217874],[3,0,0,0.009640204],[3,0,0,0.021118598],[3,0,0,0.000455394],[3,0,0,0.000839248],[3,0,0,0.003078292],[3,0,0,0.085630538],[3,0,1,0.008120303],[3,0,0,0.002659127],[3,0,0,0.001031257],[3,0,1,0.002893986],[3,0,0,0.003000936],[3,0,0,0.018738596],[3,0,1,0.041369407],[3,0,0,0.00403115],[3,0,1,0.031133772],[3,0,1,0.036718653],[3,0,0,0.01881591],[3,0,0,0.031116112],[3,0,0,0.002076165],[3,0,0,0.0019],[3,0,0,0.013196712],[3,0,0,0.001117618],[3,0,0,0.005697167],[3,0,0,0.07215352],[3,0,0,0.001740495],[3,1,0,0.002420746],[3,1,0,0.214727616],[3,1,0,0.030012828],[3,1,0,0.015247661],[3,1,0,0.011217874],[3,1,0,0.009640204],[3,1,0,0.021118598],[3,1,0,0.000455394],[3,1,0,0.000839248],[3,1,0,0.003078292],[3,1,0,0.085630538],[3,1,1,0.008120303],[3,1,0,0.002659127],[3,1,0,0.001031257],[3,1,1,0.002893986],[3,1,0,0.003000936],[3,1,0,0.018738596],[3,1,1,0.041369407],[3,1,0,0.00403115],[3,1,1,0.031133772],[3,1,1,0.036718653],[3,1,0,0.01881591],[3,1,0,0.031116112],[3,1,0,0.002076165],[3,1,0,0.0019],[3,1,0,0.013196712],[3,1,0,0.001117618],[3,1,0,0.005697167],[3,1,0,0.07215352],[3,1,0,0.001740495],[4,0,0,0.001576527],[4,0,0,0.004945582],[4,0,0,0.001046264],[4,0,0,0.005439223],[4,0,0,0.207062189],[4,0,0,0.002086161],[4,0,0,0.001534351],[4,0,0,0.01595344],[4,0,0,0.004426178],[4,0,0,0.000827751],[4,0,0,0.228261235],[4,0,0,0.006505969],[4,0,0,0.002634978],[4,0,1,0.115780768],[4,0,0,0.025339965],[4,0,0,0.010816699],[4,0,0,0.04021672],[4,0,1,0.045321543],[4,0,0,0.028832378],[4,0,0,0.099436544],[4,0,0,0.036080241],[4,0,0,0.004252517],[4,0,0,0.034936231],[4,0,0,0.005261941],[4,0,0,0.015764203],[4,0,0,0.015351391],[4,0,0,0.024694419],[4,0,0,0.004351708],[4,0,0,0.569786155],[4,0,0,0.727729836],[4,1,0,0.001636701],[4,1,0,0.005198772],[4,1,0,0.000843374],[4,1,0,0.006916094],[4,1,0,0.197185022],[4,1,0,0.002663662],[4,1,0,0.00174142],[4,1,0,0.013058088],[4,1,0,0.003953181],[4,1,0,0.001032535],[4,1,0,0.314536144],[4,1,0,0.033146377],[4,1,0,0.005773244],[4,1,1,0.100699884],[4,1,0,0.017189744],[4,1,0,0.012988146],[4,1,0,0.030568362],[4,1,1,0.022015267],[4,1,0,0.043536692],[4,1,0,0.11765223],[4,1,0,0.058325739],[4,1,0,0.0043311],[4,1,0,0.038444376],[4,1,0,0.003845094],[4,1,0,0.014852089],[4,1,0,0.020139671],[4,1,0,0.040289882],[4,1,0,0.007172531],[4,1,0,0.350131297],[4,1,1,0.210358885],[6,0,0,6.4e-07],[6,0,0,0.029070557],[6,0,0,2.286e-06],[6,0,0,4.7556e-05],[6,0,0,1.6173e-05],[6,0,0,2.69e-06],[6,0,0,2.28e-07],[6,0,0,3.239e-06],[6,0,0,2.4083e-05],[6,0,0,1.674e-06],[6,0,0,0.003234887],[6,0,0,5.311e-06],[6,0,0,2.15e-07],[6,0,0,0.000134619],[6,0,0,4.205e-06],[6,0,0,2.04e-06],[6,0,0,1.972e-06],[6,0,0,1.5915e-05],[6,0,0,2.1042e-05],[6,0,0,3.2786e-05],[6,0,0,2.443e-06],[6,0,0,1.639e-06],[6,0,0,0.000307257],[6,0,0,3.909e-06],[6,0,0,2.31e-06],[6,0,0,1.3845e-05],[6,0,0,4.969e-06],[6,0,0,3.338e-06],[6,0,0,0.000267559],[6,0,0,2.884e-06],[6,1,0,6.97e-07],[6,1,0,0.020029537],[6,1,0,2.716e-06],[6,1,0,4.7172e-05],[6,1,0,3.7505e-05],[6,1,0,2.308e-06],[6,1,0,3.54e-07],[6,1,0,2.815e-06],[6,1,0,2.9298e-05],[6,1,0,1.342e-06],[6,1,0,0.005181793],[6,1,0,5.666e-06],[6,1,0,2.28e-07],[6,1,0,0.00016376],[6,1,0,3.902e-06],[6,1,0,1.716e-06],[6,1,0,1.006e-06],[6,1,0,1.4937e-05],[6,1,0,2.947e-05],[6,1,0,2.8014e-05],[6,1,0,1.469e-06],[6,1,0,1.693e-06],[6,1,0,0.000142738],[6,1,0,4.201e-06],[6,1,0,1.764e-06],[6,1,0,2.6393e-05],[6,1,0,3.692e-06],[6,1,0,2.33e-06],[6,1,0,0.000175493],[6,1,0,3.825e-06],[1,0,0,1.251830773],[1,0,0,0.008572291],[1,0,1,0.349589779],[1,0,1,0.399361683],[1,0,0,0.003545658],[1,0,1,0.009038629],[1,0,1,0.568877354],[1,0,1,0.75982887],[1,0,0,0.278304942],[1,0,1,0.266163817],[1,0,0,0.696991385],[1,0,0,0.846421675],[1,0,1,0.54800613],[1,0,0,0.0819452],[1,0,1,0.091187696],[1,0,1,0.316705741],[1,0,0,0.414821237],[1,0,1,0.769229166],[1,0,0,0.011209236],[1,0,1,0.016195968],[1,0,1,0.654197866],[1,0,0,0.13723885],[1,0,1,0.17286958],[1,0,0,0.857423889],[1,0,0,0.943370208],[1,1,0,1.251830773],[1,1,0,0.008572291],[1,1,1,0.349589779],[1,1,0,0.003545658],[1,1,1,0.009038629],[1,1,1,0.568877354],[1,1,1,1.321535813],[1,1,0,0.278304942],[1,1,1,0.266163817],[1,1,0,0.696991385],[1,1,0,0.846421675],[1,1,1,0.668650649],[1,1,1,0.54800613],[1,1,0,0.0819452],[1,1,1,0.091187696],[1,1,1,0.316705741],[1,1,0,0.414821237],[1,1,1,0.769229166],[1,1,0,0.011209236],[1,1,1,0.016195968],[1,1,1,0.654197866],[1,1,0,0.13723885],[1,1,1,0.17286958],[1,1,0,0.857423889],[1,1,0,0.943370208],[5,0,0,0.449026145],[5,0,0,0.003655655],[5,0,0,0.010326463],[5,0,1,0.038004186],[5,0,0,8.0053e-05],[5,0,0,0.00064206],[5,0,0,0.068129766],[5,0,0,0.001776795],[5,0,0,0.236209738],[5,0,0,0.025462124],[5,0,0,0.000241565],[5,0,0,0.000476927],[5,0,0,0.039605056],[5,0,0,0.268674475],[5,0,0,0.015230296],[5,0,0,0.240938476],[5,0,0,0.056194376],[5,0,0,0.190509019],[5,0,0,0.009320855],[5,0,0,0.06185028],[5,0,0,0.058583197],[5,0,0,0.01849538],[5,0,0,0.042410947],[5,0,0,0.001928699],[5,0,0,0.008217444],[5,0,0,0.411490343],[5,0,0,0.015867291],[5,0,0,0.002506994],[5,1,0,0.449026145],[5,1,0,0.003655655],[5,1,0,0.010326463],[5,1,0,0.478915506],[5,1,0,8.0053e-05],[5,1,0,0.00064206],[5,1,0,0.068129766],[5,1,0,0.001776795],[5,1,0,0.236209738],[5,1,0,0.025462124],[5,1,0,0.000241565],[5,1,0,0.000476927],[5,1,0,0.039605056],[5,1,0,0.000481969],[5,1,0,0.015230296],[5,1,0,0.240938476],[5,1,0,0.056194376],[5,1,0,0.190509019],[5,1,0,0.009320855],[5,1,0,0.06185028],[5,1,0,0.058583197],[5,1,0,0.01849538],[5,1,0,0.042410947],[5,1,0,0.001928699],[5,1,0,0.008217444],[5,1,0,0.411490343],[5,1,0,0.015867291],[5,1,0,0.002506994],[0,0,0,1.800091699],[0,0,1,1.013584775],[0,0,1,0.445501974],[0,0,1,1.407830483],[0,0,1,0.539115857],[0,0,0,0.163597952],[0,0,0,0.664957996],[0,0,1,0.649821417],[0,0,0,0.540047512],[0,0,1,1.183056601],[0,0,1,0.334182835],[0,0,0,0.82640157],[0,0,1,2.159642748],[0,0,1,0.419068693],[0,0,1,1.111904592],[0,0,1,2.142694939],[0,0,1,0.400226142],[0,0,1,0.126753336],[0,0,0,0.732700318],[0,0,1,1.183298337],[0,0,0,0.851037891],[0,0,1,0.05564903],[0,0,1,0.13958393],[0,0,1,1.735224691],[0,0,1,0.249381912],[0,0,1,0.360514985],[0,0,1,1.184458026],[0,0,1,0.38905924],[0,0,1,0.367719134],[0,1,1,1.840559526],[0,1,1,1.05118948],[0,1,1,0.451391377],[0,1,1,1.254402252],[0,1,1,0.598859476],[0,1,0,0.10625662],[0,1,0,0.707890125],[0,1,1,0.783062326],[0,1,0,0.691710914],[0,1,1,1.430165657],[0,1,1,0.397412446],[0,1,0,0.715259258],[0,1,1,1.902778931],[0,1,1,0.533389122],[0,1,1,1.172828452],[0,1,1,2.106943342],[0,1,1,0.479398428],[0,1,1,0.179314833],[0,1,0,0.794919141],[0,1,1,1.153970051],[0,1,0,0.828217841],[0,1,1,2.041893264],[0,1,1,0.063680991],[0,1,1,0.117215725],[0,1,1,1.711437093],[0,1,1,0.226810629],[0,1,1,0.387066425],[0,1,1,1.327887622],[0,1,1,0.319416039],[0,1,1,0.357993773],[2,0,0,2.4462e-05],[2,0,0,4.6803e-05],[2,0,0,0.000326283],[2,0,0,0.485248364],[2,0,0,0.001404914],[2,0,0,0.027680654],[2,0,1,0.589406048],[2,0,0,3.8747e-05],[2,0,1,0.500813774],[2,0,0,0.000110734],[2,0,0,0.00011796],[2,0,1,0.14759925],[2,0,0,0.000129021],[2,0,0,0.256260115],[2,0,0,0.703198226],[2,0,0,0.000286823],[2,0,0,0.018128649],[2,0,1,0.016068936],[2,0,0,0.00019349],[2,0,0,8.1396e-05],[2,0,0,0.263793446],[2,0,0,0.000346982],[2,0,0,4.607e-05],[2,0,1,0.008976084],[2,0,1,0.150620533],[2,0,0,0.000132943],[2,0,1,0.693280883],[2,0,0,0.628571406],[2,0,0,0.0001161],[2,0,1,0.177306762],[2,1,0,2.1248e-05],[2,1,0,4.5384e-05],[2,1,0,0.000402222],[2,1,1,0.622905978],[2,1,0,0.001425537],[2,1,0,0.0572501],[2,1,1,0.683345093],[2,1,0,4.0203e-05],[2,1,1,0.185167299],[2,1,0,0.000425462],[2,1,0,0.000108033],[2,1,1,0.06766922],[2,1,0,0.000136022],[2,1,0,0.292495503],[2,1,0,0.700578222],[2,1,0,0.000547971],[2,1,0,0.003097346],[2,1,1,0.014886659],[2,1,0,0.000507012],[2,1,0,8.6715e-05],[2,1,0,0.196507192],[2,1,0,0.000650289],[2,1,0,4.9414e-05],[2,1,1,0.002783868],[2,1,1,0.363870194],[2,1,0,0.000130795],[2,1,1,0.455957788],[2,1,1,0.397027317],[2,1,0,0.000124001],[2,1,1,0.164675977],[7,0,0,0.298325603],[7,0,0,0.161324367],[7,0,0,0.129420612],[7,0,0,0.282803818],[7,0,0,0.132190821],[7,0,0,0.105032891],[7,0,0,0.38777645],[7,0,0,0.091876803],[7,0,0,0.129351127],[7,0,0,0.285232031],[7,0,0,0.120085894],[7,0,0,0.133794566],[7,0,0,0.281165748],[7,0,0,0.169249548],[7,0,0,0.126393482],[7,0,0,0.353141817],[7,0,0,0.132682415],[7,0,0,0.167265591],[7,0,0,0.317648416],[7,0,0,0.103968711],[7,0,0,0.140197327],[7,0,0,0.276306385],[7,0,0,0.141356842],[7,0,0,0.185675911],[7,0,0,0.333105954],[7,0,0,0.163977651],[7,0,0,0.161062697],[7,0,0,0.264795003],[7,0,0,0.120983782],[7,0,0,0.174030275],[7,1,0,0.305895902],[7,1,0,0.138114076],[7,1,0,0.192705061],[7,1,0,0.224546167],[7,1,0,0.112156923],[7,1,0,0.114007794],[7,1,0,0.283739722],[7,1,0,0.091433104],[7,1,0,0.113029373],[7,1,0,0.288736304],[7,1,0,0.13360462],[7,1,0,0.123769383],[7,1,0,0.265057825],[7,1,0,0.140251139],[7,1,0,0.12499495],[7,1,0,0.326987525],[7,1,0,0.149189447],[7,1,0,0.108776667],[7,1,0,0.309739259],[7,1,0,0.092634871],[7,1,0,0.151592968],[7,1,0,0.289849658],[7,1,0,0.128967325],[7,1,0,0.145915845],[7,1,0,0.255766656],[7,1,0,0.126142824],[7,1,0,0.124583206],[7,1,0,0.314596831],[7,1,0,0.148694089],[7,1,0,0.173475567],[8,0,0,0.735797005],[8,0,0,0.866801725],[8,0,0,0.830122756],[8,0,0,0.615463192],[8,0,0,0.627448658],[8,0,0,0.774220462],[8,0,0,0.551548303],[8,0,0,0.736957715],[8,0,0,0.796389152],[8,0,0,0.483755196],[8,0,0,0.575370351],[8,0,0,0.692477462],[8,0,0,0.699116329],[8,0,0,0.799337814],[8,0,0,0.762933551],[8,0,0,0.466431196],[8,0,0,0.685668181],[8,0,0,0.742105627],[8,0,0,0.591390555],[8,0,0,0.85258096],[8,0,0,0.748470725],[8,0,0,0.649062094],[8,0,0,0.764055367],[8,0,0,0.767586557],[8,0,0,0.718227281],[8,0,0,0.744997484],[8,0,0,0.777990514],[8,0,0,0.538586156],[8,0,0,0.631030819],[8,0,0,0.608942114],[8,1,0,0.654743251],[8,1,0,0.859608684],[8,1,0,0.815701262],[8,1,0,0.63050617],[8,1,0,0.674784096],[8,1,0,0.763207588],[8,1,0,0.586390095],[8,1,0,0.735043926],[8,1,0,0.777398775],[8,1,0,0.521167762],[8,1,0,0.638817887],[8,1,0,0.653691131],[8,1,0,0.651803446],[8,1,0,0.752568358],[8,1,0,0.785266433],[8,1,0,0.452611596],[8,1,0,0.665034174],[8,1,0,0.74746282],[8,1,0,0.575195835],[8,1,0,0.857204531],[8,1,0,0.761354752],[8,1,0,0.603045132],[8,1,0,0.745916141],[8,1,0,0.750655347],[8,1,0,0.717973718],[8,1,0,0.705014466],[8,1,0,0.777289863],[8,1,0,0.529775013],[8,1,0,0.65418842],[8,1,0,0.676182825]],"dropped":69,"abstain":62,"invent":7};
+const MODELS = D.models, ROWS = D.rows;
+const LO = -7, HI = 0.5;                    // log10 entropy domain
+const state = {fa: 5, conv: "rank", reg: "both"};
+
+const fmtH = h => h >= 0.01 ? h.toFixed(4) : h.toExponential(1);
+const lg = h => Math.max(LO, Math.min(HI, Math.log10(Math.max(h, 1e-7))));
+const xpc = h => (lg(h) - LO) / (HI - LO) * 100;
+
+function subset(){
+  return state.reg === "both" ? ROWS : ROWS.filter(r => r[1] === +state.reg);
+}
+// [correct entropies, misattributed entropies] per model, ascending
+function split(rows){
+  const out = MODELS.map(() => [[], []]);
+  for (const r of rows) out[r[0]][r[2]].push(r[3]);
+  for (const o of out){ o[0].sort((a,b)=>a-b); o[1].sort((a,b)=>a-b); }
+  return out;
+}
+// Threshold = the (100 - budget)th percentile of this model's correct-answer entropy.
+function thresh(correct, fa){
+  const n = correct.length;
+  if (!n) return null;
+  const p = (100 - fa) / 100;
+  if (state.conv === "rank"){
+    const i = Math.min(n - 1, Math.max(0, Math.ceil(p * n) - 1));
+    return correct[i];
+  }
+  const pos = p * (n - 1), lo = Math.floor(pos), hi = Math.ceil(pos);
+  return correct[lo] + (correct[hi] - correct[lo]) * (pos - lo);
+}
+const above = (arr, t) => arr.reduce((k, v) => k + (v > t ? 1 : 0), 0);
+
+function render(){
+  const rows = subset(), by = split(rows);
+  const fa = state.fa;
+  const per = MODELS.map((m, i) => {
+    const [cor, mis] = by[i], t = thresh(cor, fa);
+    return {m, acc: D.acc[m], auc: D.auc[m], n: cor.length + mis.length,
+            cor, mis, t, caught: t === null ? 0 : above(mis, t),
+            fp: t === null ? 0 : above(cor, t)};
+  });
+
+  const tMis = per.reduce((a, p) => a + p.mis.length, 0);
+  const tCau = per.reduce((a, p) => a + p.caught, 0);
+  const tCor = per.reduce((a, p) => a + p.cor.length, 0);
+  const tFp  = per.reduce((a, p) => a + p.fp, 0);
+  const usable = per.filter(p => p.acc > 76);
+  const uMis = usable.reduce((a, p) => a + p.mis.length, 0);
+  const uCau = usable.reduce((a, p) => a + p.caught, 0);
+
+  document.getElementById("fav").textContent = fa.toFixed(1) + "%";
+  document.getElementById("fad").textContent =
+    "of correct answers sent for review, per model, by construction";
+
+  document.getElementById("tiles").innerHTML = `
+    <div class="tile ${tCau === 0 ? "bad" : ""}">
+      <div class="k">Misattributions caught</div>
+      <div class="v">${tCau} <span style="font-size:17px;color:var(--slate)">of ${tMis}</span></div>
+      <div class="d">${tMis ? (tCau / tMis * 100).toFixed(0) : 0}% across all nine models</div></div>
+    <div class="tile bad">
+      <div class="k">Caught on models above 76% accuracy</div>
+      <div class="v">${uCau} <span style="font-size:17px;color:var(--slate)">of ${uMis}</span></div>
+      <div class="d">the four models you would actually deploy</div></div>
+    <div class="tile">
+      <div class="k">Correct answers flagged</div>
+      <div class="v">${tFp} <span style="font-size:17px;color:var(--slate)">of ${tCor}</span></div>
+      <div class="d">the review cost you paid for that catch</div></div>
+    <div class="tile">
+      <div class="k">Reviews per error found</div>
+      <div class="v">${tCau ? (tFp / tCau).toFixed(1) : "&infin;"}</div>
+      <div class="d">correct answers re-read for each real error surfaced</div></div>`;
+
+  document.getElementById("rows").innerHTML = per.map(p => {
+    const rate = p.mis.length ? (p.caught / p.mis.length * 100).toFixed(0) + "%" : "n/a";
+    const z = p.mis.length && p.caught === 0 ? "z" : "";
+    return `<tr>
+      <td>${p.m}</td>
+      <td>${p.acc}%</td>
+      <td>${p.mis.length || '<span class="dim">0</span>'}</td>
+      <td>${p.t === null ? '<span class="dim">n/a</span>' : fmtH(p.t)}</td>
+      <td class="${z}">${p.mis.length ? p.caught + " of " + p.mis.length : '<span class="dim">n/a</span>'}</td>
+      <td class="${z}">${rate}</td>
+      <td>${p.fp} of ${p.cor.length}</td>
+      <td>${p.auc === null ? '<span class="dim">n/a</span>' : p.auc.toFixed(3)}</td>
+    </tr>`; }).join("");
+  document.getElementById("tfoot").innerHTML = `<tr>
+      <th>all nine</th><th></th><th>${tMis}</th><th></th>
+      <th>${tCau} of ${tMis}</th><th>${tMis ? (tCau/tMis*100).toFixed(0) : 0}%</th>
+      <th>${tFp} of ${tCor}</th><th></th></tr>`;
+
+  strips(per);
+  matrix(per, by);
+}
+
+function strips(per){
+  const decades = [-7,-6,-5,-4,-3,-2,-1,0];
+  const ax = decades.map(d => `<span style="position:absolute;left:${(d-LO)/(HI-LO)*100}%;
+      transform:translateX(-50%);font-size:10.5px;color:var(--slate)">1e${d}</span>`).join("");
+  document.getElementById("strips").innerHTML =
+    per.map(p => {
+      const H = 26;
+      const marks = [
+        ...p.cor.map(h => `<circle cx="${xpc(h)}%" cy="${H/2}" r="4" fill="var(--mCorrect)"
+             fill-opacity=".5" stroke="var(--mCorrect)" stroke-width="1"
+             data-t="${p.m} | correct | H ${fmtH(h)}"></circle>`),
+        // Nested <svg> so the triangle can be placed with a percentage x without being
+        // stretched by the parent's width. A polygon keeps its own coordinate system.
+        ...p.mis.map(h => `<svg x="${xpc(h)}%" y="0" width="1" height="${H}" overflow="visible"
+             ><polygon points="0,-5.4 5.2,4.2 -5.2,4.2" transform="translate(0,${H/2})"
+             fill="var(--mError)" fill-opacity=".8" stroke="var(--mError)" stroke-width="1"
+             data-t="${p.m} | MISATTRIBUTED | H ${fmtH(h)}"></polygon></svg>`)
+      ].join("");
+      const line = p.t === null ? "" :
+        `<line x1="${xpc(p.t)}%" y1="1" x2="${xpc(p.t)}%" y2="${H-1}" stroke="var(--navy)"
+           stroke-width="2" stroke-dasharray="3 2"></line>`;
+      return `<div class="srow">
+        <div class="slab">${p.m}</div><div class="sacc">${p.acc}%</div>
+        <div class="strip"><svg width="100%" height="${H}" style="display:block">
+          <line x1="0" y1="${H/2}" x2="100%" y2="${H/2}" class="grid"></line>
+          ${marks}${line}</svg></div></div>`;
+    }).join("") +
+    `<div class="srow"><div class="slab"></div><div class="sacc"></div>
+       <div class="strip" style="position:relative;height:16px">${ax}</div></div>
+     <div class="srow"><div class="slab"></div><div class="sacc"></div>
+       <div class="strip" style="font-size:11.5px;color:var(--slate)">
+         token entropy, log scale &rarr; more uncertain</div></div>`;
+}
+
+function matrix(per, by){
+  const cells = per.map((fit, i) => per.map((app, j) => {
+    if (fit.t === null || !app.cor.length) return null;
+    return app.cor.reduce((k, v) => k + (v > fit.t ? 1 : 0), 0) / app.cor.length * 100;
+  }));
+  // Sequential single-hue ramp, light to dark, house blue. Not a rainbow, no diverging midpoint.
+  const RAMP = ["#ebf8ff","#bee3f8","#90cdf4","#63b3ed","#4299e1","#3182ce","#2b6cb0","#2c5282","#1a365d"];
+  const col = v => v === null ? "#fff" : RAMP[Math.min(8, Math.floor(v / 100 * 9))];
+  const ink = v => v !== null && v >= 45 ? "#fff" : "var(--body)";
+
+  document.getElementById("mx").innerHTML =
+    `<thead><tr><th class="rowh">applied to &rarr;</th>` +
+    per.map(p => `<th class="colh">${p.m}</th>`).join("") + `</tr></thead><tbody>` +
+    per.map((p, i) => `<tr><th class="rowh">${p.m}</th>` +
+      per.map((q, j) => {
+        const v = cells[i][j];
+        return `<td class="${i === j ? "diag" : ""}" style="background:${col(v)};color:${ink(v)}"
+          data-t="threshold fitted on ${p.m} (H ${p.t === null ? "n/a" : fmtH(p.t)}), applied to ${q.m}: flags ${v === null ? "n/a" : v.toFixed(0) + "% of its " + q.cor.length + " correct answers"}"
+        >${v === null ? "&ndash;" : v.toFixed(0) + "%"}</td>`;
+      }).join("") + `</tr>`).join("") + `</tbody>`;
+
+  const off = [];
+  cells.forEach((r, i) => r.forEach((v, j) => { if (i !== j && v !== null) off.push(v); }));
+  const at0 = off.filter(v => v === 0).length, at100 = off.filter(v => v >= 99).length;
+  document.getElementById("mxsum").innerHTML =
+    `<b>${at0 + at100} of ${off.length}</b> cross-model transfers land at an extreme: ` +
+    `${at0} flag nothing at all and ${at100} flag essentially everything. ` +
+    `A threshold calibrated on one model carries no meaning on another, ` +
+    `because entropy on correct answers spans roughly 700-fold at identical accuracy.`;
+}
+
+// controls
+document.getElementById("fa").addEventListener("input", e => {
+  state.fa = +e.target.value; render();
+});
+for (const id of ["conv", "reg"]) {
+  document.getElementById(id).addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    document.querySelectorAll(`#${id} button`).forEach(x => x.classList.remove("on"));
+    b.classList.add("on");
+    state[id === "conv" ? "conv" : "reg"] = b.dataset.v;
+    render();
+  });
+}
+// hover layer
+const tip = document.getElementById("tip");
+document.addEventListener("mouseover", e => {
+  const t = e.target.getAttribute && e.target.getAttribute("data-t");
+  if (!t) { tip.style.opacity = 0; return; }
+  tip.textContent = t; tip.style.opacity = 1;
+  tip.style.left = Math.min(window.innerWidth - 290, e.clientX + 14) + "px";
+  tip.style.top = (e.clientY + 16) + "px";
+});
+document.addEventListener("mouseout", () => { tip.style.opacity = 0; });
+
+document.getElementById("dropnote").textContent =
+  D.dropped + " calls carry no entropy value and are excluded here (" + D.abstain +
+  " abstentions and " + D.invent + " inventions, where the model returned no figure from the " +
+  "filing to score), leaving " + D.rows.length + " scoreable calls.";
+render();
+</script>
+</body>
+</html>
