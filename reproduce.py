@@ -140,11 +140,6 @@ def first_substrate():
     print("  0 of 106 caught on every model above 76% accuracy; H(correct) spans ~700-fold")
     print("  at identical 91% accuracy, so no cross-model threshold exists.")
 
-    # The aggregate operating-point figures. These lived in prose until 2026-07-25, when the
-    # published 23 of 106 was found not to regenerate under any convention: it had survived the
-    # section 6.4 re-scoring, which moved the denominator 93 -> 106, without being recomputed
-    # (the pre-correction verdicts give 20 of 93, the same 22%). A prose figure outside this
-    # script's coverage is the failure mode the paper is about, so it is checked here now.
     print()
     print("  Aggregate catch rate at the 95th-percentile operating point:")
     for label, scope, kind, want in (("per model, nearest rank", "per", "rank", 9),

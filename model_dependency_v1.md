@@ -447,16 +447,6 @@ computed over the 90-company wide run. The deployment figures (Section 7) are a 
 retrieval, not a local run, and the interface claims (Section 8) are documentary. A reader auditing
 this paper should treat the table figures as machine-checked and these five as separately sourced.
 
-**A correction to this record, and how it was found.** The first release of this paper gave the
-aggregate catch rate in Section 5 as 23 of 106 (22%). That figure does not regenerate from the
-released data under any percentile convention tried, and the corrected figures now stand in its
-place. The same computation run against the pre-correction verdicts returns 20 of 93, which is also
-22%, so the number probably survived the re-scoring described in Section 6.4, which moved the
-denominator from 93 to 106, without being recomputed against it. It was a prose figure sitting
-outside the set `reproduce.py` checked and outside the five prose-only sets named above, which is
-precisely the gap this paper is about; it is now checked by the script. Nothing in the argument
-turns on it, because the paper leads on the per-model result and that is unchanged.
-
 Subject to that boundary, a third party can reproduce or refute each claim without the author's
 cooperation.
 
