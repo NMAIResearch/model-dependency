@@ -126,10 +126,11 @@ TEMPLATE = r"""<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Does entropy catch the errors? An operating-point explorer</title>
+<title>Open-Weight Error-Detection Audit · an operating-point explorer</title>
 <meta name="description" content="Set the false-alarm budget yourself and watch token entropy fail to detect misattribution in numeric extraction from SEC filings. Interactive front-end to The Model Is a Dependency.">
 <style>
   :root{
+    --bg:#fff; --card:#fff;
     --navy:#1a365d; --slate:#4a5568; --body:#2d3748; --alt:#f7fafc;
     --line:#e2e8f0; --accent:#2b6cb0; --good:#276749; --goodbg:#f0fff4;
     --warn:#975a16; --warnbg:#fffaf0; --bad:#9b2c2c; --badbg:#fff5f5;
@@ -140,7 +141,7 @@ TEMPLATE = r"""<!DOCTYPE html>
   }
   *{box-sizing:border-box}
   body{font-family:Arial,Helvetica,sans-serif;color:var(--body);margin:0;
-    background:#fff;line-height:1.45;-webkit-font-smoothing:antialiased}
+    background:var(--card);line-height:1.45;-webkit-font-smoothing:antialiased}
   .wrap{max-width:1180px;margin:0 auto;padding:28px 22px 60px}
   a{color:var(--accent)}
   h1{color:var(--navy);font-size:26px;margin:0 0 4px}
@@ -157,8 +158,8 @@ TEMPLATE = r"""<!DOCTYPE html>
     color:var(--slate);font-weight:bold;margin-bottom:6px}
   .ctl.grow{flex:1;min-width:240px}
   .seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden;
-    background:#fff}
-  .seg button{border:0;background:#fff;color:var(--body);font:inherit;font-size:13px;
+    background:var(--card)}
+  .seg button{border:0;background:var(--card);color:var(--body);font:inherit;font-size:13px;
     padding:6px 12px;cursor:pointer;border-right:1px solid var(--line)}
   .seg button:last-child{border-right:0}
   .seg button.on{background:var(--navy);color:#fff}
@@ -220,13 +221,31 @@ TEMPLATE = r"""<!DOCTYPE html>
     .slab{width:82px;font-size:11px} .matrix th.colh{height:74px}
     table{font-size:12.5px} th,td{padding:6px 6px}
   }
+
+  html[data-theme="dark"]{
+    --navy:#e2e8f0; --slate:#a0aec0; --body:#e8edf4; --alt:#161d2b;
+    --line:#2a3444; --accent:#63b3ed;
+    --bg:#0f141d; --card:#161d2b;
+    --good:#68d391; --goodbg:#12251a; --warn:#ecc94b; --warnbg:#241f10;
+    --bad:#fc8181;  --badbg:#2a1414;
+    --mCorrect:#63b3ed; --mError:#fc8181;
+  }
+  @media (prefers-reduced-motion: no-preference){
+    body,.stat,.card{transition:background-color .15s,color .15s,border-color .15s}
+  }
+  .themebtn{position:fixed;top:14px;right:14px;z-index:99;font:600 11px/1 Arial,Helvetica,sans-serif;
+    letter-spacing:.05em;padding:7px 11px;border-radius:5px;cursor:pointer;
+    border:1px solid var(--line);background:var(--card);color:var(--slate)}
+  .themebtn:hover{border-color:var(--accent);color:var(--accent)}
 </style>
+<script>(function(){try{var t=localStorage.getItem('nmai-theme');
+if(t){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script>
 </head>
 <body data-palette="#2b6cb0,#9b2c2c">
 <div class="wrap">
 
   <p style="margin:0 0 10px;font-size:13px"><a href="https://nmairesearch.github.io/" style="text-decoration:none">&larr; NM AI Research &middot; research portfolio</a></p>
-  <h1>Does entropy catch the errors?</h1>
+  <h1>Open-Weight Error-Detection Audit</h1>
   <p class="sub">An open-weight deployment gets token-level uncertainty for free, and it is the usual answer to &ldquo;how would you know the model got it wrong?&rdquo;. Set the operating point yourself and watch what it catches. The task is numeric extraction from SEC compensation tables, scored against each filer&rsquo;s own XBRL tags, so a wrong answer is a specific wrong figure rather than a matter of opinion.</p>
   <p class="stamp">Interactive front-end over the frozen v1.0 dataset (Section 5) &middot; canonical record: <a href="https://doi.org/__DOI__" target="_blank" rel="noopener">DOI __DOI__</a> &middot; <a href="https://github.com/NMAIResearch/model-dependency" target="_blank" rel="noopener">code &amp; data</a> &middot; NM AI Research, ORCID 0009-0003-4213-7769 &middot; CC BY 4.0</p>
 
@@ -485,6 +504,14 @@ document.getElementById("dropnote").textContent =
   "filing to score), leaving " + D.rows.length + " scoreable calls.";
 render();
 </script>
+<script>(function(){
+  var b=document.createElement('button');b.className='themebtn';
+  function lbl(){b.textContent=(document.documentElement.getAttribute('data-theme')==='dark')?'\u25D1 LIGHT':'\u25D1 DARK';}
+  b.onclick=function(){var d=document.documentElement.getAttribute('data-theme')==='dark';
+    var n=d?'light':'dark';document.documentElement.setAttribute('data-theme',n);
+    try{localStorage.setItem('nmai-theme',n);}catch(e){}lbl();};
+  lbl();document.body.appendChild(b);
+})();</script>
 </body>
 </html>
 """
