@@ -7,7 +7,7 @@
 <meta name="description" content="Set the false-alarm budget yourself and watch token entropy fail to detect misattribution in numeric extraction from SEC filings. Interactive front-end to The Model Is a Dependency.">
 <style>
   :root{
-    --bg:#fff; --card:#fff;
+    --bg:#fff; --card:#fff; --fill:#1a365d; --fill-fg:#f8fafc;
     --navy:#1a365d; --slate:#4a5568; --body:#2d3748; --alt:#f7fafc;
     --line:#e2e8f0; --accent:#2b6cb0; --good:#276749; --goodbg:#f0fff4;
     --warn:#975a16; --warnbg:#fffaf0; --bad:#9b2c2c; --badbg:#fff5f5;
@@ -39,7 +39,7 @@
   .seg button{border:0;background:var(--card);color:var(--body);font:inherit;font-size:13px;
     padding:6px 12px;cursor:pointer;border-right:1px solid var(--line)}
   .seg button:last-child{border-right:0}
-  .seg button.on{background:var(--navy);color:#fff}
+  .seg button.on{background:var(--fill);color:var(--fill-fg)}
   input[type=range]{width:100%;accent-color:var(--accent)}
   .budget{font-size:22px;color:var(--navy);font-weight:bold;font-variant-numeric:tabular-nums}
 
@@ -87,7 +87,7 @@
     font-variant-numeric:tabular-nums;cursor:default}
   .matrix td.diag{outline:2px solid var(--navy);outline-offset:-2px}
 
-  .tip{position:fixed;pointer-events:none;background:var(--navy);color:#fff;font-size:12px;
+  .tip{position:fixed;pointer-events:none;background:var(--fill);color:var(--fill-fg);font-size:12px;
     padding:6px 9px;border-radius:5px;opacity:0;transition:opacity .08s;z-index:9;
     max-width:280px;line-height:1.35}
   .foot{margin-top:34px;border-top:1px solid var(--line);padding-top:14px;
@@ -102,7 +102,7 @@
   html[data-theme="dark"]{
     --navy:#e2e8f0; --slate:#a0aec0; --body:#e8edf4; --alt:#161d2b;
     --line:#2a3444; --accent:#63b3ed;
-    --bg:#0f141d; --card:#161d2b;
+    --bg:#0f141d; --card:#161d2b; --fill:#1e293b; --fill-fg:#f1f5f9;
     --good:#68d391; --goodbg:#12251a; --warn:#ecc94b; --warnbg:#241f10;
     --bad:#fc8181;  --badbg:#2a1414;
     --mCorrect:#63b3ed; --mError:#fc8181;
