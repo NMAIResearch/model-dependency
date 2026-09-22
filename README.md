@@ -1,90 +1,58 @@
-# The Model Is a Dependency: Testing the Audit Case for Open Weights in Finance
+# The Model Is a Dependency
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.21543579.svg)](https://doi.org/10.5281/zenodo.21543579)
-[![License: CC BY 4.0](https://img.shields.io/badge/License-CC%20BY%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
-![Python 3](https://img.shields.io/badge/python-3-blue.svg)
-![No dependencies](https://img.shields.io/badge/dependencies-none%20(stdlib)-brightgreen.svg)
+*This work was produced through an AI-assisted workflow directed and reviewed
+by the author.*
 
-**Version 1.0 · NM AI Research · CC BY 4.0 · July 2026**
-ORCID [0009-0003-4213-7769](https://orcid.org/0009-0003-4213-7769)
-Paper PDF and archived bundle: [10.5281/zenodo.21543579](https://doi.org/10.5281/zenodo.21543579)
+NM AI Research · ORCID 0009-0003-4213-7769 · Version 1.1 · CC BY 4.0
 
-Open model weights are advocated on two grounds that are routinely conflated: that they let you say
-what you ran, and that they let you check whether what you ran was right. This paper separates the
-two and tests the second on a task where errors are silent, numeric extraction from real SEC
-compensation tables scored against each filer's own XBRL tags.
+Purpose: provide the corrected working paper, stored outputs, calculation scripts and entropy explorer for the numeric-extraction study.
 
-The audit claim does not hold for the mechanisms an open-weight deployment gets for free. Token-level
-entropy is at chance exactly where errors concentrate and has no threshold that transfers between
-models. A deterministic source-membership check catches 0 of 106 misattributions, because a
-misattributed figure has its digits in the source. The two interventions that do improve accuracy,
-model capacity and majority voting over presentations, both run against a closed API, so the only
-one of the three that requires open weights is the one that fails.
+Read [the corrected paper](model_dependency_v1.1.pdf) and [correction record](CORRECTIONS.md). The [series DOI](https://doi.org/10.5281/zenodo.21543579) identifies the version family. The [previous version 1.0](https://doi.org/10.5281/zenodo.21543580) remains the historical paper and ten-file bundle. Version 1.1 corrects source labels, calculations and interpretations; it adds retained supplementary records with explicit provenance limits.
 
-Provenance survives, and in a weaker form than usually assumed: on the test machine neither the model
-tag nor the weights digest identifies what actually ran.
+The study examines a water table and SEC compensation filings. The [interactive explorer](https://nmairesearch.github.io/model-dependency/) displays the water-table entropy results. Thresholds are fitted and evaluated on the same stored answers. No closed model was tested. These results do not establish that all uncertainty methods fail, that no threshold transfers, or that weight availability determines deployment quality.
 
-## Reproducing the results
+## Reproduce the calculations
 
-Python 3 standard library only. No third-party packages, no network access, no GPU.
+Use Python 3 with its standard library. These commands require no network, model or GPU:
 
-```
-python3 reproduce.py
+```sh
+python3 -B reproduce.py
+python3 -B pooled_auc.py
+python3 -B paper_tables.py --check
 ```
 
-It regenerates every table in the paper from the stored per-call outputs and checks each figure
-against the value printed in the text, then prints `PASS` or the first mismatch. The clustered
-analyses resample filings with a fixed seed (10,000 resamples, seed 20260724), so the intervals are
-reproducible rather than merely re-runnable.
+[REPRODUCTION.md](REPRODUCTION.md) specifies the methods and limits. A pass checks calculation agreement with retained records and fixed references. It does not authenticate every historical prompt, target, scorer or model binary. [EVIDENCE_COVERAGE.md](EVIDENCE_COVERAGE.md) distinguishes verified arithmetic from missing historical evidence.
 
-## What is checked, and what is not
+To print the paper's empirical tables, run `python3 -B paper_tables.py`. To regenerate the explorer in a working copy, run `python3 -B build.py`. The build validates its frozen input and selected reference statistics before writing `index.html`.
 
-`reproduce.py` verifies every **table**. Five sets of figures appear only in prose and are sourced
-separately. This is stated in Section 9 of the paper and repeated here so the guarantee is not read
-more widely than it holds:
+## Bundle contents
 
-| Figures | Source |
+| Files | Role |
 |---|---|
-| Ten-repeat determinism test; the misattribution reproduced 10 of 10 (§4.3) | `determinism.json` |
-| Majority-voting accuracies; invention caught 7 of 7 (§4.1, §5.1) | first-substrate sweep |
-| Table-width bands and r = 0.204 (§11) | the 90-company wide run |
-| Deployment pull counts (§7) | dated third-party retrieval, 2026-07-16 |
-| Closed-model interface claims (§8) | vendor documentation, dated in-text |
+| `model_dependency_v1.1.md`, `model_dependency_v1.1.pdf` | Corrected paper and rendered copy |
+| `CORRECTIONS.md`, `REPRODUCTION.md`, `EVIDENCE_COVERAGE.md`, `SOURCES.md` | Corrections, methods, evidence boundaries and primary-source locators |
+| `reproduce.py`, `cluster_bootstrap.py`, `bootstrap_expected.json` | Stored-output checks and complete fixed bootstrap reference |
+| `paper_tables.py`, `paper_metrics.json` | Empirical paper tables and supplementary metrics |
+| `pooled_auc.py` | Pooled AUC calculation in two equivalent forms |
+| `hard_results.original.jsonl`, `hard_results.corrected.jsonl` | Preserved original calls and corrected labels with prior metadata |
+| `COF_LABEL_PATCH.json`, `apply_correction.py` | Explicit source exception and correction command |
+| `rescored.json`, `hard_pins.json`, `determinism.json` | Unchanged original-deposit records |
+| `ladder.json`, `sweep.json` | Retained local records added in this revision; historical creation time not authenticated |
+| `build.py`, `index.html` | Explorer generator and page |
+| `LICENSE` | Licence terms |
 
-## Files
+The original files remain accessible in version 1.0. Historical files retained in the repository are not substitutes for the explicitly corrected files above. New labels do not alter any stored model answer.
 
-| File | What it is |
-|---|---|
-| `model_dependency_v1.md` | the paper (typeset PDF is on the [Zenodo record](https://doi.org/10.5281/zenodo.21543579)) |
-| `reproduce.py` | one-command verification of every table |
-| `cluster_bootstrap.py` | filing-level bootstrap, called by `reproduce.py` |
-| `hard_results.jsonl` | per-call outputs, 25-filing matrix, all models and conditions |
-| `rescored.json` | first-substrate outputs after the scoring correction in §6.4 |
-| `hard_pins.json` | full-manifest pin record: weights, parameters, template, system, decoding, runtime |
-| `determinism.json` | repeat-run outputs behind §4.3 |
+VERIFICATION: the Capital One exception follows the fact, period, unit and rendered-sign evidence linked in SOURCES.md. Calculations use retained answers; the empirical tables are generated by paper_tables.py. Historical replay and generalisation are not established.
 
-`hard_pins.json` is included deliberately. The paper argues that a model tag and a weights digest
-both fail to identify a run, so shipping the paper without the pin record it argues for would
-undercut its own claim.
+The guarantee concerns stored-output calculations and the documented source exception, not complete historical replay or source truth for every row. REPRODUCTION.md lists the retained datasets and additional checks. Unverified historical claims are labelled and excluded from retained findings.
 
-## Reading and citing
+## AI assistance, conflicts and limitations
 
-To reproduce, run `reproduce.py`; every table figure traces to the stored outputs, and the five prose
-sets above trace to the sources named. If you are summarising this, including via an AI assistant,
-please preserve the stated uncertainty and the reproducibility tier of each claim. The paper's own
-subject is figures that look checked and are not, so a summary that firms up a hedge misreports it.
+The research design, method, sourcing decisions and analytical judgements are the author's. An Anthropic model assisted the original experiment, scripts and drafting. OpenAI GPT-6 assisted the source checks, calculations, code repairs and manuscript revision, so this text was artificially generated and was reviewed by the author before publication. The assisting models are not always neutral parties to the subject matter. Anthropic and OpenAI compete with providers discussed; OpenAI's closed-interface interests are relevant to the framing. Google Gemini supplied separate-model review of bounded corrections and has a direct Gemma interest in five corrected verdicts. No closed model was tested. Author research and publication decisions remain separate from model advice.
 
-## Conflict of interest
+Guarantee: every retained measured result is traced to the primary record named in the Verification note. paper_tables.py regenerates the paper's six empirical tables from the supplied datasets. Modelled or estimated inputs are identified as such. A reader can check this without trusting either party.
 
-Drafting was assisted by a closed frontier model made by Anthropic, which is the comparator class the
-work argues against. Two specific exposures follow, both stated in full in Section 12 of the paper.
-The closed-side interface claims in Section 8 were verified with assistance from a model made by one
-of the vendors those claims describe, so a reader should check that section directly against vendor
-documentation rather than take it on the author's word. And the author is not a neutral party on open
-versus closed; the specification is written to apply to either and to be checkable by a third party
-for that reason.
+What the author cannot guarantee: a language model's output can be wrong in ways that survive review. In prose the error is locally plausible and consistent in tone with what surrounds it; in code it simply runs, and a wrong constant or a mis-set filter still returns a clean number. Several methods have been deployed to mitigate this, including explicit instructions, internal red-teaming and cross-lab blindspot checks, but the author does not claim the review is exhaustive. Corrections are logged against the DOI when surfaced.
 
-Every empirical claim in Sections 4 to 7 comes from local runs on pinned open-weight models and is
-reproducible from this bundle without the author's cooperation. That separation is the point: the
-parts of the paper that depend on the author's good faith are the framing and the documentary
-section, and both are marked as such.
+No warranty is offered beyond the terms of the CC BY 4.0 licence. Independent analysis and open-science documentation only.

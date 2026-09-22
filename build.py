@@ -1,31 +1,17 @@
 #!/usr/bin/env python3
-"""build.py - generate the threshold explorer (index.html) from rescored.json.
+"""Generate the water-table entropy explorer from the frozen first-substrate data.
 
-    python3 build.py
-
-WHAT THIS IS. Section 5 of the paper reports that top-20 truncated token entropy does not
-detect misattribution: at chance where the errors concentrate, and with no threshold that
-transfers between models. A table states that. This front-end lets a reader set the operating
-point themselves and watch it fail, which is the only honest way to show a negative result:
-if some threshold did work, the reader would find it here.
-
-The paper also reports that the AGGREGATE catch rate swings from 8% to 20% depending on the
-percentile convention, while the per-model result does not swing. That fragility is exposed as
-a control rather than buried in a footnote, so the reader can reproduce the swing in two clicks.
-
-SELF-CHECK. Before writing any HTML this script recomputes the published Section 5 table from
-rescored.json and asserts it against the values transcribed from the paper. If the tool and the
-paper ever disagree, the build fails and no page is written. A tool that could silently drift
-from its own paper would be an instance of the failure this paper is about.
-
-Stdlib only, matching the project's no-dependency house style.
-
-COI: assisted by an Anthropic model, a closed model, the comparator this work argues against.
+Run python3 -B build.py. The input digest and selected reference statistics are
+checked before writing index.html. Regime-specific statistics are recomputed in
+the browser. This is descriptive, in-sample exploration, not a deployment test.
+Original implementation: Anthropic-assisted. Repair: OpenAI GPT-6-assisted.
 """
+import hashlib
 import json
 import statistics
 import sys
 from pathlib import Path
+from reproduce import INPUT_SHA256
 
 HERE = Path(__file__).parent
 DOI = "10.5281/zenodo.21543579"
@@ -76,7 +62,11 @@ def self_check(rows):
 
 
 def main():
-    rows = json.loads((HERE / "rescored.json").read_text())["rows"]
+    source = (HERE / "rescored.json").read_bytes()
+    if hashlib.sha256(source).hexdigest() != INPUT_SHA256['rescored.json']:
+        print('BUILD REFUSED: rescored.json differs from the frozen input.')
+        return 1
+    rows = json.loads(source)["rows"]
 
     failures = self_check(rows)
     if failures:
@@ -91,26 +81,28 @@ def main():
     idx = {m: i for i, m in enumerate(order)}
     verdict_code = {"CORRECT": 0, "MISATTRIBUTED": 1}
 
-    # Only rows carrying an entropy value are usable by a detector. The 62 excluded rows are
-    # abstentions, where the model returned no figure and so there is nothing to score.
+    # The detector comparison includes only correct and misattributed responses
+    # with recorded entropy. Invention is a separate error class.
     packed, dropped = [], 0
     for r in rows:
         if r["entropy"] is None or r["verdict_new"] not in verdict_code:
             dropped += 1
             continue
         packed.append([idx[r["model"]], 0 if r["regime"] == "vanilla" else 1,
-                       verdict_code[r["verdict_new"]], round(r["entropy"], 9)])
+                       verdict_code[r["verdict_new"]], r["entropy"]])
 
     n_abstain = sum(1 for r in rows if r["verdict_new"] == "ABSTAINED")
     n_invent = sum(1 for r in rows if r["verdict_new"] == "INVENTED")
     print(f"packed {len(packed)} scoreable calls; dropped {dropped} "
-          f"({n_abstain} abstentions, {n_invent} inventions, no figure to score)")
+          f"({n_abstain} abstentions, {n_invent} inventions)")
 
     payload = {
         "models": order,
         "acc": {m: PAPER[m][0] for m in order},
         "auc": {m: PAPER[m][3] for m in order},
         "rows": packed,
+        "all_calls": [[idx[r['model']], 0 if r['regime'] == 'vanilla' else 1,
+                       r['verdict_new']] for r in rows],
         "dropped": dropped,
         "abstain": n_abstain,
         "invent": n_invent,
@@ -127,7 +119,7 @@ TEMPLATE = r"""<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Open-Weight Error-Detection Audit · an operating-point explorer</title>
-<meta name="description" content="Set the false-alarm budget yourself and watch token entropy fail to detect misattribution in numeric extraction from SEC filings. Interactive front-end to The Model Is a Dependency.">
+<meta name="description" content="Explore token-entropy thresholds on stored water-table extraction results, with model and decoding-regime counts. Companion to The Model Is a Dependency.">
 <style>
   :root{
     --bg:#fff; --card:#fff; --fill:#1a365d; --fill-fg:#f8fafc;
@@ -190,8 +182,9 @@ TEMPLATE = r"""<!DOCTYPE html>
   .legend{display:flex;gap:20px;align-items:center;font-size:12.5px;color:var(--slate);
     margin:14px 0 2px;flex-wrap:wrap}
   .key{display:inline-flex;align-items:center;gap:7px}
-  .strips{border:1px solid var(--line);border-radius:8px;padding:12px 14px 6px;margin-top:8px}
-  .srow{display:flex;align-items:center;gap:10px;margin-bottom:1px}
+  .strips{border:1px solid var(--line);border-radius:8px;padding:12px 14px 6px;margin-top:8px;overflow-x:auto}
+  .srow{display:flex;align-items:center;gap:10px;margin-bottom:1px;min-width:650px}
+  .table-scroll{overflow-x:auto}
   .slab{width:112px;font-size:12px;color:var(--body);text-align:right;flex:none;
     white-space:nowrap}
   .sacc{width:38px;font-size:11.5px;color:var(--slate);text-align:right;flex:none;
@@ -246,12 +239,13 @@ if(t){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</s
 
   <p style="margin:0 0 10px;font-size:13px"><a href="https://nmairesearch.github.io/" style="text-decoration:none">&larr; NM AI Research &middot; research portfolio</a></p>
   <h1>Open-Weight Error-Detection Audit</h1>
-  <p class="sub">An open-weight deployment gets token-level uncertainty for free, and it is the usual answer to &ldquo;how would you know the model got it wrong?&rdquo;. Set the operating point yourself and watch what it catches. The task is numeric extraction from SEC compensation tables, scored against each filer&rsquo;s own XBRL tags, so a wrong answer is a specific wrong figure rather than a matter of opinion.</p>
+  <p class="sub">Explore the recorded top-20 token entropy of numeric answers extracted from a small water table. Select a threshold convention and decoding regime to inspect detected misattributions and false alarms. Thresholds are fitted and evaluated on these same stored answers.</p>
+  <p class="note"><b>Correction notice.</b> The original paper and archived bundle contain claims corrected in the <a href="https://github.com/NMAIResearch/model-dependency/blob/main/CORRECTIONS.md">correction record</a>. This explorer uses the first, water-table substrate. The SEC compensation experiment is a separate substrate. The corrected paper is supplied as version 1.1; the original version remains preserved.</p>
   <p class="stamp">Interactive front-end over the frozen v1.0 dataset (Section 5) &middot; canonical record: <a href="https://doi.org/__DOI__" target="_blank" rel="noopener">DOI __DOI__</a> &middot; <a href="https://github.com/NMAIResearch/model-dependency" target="_blank" rel="noopener">code &amp; data</a> &middot; NM AI Research, ORCID 0009-0003-4213-7769 &middot; CC BY 4.0</p>
 
   <div class="controls">
     <div class="ctl grow">
-      <label for="fa">False-alarm budget: how many correct answers you accept flagging</label>
+      <label for="fa">Nominal false-alarm target</label>
       <input id="fa" type="range" min="0" max="20" step="0.5" value="5">
       <div><span class="budget" id="fav">5.0%</span> <span class="dim" id="fad"></span></div>
     </div>
@@ -276,17 +270,17 @@ if(t){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</s
 
   <h2>Per model, at your operating point</h2>
   <p class="note">The threshold is fitted <em>per model</em> on that model&rsquo;s own correct answers, which is the most favourable case for the detector: it is allowed to calibrate on the answer key. Every rate is shown as a count over its denominator.</p>
-  <table id="tbl">
+  <div class="table-scroll"><table id="tbl">
     <thead><tr>
       <th>model</th><th>accuracy</th><th>misattributions</th><th>threshold H</th>
       <th>caught</th><th>catch rate</th><th>false alarms</th><th>AUC</th>
     </tr></thead>
     <tbody id="rows"></tbody>
     <tfoot id="tfoot"></tfoot>
-  </table>
+  </table></div>
 
   <h2>Where the errors actually sit</h2>
-  <p class="note">One row per model, one mark per model call, positioned by entropy. The axis is logarithmic because the values span seven orders of magnitude, which is itself the finding below. If entropy detected misattribution, the red marks would sit to the right of the line and the blue ones to the left.</p>
+  <p class="note">One row per model and one mark per included call, positioned by entropy on a logarithmic axis. Values below the plotted floor share its left edge. Red marks to the right of the threshold are detected misattributions; blue marks there are false alarms.</p>
   <div class="legend">
     <span class="key"><svg width="14" height="14"><circle cx="7" cy="7" r="4.5" fill="var(--mCorrect)" fill-opacity=".55" stroke="var(--mCorrect)"></circle></svg> correct answer</span>
     <span class="key"><svg width="14" height="14"><path d="M7 2.2 L12 11.4 L2 11.4 Z" fill="var(--mError)" fill-opacity=".75" stroke="var(--mError)"></path></svg> misattribution</span>
@@ -295,18 +289,19 @@ if(t){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</s
   <div class="strips" id="strips"></div>
 
   <h2>Does a threshold transfer between models?</h2>
-  <p class="note">Fit the threshold on the model in the row, then apply that same number to the model in the column, and read off how many of <em>its</em> correct answers get flagged. The outlined diagonal is your chosen budget by construction. Every other cell is what happens if you carry a calibrated threshold across to another model.</p>
+  <p class="note">Fit the threshold on the model in the row, then apply it to the model in the column. Each cell reports flagged correct answers. The outlined diagonal shows the observed rate on the calibration model. Ties, finite counts and percentile convention can make this differ from the nominal target.</p>
   <div style="overflow-x:auto"><table class="matrix" id="mx"></table></div>
   <p class="note" id="mxsum"></p>
 
   <div class="foot">
-    <p><b>What this shows.</b> Top-20 truncated token entropy, the uncertainty signal an open-weight deployment gets without extra work, tested as a detector for misattribution: the model returning a real figure from the wrong row or column. It is at chance where the errors concentrate (AUC 0.490 and 0.500 on the two models carrying 46 and 26 errors), and it separates only where errors are already rare. Move the budget to its maximum and watch what still is not caught on the models you would actually deploy.</p>
-    <p><b>Why the convention toggle is here.</b> The aggregate catch rate is convention-dependent, swinging 8% to 20% across percentile methods and pooling because it is dominated by one low-accuracy model. The per-model result does not swing. That is why the paper leads with the per-model figure, and the toggle is exposed so you can reproduce the swing rather than take it on trust. Every aggregate on this page is computed per model and then summed, at the operating point you set, so the tile is a count of what your own threshold would have caught rather than a pooled figure.</p>
-    <p><b>What it does not show.</b> This is one signal (entropy) on one task (numeric extraction) against one ground truth (the filer&rsquo;s own XBRL tags), on nine small open-weight models run locally. It is not a claim that no uncertainty method works, and semantic-entropy and self-consistency methods are discussed and cited in the paper rather than tested here. The two interventions that did raise accuracy, model capacity and majority voting over presentations, are black-box and need no weights, which is the paper&rsquo;s point.</p>
+    <p><b>What this shows.</b> Top-20 truncated token entropy is compared with the stored labels for correct and misattributed water-table answers. AUC and accuracy are recomputed for the selected decoding regime. AUC 0.5 is the chance-ranking baseline; small error counts give imprecise estimates, and no-error groups have no defined AUC.</p>
+    <p><b>Why the convention toggle is here.</b> Nearest-rank and interpolated percentiles can yield different thresholds and detection counts on finite samples. Each aggregate on this page sums per-model counts at the selected operating point. Changing the convention can change individual model results as well as the aggregate.</p>
+    <p><b>What it does not show.</b> This is an in-sample exploration of one measured signal. It does not test all thresholds, establish deployment accuracy or compare open and closed models. Semantic entropy and response-level probability estimators are different methods and were not evaluated here. The separate SEC experiment uses filing-derived targets and a documented source-sign exception; it is not the data displayed on this page.</p>
     <p><b>Denominators.</b> 594 model calls, 9 models over 2 decoding regimes. <span id="dropnote"></span> Counts, not percentages, are the primary display throughout; where an N is small the count makes that visible.</p>
-    <p><b>Reproducing this.</b> The page is generated by <code>build.py</code> from <code>rescored.json</code>, both in the <a href="https://github.com/NMAIResearch/model-dependency" target="_blank" rel="noopener">repository</a> and on the <a href="https://doi.org/__DOI__" target="_blank" rel="noopener">Zenodo record</a>. Python 3 standard library, no dependencies. The build recomputes the paper&rsquo;s Section 5 table and refuses to write this page if the two disagree.</p>
-    <p><b>Conflict of interest.</b> Drafting was assisted by a closed frontier model made by Anthropic, the comparator class this work argues against. Every empirical claim here comes from local runs on pinned open-weight models and is reproducible from the bundle without the author&rsquo;s cooperation. Stated in full in Section 12 of the paper.</p>
-    <p><b>The paper.</b> This is a front-end to Section 5 of <em>The Model Is a Dependency: Testing the Audit Case for Open Weights in Finance</em>, NM AI Research, version 1.0, July 2026, <a href="https://doi.org/__DOI__" target="_blank" rel="noopener">10.5281/zenodo.21543579</a>. The paper covers the provenance case, the deployment denominator and the structure-versus-scale result as well; this page takes only the detector test.</p>
+    <p><b>Reproducing this.</b> The page is generated by <code>build.py</code> from <code>rescored.json</code> in the <a href="https://github.com/NMAIResearch/model-dependency">repository</a>. The build checks the frozen input digest and selected reference statistics before writing. The original Zenodo deposit does not contain this explorer build. A successful build does not validate source truth, every paper claim or complete historical replay.</p>
+    <p><b>Verification.</b> The displayed rates derive from the frozen stored-answer records and the selected regime. The build checks input identity and selected reference values. This does not certify the historical prompts or labels, external accuracy, or the whole paper.</p>
+    <p><b>Conflict of interest.</b> The original implementation was Anthropic-assisted. OpenAI GPT-6 assisted the correction and explorer repair. OpenAI competes with providers discussed. The Google reviewer has a direct Gemma interest. No closed model was tested in the benchmark; separate-model advice does not establish every historical claim.</p>
+    <p><b>The paper.</b> This page accompanies the first-substrate entropy results from <em>The Model Is a Dependency: Provenance and Error Detection in Financial Data Extraction</em>. Read the <a href="https://doi.org/__DOI__">paper and bundle series</a> or the <a href="https://doi.org/10.5281/zenodo.21543580">original version 1.0</a>. Read the <a href="https://github.com/NMAIResearch/model-dependency/blob/main/CORRECTIONS.md">correction record</a> before reusing its claims.</p>
     <p>NM AI Research &middot; ORCID <a href="https://orcid.org/0009-0003-4213-7769" target="_blank" rel="noopener">0009-0003-4213-7769</a> &middot; CC BY 4.0 &middot; independent research, not investment advice.</p>
   </div>
 
@@ -325,6 +320,18 @@ const xpc = h => (lg(h) - LO) / (HI - LO) * 100;
 
 function subset(){
   return state.reg === "both" ? ROWS : ROWS.filter(r => r[1] === +state.reg);
+}
+function accuracyFor(modelIndex){
+  const calls = D.all_calls.filter(r => r[0] === modelIndex &&
+    (state.reg === 'both' || r[1] === +state.reg));
+  const correct = calls.filter(r => r[2] === 'CORRECT').length;
+  return {correct, total: calls.length, value: calls.length ? 100 * correct / calls.length : null};
+}
+function aucFor(correct, wrong){
+  if (!correct.length || !wrong.length) return null;
+  let wins = 0;
+  for (const x of wrong) for (const y of correct) wins += x > y ? 1 : x === y ? 0.5 : 0;
+  return wins / (correct.length * wrong.length);
 }
 // [correct entropies, misattributed entropies] per model, ascending
 function split(rows){
@@ -352,7 +359,8 @@ function render(){
   const fa = state.fa;
   const per = MODELS.map((m, i) => {
     const [cor, mis] = by[i], t = thresh(cor, fa);
-    return {m, acc: D.acc[m], auc: D.auc[m], n: cor.length + mis.length,
+    const accuracy = accuracyFor(i);
+    return {m, acc: accuracy.value, accuracy, auc: aucFor(cor, mis), n: cor.length + mis.length,
             cor, mis, t, caught: t === null ? 0 : above(mis, t),
             fp: t === null ? 0 : above(cor, t)};
   });
@@ -367,7 +375,7 @@ function render(){
 
   document.getElementById("fav").textContent = fa.toFixed(1) + "%";
   document.getElementById("fad").textContent =
-    "of correct answers sent for review, per model, by construction";
+    "calibrated on stored correct answers; observed flags are shown below";
 
   document.getElementById("tiles").innerHTML = `
     <div class="tile ${tCau === 0 ? "bad" : ""}">
@@ -377,13 +385,13 @@ function render(){
     <div class="tile bad">
       <div class="k">Caught on models above 76% accuracy</div>
       <div class="v">${uCau} <span style="font-size:17px;color:var(--slate)">of ${uMis}</span></div>
-      <div class="d">the four models you would actually deploy</div></div>
+      <div class="d">a descriptive subgroup, selected using accuracy in this regime; no deployment recommendation</div></div>
     <div class="tile">
       <div class="k">Correct answers flagged</div>
       <div class="v">${tFp} <span style="font-size:17px;color:var(--slate)">of ${tCor}</span></div>
       <div class="d">the review cost you paid for that catch</div></div>
     <div class="tile">
-      <div class="k">Reviews per error found</div>
+      <div class="k">False alarms per detected error</div>
       <div class="v">${tCau ? (tFp / tCau).toFixed(1) : "&infin;"}</div>
       <div class="d">correct answers re-read for each real error surfaced</div></div>`;
 
@@ -392,7 +400,7 @@ function render(){
     const z = p.mis.length && p.caught === 0 ? "z" : "";
     return `<tr>
       <td>${p.m}</td>
-      <td>${p.acc}%</td>
+      <td>${p.acc === null ? 'n/a' : p.acc.toFixed(0) + '%'} (${p.accuracy.correct}/${p.accuracy.total})</td>
       <td>${p.mis.length || '<span class="dim">0</span>'}</td>
       <td>${p.t === null ? '<span class="dim">n/a</span>' : fmtH(p.t)}</td>
       <td class="${z}">${p.mis.length ? p.caught + " of " + p.mis.length : '<span class="dim">n/a</span>'}</td>
@@ -431,7 +439,7 @@ function strips(per){
         `<line x1="${xpc(p.t)}%" y1="1" x2="${xpc(p.t)}%" y2="${H-1}" stroke="var(--navy)"
            stroke-width="2" stroke-dasharray="3 2"></line>`;
       return `<div class="srow">
-        <div class="slab">${p.m}</div><div class="sacc">${p.acc}%</div>
+        <div class="slab">${p.m}</div><div class="sacc">${p.acc === null ? 'n/a' : p.acc.toFixed(0) + '%'}</div>
         <div class="strip"><svg width="100%" height="${H}" style="display:block">
           <line x1="0" y1="${H/2}" x2="100%" y2="${H/2}" class="grid"></line>
           ${marks}${line}</svg></div></div>`;
@@ -459,9 +467,10 @@ function matrix(per, by){
     per.map((p, i) => `<tr><th class="rowh">${p.m}</th>` +
       per.map((q, j) => {
         const v = cells[i][j];
+        const count = p.t === null ? null : above(q.cor, p.t);
         return `<td class="${i === j ? "diag" : ""}" style="background:${col(v)};color:${ink(v)}"
-          data-t="threshold fitted on ${p.m} (H ${p.t === null ? "n/a" : fmtH(p.t)}), applied to ${q.m}: flags ${v === null ? "n/a" : v.toFixed(0) + "% of its " + q.cor.length + " correct answers"}"
-        >${v === null ? "&ndash;" : v.toFixed(0) + "%"}</td>`;
+          data-t="threshold fitted on ${p.m} (H ${p.t === null ? "n/a" : fmtH(p.t)}), applied to ${q.m}: flags ${v === null ? "n/a" : count + " of " + q.cor.length + " correct answers"}"
+        >${v === null ? "n/a" : count + "/" + q.cor.length + "<br>" + v.toFixed(0) + "%"}</td>`;
       }).join("") + `</tr>`).join("") + `</tbody>`;
 
   const off = [];
@@ -470,8 +479,8 @@ function matrix(per, by){
   document.getElementById("mxsum").innerHTML =
     `<b>${at0 + at100} of ${off.length}</b> cross-model transfers land at an extreme: ` +
     `${at0} flag nothing at all and ${at100} flag essentially everything. ` +
-    `A threshold calibrated on one model carries no meaning on another, ` +
-    `because entropy on correct answers spans roughly 700-fold at identical accuracy.`;
+    `These are observed false-alarm rates at the selected operating point. ` +
+    `They do not establish that every transferable threshold must fail.`;
 }
 
 // controls
@@ -499,9 +508,9 @@ document.addEventListener("mouseover", e => {
 document.addEventListener("mouseout", () => { tip.style.opacity = 0; });
 
 document.getElementById("dropnote").textContent =
-  D.dropped + " calls carry no entropy value and are excluded here (" + D.abstain +
-  " abstentions and " + D.invent + " inventions, where the model returned no figure from the " +
-  "filing to score), leaving " + D.rows.length + " scoreable calls.";
+  D.dropped + " calls are excluded from the correct-versus-misattributed entropy comparison (" +
+  D.abstain + " abstentions and " + D.invent + " inventions), leaving " + D.rows.length +
+  " included calls before the regime filter. Accuracy includes all calls in the selected regime; AUC uses only its correct and misattributed calls.";
 render();
 </script>
 <script>(function(){

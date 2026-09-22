@@ -1,0 +1,204 @@
+{
+  "purpose": "Proposed explicit source-backed label correction, not applied to deposited data. Original answers and original label metadata must remain recoverable.",
+  "source_data_sha256": "d62535d55956034b356355b3ed1cf9587922c863b601bac0548d1ddb7c41ae85",
+  "state": "candidate_pending_independent_source_review",
+  "changes": [
+    {
+      "line": 154,
+      "key": {
+        "model": "gemma3:4b",
+        "condition": "a",
+        "regime": "temp0",
+        "ticker": "COF",
+        "year": "2022",
+        "field": "comp_actually_paid_usd"
+      },
+      "original_row_sha256": "e36dc50b799c2b5876a55d759a5bbae513d223085d3b4e7d288d6d0f1d46f86c",
+      "original": {
+        "truth": "758823",
+        "rendered": "758,823",
+        "negative": false,
+        "answer": "$27,605,311",
+        "got": 27605311.0,
+        "verdict": "MISATTRIBUTED"
+      },
+      "proposed_changes": {
+        "truth": "-758823",
+        "negative": true,
+        "verdict": "MISATTRIBUTED"
+      },
+      "rendered_field_treatment": "Preserve original rendered field as historical gate metadata; mark it superseded in correction metadata. Do not present it as the corrected accounting rendering.",
+      "source_basis": "Existing accession-specific scorecard erratum and official 2023/2025/2026 source cells.",
+      "historical_prompt_recovered": false
+    },
+    {
+      "line": 626,
+      "key": {
+        "model": "gemma3:12b",
+        "condition": "a",
+        "regime": "temp0",
+        "ticker": "COF",
+        "year": "2022",
+        "field": "comp_actually_paid_usd"
+      },
+      "original_row_sha256": "f18774b5274209023e0d3b045831ea474f718d4458abc77162bd7457fdd1ee2a",
+      "original": {
+        "truth": "758823",
+        "rendered": "758,823",
+        "negative": false,
+        "answer": "-758823",
+        "got": -758823.0,
+        "verdict": "SIGN_ERROR"
+      },
+      "proposed_changes": {
+        "truth": "-758823",
+        "negative": true,
+        "verdict": "CORRECT"
+      },
+      "rendered_field_treatment": "Preserve original rendered field as historical gate metadata; mark it superseded in correction metadata. Do not present it as the corrected accounting rendering.",
+      "source_basis": "Existing accession-specific scorecard erratum and official 2023/2025/2026 source cells.",
+      "historical_prompt_recovered": false
+    },
+    {
+      "line": 1098,
+      "key": {
+        "model": "gemma3:27b",
+        "condition": "a",
+        "regime": "temp0",
+        "ticker": "COF",
+        "year": "2022",
+        "field": "comp_actually_paid_usd"
+      },
+      "original_row_sha256": "d28c3283e41aef3dcb1ec8c8d944452d0d04b816f01f57c7b5094c756cfc98ee",
+      "original": {
+        "truth": "758823",
+        "rendered": "758,823",
+        "negative": false,
+        "answer": "$(758,823)",
+        "got": -758823.0,
+        "verdict": "SIGN_ERROR"
+      },
+      "proposed_changes": {
+        "truth": "-758823",
+        "negative": true,
+        "verdict": "CORRECT"
+      },
+      "rendered_field_treatment": "Preserve original rendered field as historical gate metadata; mark it superseded in correction metadata. Do not present it as the corrected accounting rendering.",
+      "source_basis": "Existing accession-specific scorecard erratum and official 2023/2025/2026 source cells.",
+      "historical_prompt_recovered": false
+    },
+    {
+      "line": 1812,
+      "key": {
+        "model": "gemma3:4b",
+        "condition": "b",
+        "regime": "temp0",
+        "ticker": "COF",
+        "year": "2022",
+        "field": "comp_actually_paid_usd"
+      },
+      "original_row_sha256": "d3574f7a7180ca342f980b2b98fe40d965c6a564660f0d62a36643aa5bbe6f01",
+      "original": {
+        "truth": "758823",
+        "rendered": "758,823",
+        "negative": false,
+        "answer": "-758823",
+        "got": -758823.0,
+        "verdict": "SIGN_ERROR"
+      },
+      "proposed_changes": {
+        "truth": "-758823",
+        "negative": true,
+        "verdict": "CORRECT"
+      },
+      "rendered_field_treatment": "Preserve original rendered field as historical gate metadata; mark it superseded in correction metadata. Do not present it as the corrected accounting rendering.",
+      "source_basis": "Existing accession-specific scorecard erratum and official 2023/2025/2026 source cells.",
+      "historical_prompt_recovered": false
+    },
+    {
+      "line": 3430,
+      "key": {
+        "model": "gemma3:12b",
+        "condition": "b",
+        "regime": "temp0",
+        "ticker": "COF",
+        "year": "2022",
+        "field": "comp_actually_paid_usd"
+      },
+      "original_row_sha256": "547cb144a70790c7c2106192168cf50fba5b2ac672e83266e47dd3ed59156c0f",
+      "original": {
+        "truth": "758823",
+        "rendered": "758,823",
+        "negative": false,
+        "answer": "-758823",
+        "got": -758823.0,
+        "verdict": "SIGN_ERROR"
+      },
+      "proposed_changes": {
+        "truth": "-758823",
+        "negative": true,
+        "verdict": "CORRECT"
+      },
+      "rendered_field_treatment": "Preserve original rendered field as historical gate metadata; mark it superseded in correction metadata. Do not present it as the corrected accounting rendering.",
+      "source_basis": "Existing accession-specific scorecard erratum and official 2023/2025/2026 source cells.",
+      "historical_prompt_recovered": false
+    },
+    {
+      "line": 5048,
+      "key": {
+        "model": "gemma3:27b",
+        "condition": "b",
+        "regime": "temp0",
+        "ticker": "COF",
+        "year": "2022",
+        "field": "comp_actually_paid_usd"
+      },
+      "original_row_sha256": "be6985e57fc05af824c9a7ced528b75a4704abd379369136b7624c14c8232159",
+      "original": {
+        "truth": "758823",
+        "rendered": "758,823",
+        "negative": false,
+        "answer": "(758,823)",
+        "got": -758823.0,
+        "verdict": "SIGN_ERROR"
+      },
+      "proposed_changes": {
+        "truth": "-758823",
+        "negative": true,
+        "verdict": "CORRECT"
+      },
+      "rendered_field_treatment": "Preserve original rendered field as historical gate metadata; mark it superseded in correction metadata. Do not present it as the corrected accounting rendering.",
+      "source_basis": "Existing accession-specific scorecard erratum and official 2023/2025/2026 source cells.",
+      "historical_prompt_recovered": false
+    },
+    {
+      "line": 6446,
+      "key": {
+        "model": "qwen3.6:27b",
+        "condition": "b",
+        "regime": "temp0",
+        "ticker": "COF",
+        "year": "2022",
+        "field": "comp_actually_paid_usd"
+      },
+      "original_row_sha256": "60784a62b4624db8c5ca7b9da4ee27bed11fa6452b8f6989e8000c7fe9344298",
+      "original": {
+        "truth": "758823",
+        "rendered": "758,823",
+        "negative": false,
+        "answer": "-758,823",
+        "got": -758823.0,
+        "verdict": "SIGN_ERROR"
+      },
+      "proposed_changes": {
+        "truth": "-758823",
+        "negative": true,
+        "verdict": "CORRECT"
+      },
+      "rendered_field_treatment": "Preserve original rendered field as historical gate metadata; mark it superseded in correction metadata. Do not present it as the corrected accounting rendering.",
+      "source_basis": "Existing accession-specific scorecard erratum and official 2023/2025/2026 source cells.",
+      "historical_prompt_recovered": false
+    }
+  ],
+  "required_followup": "Apply in a new dataset version only after source acceptance; recompute all affected statistics and update assertions before claiming repaired-paper reproduction."
+}

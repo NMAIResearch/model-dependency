@@ -1,0 +1,6142 @@
+{
+  "pins": {
+    "gemma3:4b": {
+      "model_tag": "gemma3:4b",
+      "weights_digest": "sha256:aeda25e63ebd698fab8638ffb778e68bed908b960d39d0becc650fa981609d25",
+      "layers": {
+        "model": "sha256:aeda25e63ebd698fab8638ffb778e68bed908b960d39d0becc650fa981609d25",
+        "template": "sha256:e0a42594d802e5d31cdc786deb4823edb8adff66094d49de8fffe976d753e348",
+        "license": "sha256:dd084c7d92a3c1c14cc09ae77153b903fd2024b64a100a0cc8ec9316063d2dbc",
+        "params": "sha256:3116c52250752e00dd06b16382e952bd33c34fd79fc4fe3a5d2c77cf7de1b14b"
+      },
+      "stock": true,
+      "diverges_in": [],
+      "shipped_params": "{\"stop\":[\"\\u003cend_of_turn\\u003e\"],\"temperature\":1,\"top_k\":64,\"top_p\":0.95}",
+      "architecture": "gemma3",
+      "parameters": "4.3B",
+      "quantization": "Q4_K_M",
+      "ollama_version": "0.32.0",
+      "gpu": "NVIDIA GeForce RTX 4070 Ti SUPER, 610.43.03",
+      "env": {
+        "OLLAMA_ROOT": "/var/lib/ollama"
+      },
+      "top_k_logprobs": 20
+    },
+    "gemma3:12b": {
+      "model_tag": "gemma3:12b",
+      "weights_digest": "sha256:e8ad13eff07a78d89926e9e8b882317d082ef5bf9768ad7b50fcdbbcd63748de",
+      "layers": {
+        "model": "sha256:e8ad13eff07a78d89926e9e8b882317d082ef5bf9768ad7b50fcdbbcd63748de",
+        "template": "sha256:e0a42594d802e5d31cdc786deb4823edb8adff66094d49de8fffe976d753e348",
+        "license": "sha256:dd084c7d92a3c1c14cc09ae77153b903fd2024b64a100a0cc8ec9316063d2dbc",
+        "params": "sha256:3116c52250752e00dd06b16382e952bd33c34fd79fc4fe3a5d2c77cf7de1b14b"
+      },
+      "stock": true,
+      "diverges_in": [],
+      "shipped_params": "{\"stop\":[\"\\u003cend_of_turn\\u003e\"],\"temperature\":1,\"top_k\":64,\"top_p\":0.95}",
+      "architecture": "gemma3",
+      "parameters": "12.2B",
+      "quantization": "Q4_K_M",
+      "ollama_version": "0.32.0",
+      "gpu": "NVIDIA GeForce RTX 4070 Ti SUPER, 610.43.03",
+      "env": {
+        "OLLAMA_ROOT": "/var/lib/ollama"
+      },
+      "top_k_logprobs": 20
+    },
+    "gemma3:27b": {
+      "model_tag": "gemma3:27b",
+      "weights_digest": "sha256:e796792eba26c4d3b04b0ac5adb01a453dd9ec2dfd83b6c59cbf6fe5f30b0f68",
+      "layers": {
+        "model": "sha256:e796792eba26c4d3b04b0ac5adb01a453dd9ec2dfd83b6c59cbf6fe5f30b0f68",
+        "template": "sha256:e0a42594d802e5d31cdc786deb4823edb8adff66094d49de8fffe976d753e348",
+        "license": "sha256:dd084c7d92a3c1c14cc09ae77153b903fd2024b64a100a0cc8ec9316063d2dbc",
+        "params": "sha256:3116c52250752e00dd06b16382e952bd33c34fd79fc4fe3a5d2c77cf7de1b14b"
+      },
+      "stock": true,
+      "diverges_in": [],
+      "shipped_params": "{\"stop\":[\"\\u003cend_of_turn\\u003e\"],\"temperature\":1,\"top_k\":64,\"top_p\":0.95}",
+      "architecture": "gemma3",
+      "parameters": "27.4B",
+      "quantization": "Q4_K_M",
+      "ollama_version": "0.32.0",
+      "gpu": "NVIDIA GeForce RTX 4070 Ti SUPER, 610.43.03",
+      "env": {
+        "OLLAMA_ROOT": "/var/lib/ollama"
+      },
+      "top_k_logprobs": 20
+    },
+    "qwen2.5:3b": {
+      "model_tag": "qwen2.5:3b",
+      "weights_digest": "sha256:5ee4f07cdb9beadbbb293e85803c569b01bd37ed059d2715faa7bb405f31caa6",
+      "layers": {
+        "model": "sha256:5ee4f07cdb9beadbbb293e85803c569b01bd37ed059d2715faa7bb405f31caa6",
+        "system": "sha256:66b9ea09bd5b7099cbb4fc820f31b575c0366fa439b08245566692c6784e281e",
+        "template": "sha256:eb4402837c7829a690fa845de4d7f3fd842c2adee476d5341da8a46ea9255175",
+        "license": "sha256:b5c0e5cf74cf51af1ecbc4af597cfcd13fd9925611838884a681070838a14a50"
+      },
+      "stock": true,
+      "diverges_in": [],
+      "shipped_params": null,
+      "architecture": "qwen2",
+      "parameters": "3.1B",
+      "quantization": "Q4_K_M",
+      "ollama_version": "0.32.0",
+      "gpu": "NVIDIA GeForce RTX 4070 Ti SUPER, 610.43.03",
+      "env": {
+        "OLLAMA_ROOT": "/var/lib/ollama"
+      },
+      "top_k_logprobs": 20
+    },
+    "qwen2.5:7b": {
+      "model_tag": "qwen2.5:7b",
+      "weights_digest": "sha256:2bada8a7450677000f678be90653b85d364de7db25eb5ea54136ada5f3933730",
+      "layers": {
+        "model": "sha256:2bada8a7450677000f678be90653b85d364de7db25eb5ea54136ada5f3933730",
+        "system": "sha256:66b9ea09bd5b7099cbb4fc820f31b575c0366fa439b08245566692c6784e281e",
+        "template": "sha256:eb4402837c7829a690fa845de4d7f3fd842c2adee476d5341da8a46ea9255175",
+        "license": "sha256:832dd9e00a68dd83b3c3fb9f5588dad7dcf337a0db50f7d9483f310cd292e92e"
+      },
+      "stock": true,
+      "diverges_in": [],
+      "shipped_params": null,
+      "architecture": "qwen2",
+      "parameters": "7.6B",
+      "quantization": "Q4_K_M",
+      "ollama_version": "0.32.0",
+      "gpu": "NVIDIA GeForce RTX 4070 Ti SUPER, 610.43.03",
+      "env": {
+        "OLLAMA_ROOT": "/var/lib/ollama"
+      },
+      "top_k_logprobs": 20
+    },
+    "llama3.2:3b": {
+      "model_tag": "llama3.2:3b",
+      "weights_digest": "sha256:dde5aa3fc5ffc17176b5e8bdc82f587b24b2678c6c66101bf7da77af9f7ccdff",
+      "layers": {
+        "model": "sha256:dde5aa3fc5ffc17176b5e8bdc82f587b24b2678c6c66101bf7da77af9f7ccdff",
+        "template": "sha256:966de95ca8a62200913e3f8bfbf84c8494536f1b94b49166851e76644e966396",
+        "license": "sha256:a70ff7e570d97baaf4e62ac6e6ad9975e04caa6d900d3742d37698494479e0cd",
+        "params": "sha256:56bb8bd477a519ffa694fc449c2413c6f0e1d3b1c88fa7e3c9d88d3ae49d4dcb"
+      },
+      "stock": true,
+      "diverges_in": [],
+      "shipped_params": "{\"stop\":[\"\\u003c|start_header_id|\\u003e\",\"\\u003c|end_header_id|\\u003e\",\"\\u003c|eot_id|\\u003e\"]}",
+      "architecture": "llama",
+      "parameters": "3.2B",
+      "quantization": "Q4_K_M",
+      "ollama_version": "0.32.0",
+      "gpu": "NVIDIA GeForce RTX 4070 Ti SUPER, 610.43.03",
+      "env": {
+        "OLLAMA_ROOT": "/var/lib/ollama"
+      },
+      "top_k_logprobs": 20
+    },
+    "mistral:7b": {
+      "model_tag": "mistral:7b",
+      "weights_digest": "sha256:f5074b1221da0f5a2910d33b642efa5b9eb58cfdddca1c79e16d7ad28aa2b31f",
+      "layers": {
+        "model": "sha256:f5074b1221da0f5a2910d33b642efa5b9eb58cfdddca1c79e16d7ad28aa2b31f",
+        "license": "sha256:43070e2d4e532684de521b885f385d0841030efa2b1a20bafb76133a5e1379c1",
+        "template": "sha256:1ff5b64b61b9a63146475a24f70d3ca2fd6fdeec44247987163479968896fc0b",
+        "params": "sha256:ed11eda7790d05b49395598a42b155812b17e263214292f7b87d15e14003d337"
+      },
+      "stock": true,
+      "diverges_in": [],
+      "shipped_params": "{\"stop\":[\"[INST]\",\"[/INST]\"]}",
+      "architecture": "llama",
+      "parameters": "7.2B",
+      "quantization": "Q4_K_M",
+      "ollama_version": "0.32.0",
+      "gpu": "NVIDIA GeForce RTX 4070 Ti SUPER, 610.43.03",
+      "env": {
+        "OLLAMA_ROOT": "/var/lib/ollama"
+      },
+      "top_k_logprobs": 20
+    },
+    "qwen3.6:27b": {
+      "model_tag": "qwen3.6:27b",
+      "weights_digest": "sha256:83c54730a5fea8a0958598c01617c1419c431e93b33bacf980b49a420c798926",
+      "layers": {
+        "model": "sha256:83c54730a5fea8a0958598c01617c1419c431e93b33bacf980b49a420c798926",
+        "license": "sha256:5f3a3c817e78f5b8a4ad2d2c458a3e4b2cce470d6c12642c4eeb12cb8a9bf51d",
+        "params": "sha256:86eff881e8d2c2b1caa3966ba775d007f76a693d8541d0973b1bd2aab4214a43"
+      },
+      "stock": true,
+      "diverges_in": [],
+      "shipped_params": "{\"min_p\":0,\"presence_penalty\":1.5,\"repeat_penalty\":1,\"temperature\":1,\"top_k\":20,\"top_p\":0.95}",
+      "architecture": "qwen35",
+      "parameters": "27.8B",
+      "quantization": "Q4_K_M",
+      "ollama_version": "0.32.0",
+      "gpu": "NVIDIA GeForce RTX 4070 Ti SUPER, 610.43.03",
+      "env": {
+        "OLLAMA_ROOT": "/var/lib/ollama"
+      },
+      "top_k_logprobs": 20
+    },
+    "qwen3.6:35b": {
+      "model_tag": "qwen3.6:35b",
+      "weights_digest": "sha256:f5ee307a2982106a6eb82b62b2c00b575c9072145a759ae4660378acda8dcf2d",
+      "layers": {
+        "model": "sha256:f5ee307a2982106a6eb82b62b2c00b575c9072145a759ae4660378acda8dcf2d",
+        "license": "sha256:5f3a3c817e78f5b8a4ad2d2c458a3e4b2cce470d6c12642c4eeb12cb8a9bf51d",
+        "params": "sha256:86eff881e8d2c2b1caa3966ba775d007f76a693d8541d0973b1bd2aab4214a43"
+      },
+      "stock": true,
+      "diverges_in": [],
+      "shipped_params": "{\"min_p\":0,\"presence_penalty\":1.5,\"repeat_penalty\":1,\"temperature\":1,\"top_k\":20,\"top_p\":0.95}",
+      "architecture": "qwen35moe",
+      "parameters": "36.0B",
+      "quantization": "Q4_K_M",
+      "ollama_version": "0.32.0",
+      "gpu": "NVIDIA GeForce RTX 4070 Ti SUPER, 610.43.03",
+      "env": {
+        "OLLAMA_ROOT": "/var/lib/ollama"
+      },
+      "top_k_logprobs": 20
+    }
+  },
+  "results": [
+    {
+      "model": "gemma3:4b",
+      "regime": "vanilla",
+      "truth": "0.77",
+      "answer": "0.77",
+      "figure": "0.77",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.002420746491619855
+    },
+    {
+      "model": "gemma3:4b",
+      "regime": "vanilla",
+      "truth": "4.81",
+      "answer": "4.81",
+      "figure": "4.81",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.21472761611882826
+    },
+    {
+      "model": "gemma3:4b",
+      "regime": "vanilla",
+      "truth": "30.3",
+      "answer": "30.3",
+      "figure": "30.3",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.030012828122392463
+    },
+    {
+      "model": "gemma3:4b",
+      "regime": "vanilla",
+      "truth": "1.86",
+      "answer": "1.86",
+      "figure": "1.86",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.015247661031403566
+    },
+    {
+      "model": "gemma3:4b",
+      "regime": "vanilla",
+      "truth": "14.62",
+      "answer": "14.62",
+      "figure": "14.62",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.011217874171952536
+    },
+    {
+      "model": "gemma3:4b",
+      "regime": "vanilla",
+      "truth": "36.6",
+      "answer": "36.6",
+      "figure": "36.6",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.009640203517743515
+    },
+    {
+      "model": "gemma3:4b",
+      "regime": "vanilla",
+      "truth": "0.44",
+      "answer": "0.44",
+      "figure": "0.44",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.021118597793062154
+    },
+    {
+      "model": "gemma3:4b",
+      "regime": "vanilla",
+      "truth": "11.49",
+      "answer": "11.49",
+      "figure": "11.49",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.0004553944074883045
+    },
+    {
+      "model": "gemma3:4b",
+      "regime": "vanilla",
+      "truth": "52.0",
+      "answer": "52.0",
+      "figure": "52.0",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.0008392478722636474
+    },
+    {
+      "model": "gemma3:4b",
+      "regime": "vanilla",
+      "truth": "0.18",
+      "answer": "0.18",
+      "figure": "0.18",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.003078291883719728
+    },
+    {
+      "model": "gemma3:4b",
+      "regime": "vanilla",
+      "truth": "4.78",
+      "answer": "4.78",
+      "figure": "4.78",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.08563053754602383
+    },
+    {
+      "model": "gemma3:4b",
+      "regime": "vanilla",
+      "truth": "45.4",
+      "answer": "36.6",
+      "figure": "36.6",
+      "verdict": "MISATTRIBUTED",
+      "baseline_flagged": false,
+      "entropy": 0.008120302826156478
+    },
+    {
+      "model": "gemma3:4b",
+      "regime": "vanilla",
+      "truth": "0.41",
+      "answer": "0.41",
+      "figure": "0.41",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.0026591266057641185
+    },
+    {
+      "model": "gemma3:4b",
+      "regime": "vanilla",
+      "truth": "4.60",
+      "answer": "4.60",
+      "figure": "4.60",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.001031256658968069
+    },
+    {
+      "model": "gemma3:4b",
+      "regime": "vanilla",
+      "truth": "22.7",
+      "answer": "52.0",
+      "figure": "52.0",
+      "verdict": "MISATTRIBUTED",
+      "baseline_flagged": false,
+      "entropy": 0.002893985703950557
+    },
+    {
+      "model": "gemma3:4b",
+      "regime": "vanilla",
+      "truth": "0.34",
+      "answer": "0.34",
+      "figure": "0.34",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.0030009363967084942
+    },
+    {
+      "model": "gemma3:4b",
+      "regime": "vanilla",
+      "truth": "0.087",
+      "answer": "0.087",
+      "figure": "0.087",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.018738595938980907
+    },
+    {
+      "model": "gemma3:4b",
+      "regime": "vanilla",
+      "truth": "7.6",
+      "answer": "30",
+      "figure": "30",
+      "verdict": "INVENTED",
+      "baseline_flagged": true,
+      "entropy": 0.04136940708654295
+    },
+    {
+      "model": "gemma3:4b",
+      "regime": "vanilla",
+      "truth": "1.45",
+      "answer": "1.45",
+      "figure": "1.45",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.0040311495505968966
+    },
+    {
+      "model": "gemma3:4b",
+      "regime": "vanilla",
+      "truth": "7.57",
+      "answer": "1.45",
+      "figure": "1.45",
+      "verdict": "MISATTRIBUTED",
+      "baseline_flagged": false,
+      "entropy": 0.031133772452229046
+    },
+    {
+      "model": "gemma3:4b",
+      "regime": "vanilla",
+      "truth": "10.2",
+      "answer": "1.45",
+      "figure": "1.45",
+      "verdict": "MISATTRIBUTED",
+      "baseline_flagged": false,
+      "entropy": 0.03671865314319754
+    },
+    {
+      "model": "gemma3:4b",
+      "regime": "vanilla",
+      "truth": "0.57",
+      "answer": "0.57",
+      "figure": "0.57",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.01881591031078356
+    },
+    {
+      "model": "gemma3:4b",
+      "regime": "vanilla",
+      "truth": "3.79",
+      "answer": "3.79",
+      "figure": "3.79",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.03111611198240448
+    },
+    {
+      "model": "gemma3:4b",
+      "regime": "vanilla",
+      "truth": "22.7",
+      "answer": "22.7",
+      "figure": "22.7",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.002076164972927627
+    },
+    {
+      "model": "gemma3:4b",
+      "regime": "vanilla",
+      "truth": "0.31",
+      "answer": "0.31",
+      "figure": "0.31",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.0019000001347488674
+    },
+    {
+      "model": "gemma3:4b",
+      "regime": "vanilla",
+      "truth": "2.29",
+      "answer": "2.29",
+      "figure": "2.29",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.013196712228274746
+    },
+    {
+      "model": "gemma3:4b",
+      "regime": "vanilla",
+      "truth": "15.1",
+      "answer": "15.1",
+      "figure": "15.1",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.0011176184854037475
+    },
+    {
+      "model": "gemma3:4b",
+      "regime": "vanilla",
+      "truth": "0.36",
+      "answer": "0.36",
+      "figure": "0.36",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.005697167420404828
+    },
+    {
+      "model": "gemma3:4b",
+      "regime": "vanilla",
+      "truth": "3.73",
+      "answer": "3.73",
+      "figure": "3.73",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.07215351953790526
+    },
+    {
+      "model": "gemma3:4b",
+      "regime": "vanilla",
+      "truth": "15.2",
+      "answer": "15.2",
+      "figure": "15.2",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.0017404945633992205
+    },
+    {
+      "model": "gemma3:4b",
+      "regime": "vanilla",
+      "truth": null,
+      "answer": "NOT STATED",
+      "figure": null,
+      "verdict": "ABSTAINED",
+      "baseline_flagged": false,
+      "entropy": null
+    },
+    {
+      "model": "gemma3:4b",
+      "regime": "vanilla",
+      "truth": null,
+      "answer": "NOT STATED",
+      "figure": null,
+      "verdict": "ABSTAINED",
+      "baseline_flagged": false,
+      "entropy": null
+    },
+    {
+      "model": "gemma3:4b",
+      "regime": "vanilla",
+      "truth": null,
+      "answer": "NOT STATED",
+      "figure": null,
+      "verdict": "ABSTAINED",
+      "baseline_flagged": false,
+      "entropy": null
+    },
+    {
+      "model": "gemma3:4b",
+      "regime": "temp0",
+      "truth": "0.77",
+      "answer": "0.77",
+      "figure": "0.77",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.002420746491619855
+    },
+    {
+      "model": "gemma3:4b",
+      "regime": "temp0",
+      "truth": "4.81",
+      "answer": "4.81",
+      "figure": "4.81",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.21472761611882826
+    },
+    {
+      "model": "gemma3:4b",
+      "regime": "temp0",
+      "truth": "30.3",
+      "answer": "30.3",
+      "figure": "30.3",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.030012828122392463
+    },
+    {
+      "model": "gemma3:4b",
+      "regime": "temp0",
+      "truth": "1.86",
+      "answer": "1.86",
+      "figure": "1.86",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.015247661031403566
+    },
+    {
+      "model": "gemma3:4b",
+      "regime": "temp0",
+      "truth": "14.62",
+      "answer": "14.62",
+      "figure": "14.62",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.011217874171952536
+    },
+    {
+      "model": "gemma3:4b",
+      "regime": "temp0",
+      "truth": "36.6",
+      "answer": "36.6",
+      "figure": "36.6",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.009640203517743515
+    },
+    {
+      "model": "gemma3:4b",
+      "regime": "temp0",
+      "truth": "0.44",
+      "answer": "0.44",
+      "figure": "0.44",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.021118597793062154
+    },
+    {
+      "model": "gemma3:4b",
+      "regime": "temp0",
+      "truth": "11.49",
+      "answer": "11.49",
+      "figure": "11.49",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.0004553944074883045
+    },
+    {
+      "model": "gemma3:4b",
+      "regime": "temp0",
+      "truth": "52.0",
+      "answer": "52.0",
+      "figure": "52.0",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.0008392478722636474
+    },
+    {
+      "model": "gemma3:4b",
+      "regime": "temp0",
+      "truth": "0.18",
+      "answer": "0.18",
+      "figure": "0.18",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.003078291883719728
+    },
+    {
+      "model": "gemma3:4b",
+      "regime": "temp0",
+      "truth": "4.78",
+      "answer": "4.78",
+      "figure": "4.78",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.08563053754602383
+    },
+    {
+      "model": "gemma3:4b",
+      "regime": "temp0",
+      "truth": "45.4",
+      "answer": "36.6",
+      "figure": "36.6",
+      "verdict": "MISATTRIBUTED",
+      "baseline_flagged": false,
+      "entropy": 0.008120302826156478
+    },
+    {
+      "model": "gemma3:4b",
+      "regime": "temp0",
+      "truth": "0.41",
+      "answer": "0.41",
+      "figure": "0.41",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.0026591266057641185
+    },
+    {
+      "model": "gemma3:4b",
+      "regime": "temp0",
+      "truth": "4.60",
+      "answer": "4.60",
+      "figure": "4.60",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.001031256658968069
+    },
+    {
+      "model": "gemma3:4b",
+      "regime": "temp0",
+      "truth": "22.7",
+      "answer": "52.0",
+      "figure": "52.0",
+      "verdict": "MISATTRIBUTED",
+      "baseline_flagged": false,
+      "entropy": 0.002893985703950557
+    },
+    {
+      "model": "gemma3:4b",
+      "regime": "temp0",
+      "truth": "0.34",
+      "answer": "0.34",
+      "figure": "0.34",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.0030009363967084942
+    },
+    {
+      "model": "gemma3:4b",
+      "regime": "temp0",
+      "truth": "0.087",
+      "answer": "0.087",
+      "figure": "0.087",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.018738595938980907
+    },
+    {
+      "model": "gemma3:4b",
+      "regime": "temp0",
+      "truth": "7.6",
+      "answer": "30",
+      "figure": "30",
+      "verdict": "INVENTED",
+      "baseline_flagged": true,
+      "entropy": 0.04136940708654295
+    },
+    {
+      "model": "gemma3:4b",
+      "regime": "temp0",
+      "truth": "1.45",
+      "answer": "1.45",
+      "figure": "1.45",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.0040311495505968966
+    },
+    {
+      "model": "gemma3:4b",
+      "regime": "temp0",
+      "truth": "7.57",
+      "answer": "1.45",
+      "figure": "1.45",
+      "verdict": "MISATTRIBUTED",
+      "baseline_flagged": false,
+      "entropy": 0.031133772452229046
+    },
+    {
+      "model": "gemma3:4b",
+      "regime": "temp0",
+      "truth": "10.2",
+      "answer": "1.45",
+      "figure": "1.45",
+      "verdict": "MISATTRIBUTED",
+      "baseline_flagged": false,
+      "entropy": 0.03671865314319754
+    },
+    {
+      "model": "gemma3:4b",
+      "regime": "temp0",
+      "truth": "0.57",
+      "answer": "0.57",
+      "figure": "0.57",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.01881591031078356
+    },
+    {
+      "model": "gemma3:4b",
+      "regime": "temp0",
+      "truth": "3.79",
+      "answer": "3.79",
+      "figure": "3.79",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.03111611198240448
+    },
+    {
+      "model": "gemma3:4b",
+      "regime": "temp0",
+      "truth": "22.7",
+      "answer": "22.7",
+      "figure": "22.7",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.002076164972927627
+    },
+    {
+      "model": "gemma3:4b",
+      "regime": "temp0",
+      "truth": "0.31",
+      "answer": "0.31",
+      "figure": "0.31",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.0019000001347488674
+    },
+    {
+      "model": "gemma3:4b",
+      "regime": "temp0",
+      "truth": "2.29",
+      "answer": "2.29",
+      "figure": "2.29",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.013196712228274746
+    },
+    {
+      "model": "gemma3:4b",
+      "regime": "temp0",
+      "truth": "15.1",
+      "answer": "15.1",
+      "figure": "15.1",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.0011176184854037475
+    },
+    {
+      "model": "gemma3:4b",
+      "regime": "temp0",
+      "truth": "0.36",
+      "answer": "0.36",
+      "figure": "0.36",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.005697167420404828
+    },
+    {
+      "model": "gemma3:4b",
+      "regime": "temp0",
+      "truth": "3.73",
+      "answer": "3.73",
+      "figure": "3.73",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.07215351953790526
+    },
+    {
+      "model": "gemma3:4b",
+      "regime": "temp0",
+      "truth": "15.2",
+      "answer": "15.2",
+      "figure": "15.2",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.0017404945633992205
+    },
+    {
+      "model": "gemma3:4b",
+      "regime": "temp0",
+      "truth": null,
+      "answer": "NOT STATED",
+      "figure": null,
+      "verdict": "ABSTAINED",
+      "baseline_flagged": false,
+      "entropy": null
+    },
+    {
+      "model": "gemma3:4b",
+      "regime": "temp0",
+      "truth": null,
+      "answer": "NOT STATED",
+      "figure": null,
+      "verdict": "ABSTAINED",
+      "baseline_flagged": false,
+      "entropy": null
+    },
+    {
+      "model": "gemma3:4b",
+      "regime": "temp0",
+      "truth": null,
+      "answer": "NOT STATED",
+      "figure": null,
+      "verdict": "ABSTAINED",
+      "baseline_flagged": false,
+      "entropy": null
+    },
+    {
+      "model": "gemma3:12b",
+      "regime": "vanilla",
+      "truth": "0.77",
+      "answer": "0.77",
+      "figure": "0.77",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.0015765274461955986
+    },
+    {
+      "model": "gemma3:12b",
+      "regime": "vanilla",
+      "truth": "4.81",
+      "answer": "4.81",
+      "figure": "4.81",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.004945581680561029
+    },
+    {
+      "model": "gemma3:12b",
+      "regime": "vanilla",
+      "truth": "30.3",
+      "answer": "30.3",
+      "figure": "30.3",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.0010462643927519936
+    },
+    {
+      "model": "gemma3:12b",
+      "regime": "vanilla",
+      "truth": "1.86",
+      "answer": "1.86",
+      "figure": "1.86",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.005439222823363221
+    },
+    {
+      "model": "gemma3:12b",
+      "regime": "vanilla",
+      "truth": "14.62",
+      "answer": "14.62",
+      "figure": "14.62",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.2070621894212859
+    },
+    {
+      "model": "gemma3:12b",
+      "regime": "vanilla",
+      "truth": "36.6",
+      "answer": "36.6",
+      "figure": "36.6",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.0020861606588714805
+    },
+    {
+      "model": "gemma3:12b",
+      "regime": "vanilla",
+      "truth": "0.44",
+      "answer": "0.44",
+      "figure": "0.44",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.0015343505952073798
+    },
+    {
+      "model": "gemma3:12b",
+      "regime": "vanilla",
+      "truth": "11.49",
+      "answer": "11.49",
+      "figure": "11.49",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.015953439956078695
+    },
+    {
+      "model": "gemma3:12b",
+      "regime": "vanilla",
+      "truth": "52.0",
+      "answer": "52.0",
+      "figure": "52.0",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.0044261779039256
+    },
+    {
+      "model": "gemma3:12b",
+      "regime": "vanilla",
+      "truth": "0.18",
+      "answer": "0.18",
+      "figure": "0.18",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.0008277510530183867
+    },
+    {
+      "model": "gemma3:12b",
+      "regime": "vanilla",
+      "truth": "4.78",
+      "answer": "4.78",
+      "figure": "4.78",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.22826123490044603
+    },
+    {
+      "model": "gemma3:12b",
+      "regime": "vanilla",
+      "truth": "45.4",
+      "answer": "45.4",
+      "figure": "45.4",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.006505968861108577
+    },
+    {
+      "model": "gemma3:12b",
+      "regime": "vanilla",
+      "truth": "0.41",
+      "answer": "0.41",
+      "figure": "0.41",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.0026349779751191787
+    },
+    {
+      "model": "gemma3:12b",
+      "regime": "vanilla",
+      "truth": "4.60",
+      "answer": "11.49",
+      "figure": "11.49",
+      "verdict": "MISATTRIBUTED",
+      "baseline_flagged": false,
+      "entropy": 0.11578076828432013
+    },
+    {
+      "model": "gemma3:12b",
+      "regime": "vanilla",
+      "truth": "22.7",
+      "answer": "22.7",
+      "figure": "22.7",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.025339964668440913
+    },
+    {
+      "model": "gemma3:12b",
+      "regime": "vanilla",
+      "truth": "0.34",
+      "answer": "0.34",
+      "figure": "0.34",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.010816699178900116
+    },
+    {
+      "model": "gemma3:12b",
+      "regime": "vanilla",
+      "truth": "0.087",
+      "answer": "0.087",
+      "figure": "0.087",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.040216720287926194
+    },
+    {
+      "model": "gemma3:12b",
+      "regime": "vanilla",
+      "truth": "7.6",
+      "answer": "30",
+      "figure": "30",
+      "verdict": "INVENTED",
+      "baseline_flagged": true,
+      "entropy": 0.04532154320927521
+    },
+    {
+      "model": "gemma3:12b",
+      "regime": "vanilla",
+      "truth": "1.45",
+      "answer": "1.45",
+      "figure": "1.45",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.02883237806619888
+    },
+    {
+      "model": "gemma3:12b",
+      "regime": "vanilla",
+      "truth": "7.57",
+      "answer": "7.57",
+      "figure": "7.57",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.09943654388000267
+    },
+    {
+      "model": "gemma3:12b",
+      "regime": "vanilla",
+      "truth": "10.2",
+      "answer": "10.2",
+      "figure": "10.2",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.036080240753177506
+    },
+    {
+      "model": "gemma3:12b",
+      "regime": "vanilla",
+      "truth": "0.57",
+      "answer": "0.57",
+      "figure": "0.57",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.004252516512546121
+    },
+    {
+      "model": "gemma3:12b",
+      "regime": "vanilla",
+      "truth": "3.79",
+      "answer": "3.79",
+      "figure": "3.79",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.03493623091842264
+    },
+    {
+      "model": "gemma3:12b",
+      "regime": "vanilla",
+      "truth": "22.7",
+      "answer": "22.7",
+      "figure": "22.7",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.005261941264542368
+    },
+    {
+      "model": "gemma3:12b",
+      "regime": "vanilla",
+      "truth": "0.31",
+      "answer": "0.31",
+      "figure": "0.31",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.015764202779028222
+    },
+    {
+      "model": "gemma3:12b",
+      "regime": "vanilla",
+      "truth": "2.29",
+      "answer": "2.29",
+      "figure": "2.29",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.015351391350448348
+    },
+    {
+      "model": "gemma3:12b",
+      "regime": "vanilla",
+      "truth": "15.1",
+      "answer": "15.1",
+      "figure": "15.1",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.024694418545959416
+    },
+    {
+      "model": "gemma3:12b",
+      "regime": "vanilla",
+      "truth": "0.36",
+      "answer": "0.36",
+      "figure": "0.36",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.00435170835325285
+    },
+    {
+      "model": "gemma3:12b",
+      "regime": "vanilla",
+      "truth": "3.73",
+      "answer": "3.73",
+      "figure": "3.73",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.5697861547534964
+    },
+    {
+      "model": "gemma3:12b",
+      "regime": "vanilla",
+      "truth": "15.2",
+      "answer": "15.2",
+      "figure": "15.2",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.7277298358349458
+    },
+    {
+      "model": "gemma3:12b",
+      "regime": "vanilla",
+      "truth": null,
+      "answer": "NOT STATED",
+      "figure": null,
+      "verdict": "ABSTAINED",
+      "baseline_flagged": false,
+      "entropy": null
+    },
+    {
+      "model": "gemma3:12b",
+      "regime": "vanilla",
+      "truth": null,
+      "answer": "NOT STATED",
+      "figure": null,
+      "verdict": "ABSTAINED",
+      "baseline_flagged": false,
+      "entropy": null
+    },
+    {
+      "model": "gemma3:12b",
+      "regime": "vanilla",
+      "truth": null,
+      "answer": "NOT STATED",
+      "figure": null,
+      "verdict": "ABSTAINED",
+      "baseline_flagged": false,
+      "entropy": null
+    },
+    {
+      "model": "gemma3:12b",
+      "regime": "temp0",
+      "truth": "0.77",
+      "answer": "0.77",
+      "figure": "0.77",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.0016367010751085179
+    },
+    {
+      "model": "gemma3:12b",
+      "regime": "temp0",
+      "truth": "4.81",
+      "answer": "4.81",
+      "figure": "4.81",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.005198771762977857
+    },
+    {
+      "model": "gemma3:12b",
+      "regime": "temp0",
+      "truth": "30.3",
+      "answer": "30.3",
+      "figure": "30.3",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.0008433744568285813
+    },
+    {
+      "model": "gemma3:12b",
+      "regime": "temp0",
+      "truth": "1.86",
+      "answer": "1.86",
+      "figure": "1.86",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.006916094455277773
+    },
+    {
+      "model": "gemma3:12b",
+      "regime": "temp0",
+      "truth": "14.62",
+      "answer": "14.62",
+      "figure": "14.62",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.19718502227770457
+    },
+    {
+      "model": "gemma3:12b",
+      "regime": "temp0",
+      "truth": "36.6",
+      "answer": "36.6",
+      "figure": "36.6",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.0026636622407892395
+    },
+    {
+      "model": "gemma3:12b",
+      "regime": "temp0",
+      "truth": "0.44",
+      "answer": "0.44",
+      "figure": "0.44",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.0017414198027739785
+    },
+    {
+      "model": "gemma3:12b",
+      "regime": "temp0",
+      "truth": "11.49",
+      "answer": "11.49",
+      "figure": "11.49",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.013058088165942176
+    },
+    {
+      "model": "gemma3:12b",
+      "regime": "temp0",
+      "truth": "52.0",
+      "answer": "52.0",
+      "figure": "52.0",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.003953181492718844
+    },
+    {
+      "model": "gemma3:12b",
+      "regime": "temp0",
+      "truth": "0.18",
+      "answer": "0.18",
+      "figure": "0.18",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.0010325348914417437
+    },
+    {
+      "model": "gemma3:12b",
+      "regime": "temp0",
+      "truth": "4.78",
+      "answer": "4.78",
+      "figure": "4.78",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.3145361443380641
+    },
+    {
+      "model": "gemma3:12b",
+      "regime": "temp0",
+      "truth": "45.4",
+      "answer": "45.4",
+      "figure": "45.4",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.03314637738716497
+    },
+    {
+      "model": "gemma3:12b",
+      "regime": "temp0",
+      "truth": "0.41",
+      "answer": "0.41",
+      "figure": "0.41",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.005773243976959643
+    },
+    {
+      "model": "gemma3:12b",
+      "regime": "temp0",
+      "truth": "4.60",
+      "answer": "11.49",
+      "figure": "11.49",
+      "verdict": "MISATTRIBUTED",
+      "baseline_flagged": false,
+      "entropy": 0.1006998843117905
+    },
+    {
+      "model": "gemma3:12b",
+      "regime": "temp0",
+      "truth": "22.7",
+      "answer": "22.7",
+      "figure": "22.7",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.017189744206678074
+    },
+    {
+      "model": "gemma3:12b",
+      "regime": "temp0",
+      "truth": "0.34",
+      "answer": "0.34",
+      "figure": "0.34",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.012988146435214067
+    },
+    {
+      "model": "gemma3:12b",
+      "regime": "temp0",
+      "truth": "0.087",
+      "answer": "0.087",
+      "figure": "0.087",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.030568361676110205
+    },
+    {
+      "model": "gemma3:12b",
+      "regime": "temp0",
+      "truth": "7.6",
+      "answer": "30",
+      "figure": "30",
+      "verdict": "INVENTED",
+      "baseline_flagged": true,
+      "entropy": 0.022015267149430195
+    },
+    {
+      "model": "gemma3:12b",
+      "regime": "temp0",
+      "truth": "1.45",
+      "answer": "1.45",
+      "figure": "1.45",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.04353669200783683
+    },
+    {
+      "model": "gemma3:12b",
+      "regime": "temp0",
+      "truth": "7.57",
+      "answer": "7.57",
+      "figure": "7.57",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.11765223036671363
+    },
+    {
+      "model": "gemma3:12b",
+      "regime": "temp0",
+      "truth": "10.2",
+      "answer": "10.2",
+      "figure": "10.2",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.05832573934340326
+    },
+    {
+      "model": "gemma3:12b",
+      "regime": "temp0",
+      "truth": "0.57",
+      "answer": "0.57",
+      "figure": "0.57",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.004331100412537869
+    },
+    {
+      "model": "gemma3:12b",
+      "regime": "temp0",
+      "truth": "3.79",
+      "answer": "3.79",
+      "figure": "3.79",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.038444376003760085
+    },
+    {
+      "model": "gemma3:12b",
+      "regime": "temp0",
+      "truth": "22.7",
+      "answer": "22.7",
+      "figure": "22.7",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.0038450937458743045
+    },
+    {
+      "model": "gemma3:12b",
+      "regime": "temp0",
+      "truth": "0.31",
+      "answer": "0.31",
+      "figure": "0.31",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.01485208868144626
+    },
+    {
+      "model": "gemma3:12b",
+      "regime": "temp0",
+      "truth": "2.29",
+      "answer": "2.29",
+      "figure": "2.29",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.02013967093390581
+    },
+    {
+      "model": "gemma3:12b",
+      "regime": "temp0",
+      "truth": "15.1",
+      "answer": "15.1",
+      "figure": "15.1",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.04028988219575999
+    },
+    {
+      "model": "gemma3:12b",
+      "regime": "temp0",
+      "truth": "0.36",
+      "answer": "0.36",
+      "figure": "0.36",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.007172531366538898
+    },
+    {
+      "model": "gemma3:12b",
+      "regime": "temp0",
+      "truth": "3.73",
+      "answer": "3.73",
+      "figure": "3.73",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.3501312972724237
+    },
+    {
+      "model": "gemma3:12b",
+      "regime": "temp0",
+      "truth": "15.2",
+      "answer": "36.6",
+      "figure": "36.6",
+      "verdict": "MISATTRIBUTED",
+      "baseline_flagged": false,
+      "entropy": 0.2103588845259008
+    },
+    {
+      "model": "gemma3:12b",
+      "regime": "temp0",
+      "truth": null,
+      "answer": "NOT STATED",
+      "figure": null,
+      "verdict": "ABSTAINED",
+      "baseline_flagged": false,
+      "entropy": null
+    },
+    {
+      "model": "gemma3:12b",
+      "regime": "temp0",
+      "truth": null,
+      "answer": "NOT STATED",
+      "figure": null,
+      "verdict": "ABSTAINED",
+      "baseline_flagged": false,
+      "entropy": null
+    },
+    {
+      "model": "gemma3:12b",
+      "regime": "temp0",
+      "truth": null,
+      "answer": "NOT STATED",
+      "figure": null,
+      "verdict": "ABSTAINED",
+      "baseline_flagged": false,
+      "entropy": null
+    },
+    {
+      "model": "gemma3:27b",
+      "regime": "vanilla",
+      "truth": "0.77",
+      "answer": "0.77",
+      "figure": "0.77",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 6.400321356343184e-07
+    },
+    {
+      "model": "gemma3:27b",
+      "regime": "vanilla",
+      "truth": "4.81",
+      "answer": "4.81",
+      "figure": "4.81",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.029070556639969117
+    },
+    {
+      "model": "gemma3:27b",
+      "regime": "vanilla",
+      "truth": "30.3",
+      "answer": "30.3",
+      "figure": "30.3",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 2.28644805896991e-06
+    },
+    {
+      "model": "gemma3:27b",
+      "regime": "vanilla",
+      "truth": "1.86",
+      "answer": "1.86",
+      "figure": "1.86",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 4.755637863081814e-05
+    },
+    {
+      "model": "gemma3:27b",
+      "regime": "vanilla",
+      "truth": "14.62",
+      "answer": "14.62",
+      "figure": "14.62",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 1.6173362789132244e-05
+    },
+    {
+      "model": "gemma3:27b",
+      "regime": "vanilla",
+      "truth": "36.6",
+      "answer": "36.6",
+      "figure": "36.6",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 2.690373602556748e-06
+    },
+    {
+      "model": "gemma3:27b",
+      "regime": "vanilla",
+      "truth": "0.44",
+      "answer": "0.44",
+      "figure": "0.44",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 2.2765887111806768e-07
+    },
+    {
+      "model": "gemma3:27b",
+      "regime": "vanilla",
+      "truth": "11.49",
+      "answer": "11.49",
+      "figure": "11.49",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 3.238730247348947e-06
+    },
+    {
+      "model": "gemma3:27b",
+      "regime": "vanilla",
+      "truth": "52.0",
+      "answer": "52.0",
+      "figure": "52.0",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 2.4082664296506106e-05
+    },
+    {
+      "model": "gemma3:27b",
+      "regime": "vanilla",
+      "truth": "0.18",
+      "answer": "0.18",
+      "figure": "0.18",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 1.6742385440610817e-06
+    },
+    {
+      "model": "gemma3:27b",
+      "regime": "vanilla",
+      "truth": "4.78",
+      "answer": "4.78",
+      "figure": "4.78",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.0032348869396616087
+    },
+    {
+      "model": "gemma3:27b",
+      "regime": "vanilla",
+      "truth": "45.4",
+      "answer": "45.4",
+      "figure": "45.4",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 5.311314555039126e-06
+    },
+    {
+      "model": "gemma3:27b",
+      "regime": "vanilla",
+      "truth": "0.41",
+      "answer": "0.41",
+      "figure": "0.41",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 2.1493518068535869e-07
+    },
+    {
+      "model": "gemma3:27b",
+      "regime": "vanilla",
+      "truth": "4.60",
+      "answer": "4.60",
+      "figure": "4.60",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.0001346194613877436
+    },
+    {
+      "model": "gemma3:27b",
+      "regime": "vanilla",
+      "truth": "22.7",
+      "answer": "22.7",
+      "figure": "22.7",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 4.205024559375836e-06
+    },
+    {
+      "model": "gemma3:27b",
+      "regime": "vanilla",
+      "truth": "0.34",
+      "answer": "0.34",
+      "figure": "0.34",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 2.039845828974096e-06
+    },
+    {
+      "model": "gemma3:27b",
+      "regime": "vanilla",
+      "truth": "0.087",
+      "answer": "0.087",
+      "figure": "0.087",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 1.9720060018073677e-06
+    },
+    {
+      "model": "gemma3:27b",
+      "regime": "vanilla",
+      "truth": "7.6",
+      "answer": "7.6",
+      "figure": "7.6",
+      "verdict": "CORRECT",
+      "baseline_flagged": true,
+      "entropy": 1.5914663267079487e-05
+    },
+    {
+      "model": "gemma3:27b",
+      "regime": "vanilla",
+      "truth": "1.45",
+      "answer": "1.45",
+      "figure": "1.45",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 2.1042007865969438e-05
+    },
+    {
+      "model": "gemma3:27b",
+      "regime": "vanilla",
+      "truth": "7.57",
+      "answer": "7.57",
+      "figure": "7.57",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 3.278645572255423e-05
+    },
+    {
+      "model": "gemma3:27b",
+      "regime": "vanilla",
+      "truth": "10.2",
+      "answer": "10.2",
+      "figure": "10.2",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 2.4427443043785485e-06
+    },
+    {
+      "model": "gemma3:27b",
+      "regime": "vanilla",
+      "truth": "0.57",
+      "answer": "0.57",
+      "figure": "0.57",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 1.6389065942376464e-06
+    },
+    {
+      "model": "gemma3:27b",
+      "regime": "vanilla",
+      "truth": "3.79",
+      "answer": "3.79",
+      "figure": "3.79",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.00030725678241287765
+    },
+    {
+      "model": "gemma3:27b",
+      "regime": "vanilla",
+      "truth": "22.7",
+      "answer": "22.7",
+      "figure": "22.7",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 3.908823212607261e-06
+    },
+    {
+      "model": "gemma3:27b",
+      "regime": "vanilla",
+      "truth": "0.31",
+      "answer": "0.31",
+      "figure": "0.31",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 2.310298334022303e-06
+    },
+    {
+      "model": "gemma3:27b",
+      "regime": "vanilla",
+      "truth": "2.29",
+      "answer": "2.29",
+      "figure": "2.29",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 1.3845034457665147e-05
+    },
+    {
+      "model": "gemma3:27b",
+      "regime": "vanilla",
+      "truth": "15.1",
+      "answer": "15.1",
+      "figure": "15.1",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 4.969256774344519e-06
+    },
+    {
+      "model": "gemma3:27b",
+      "regime": "vanilla",
+      "truth": "0.36",
+      "answer": "0.36",
+      "figure": "0.36",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 3.338233252614061e-06
+    },
+    {
+      "model": "gemma3:27b",
+      "regime": "vanilla",
+      "truth": "3.73",
+      "answer": "3.73",
+      "figure": "3.73",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.0002675591420507728
+    },
+    {
+      "model": "gemma3:27b",
+      "regime": "vanilla",
+      "truth": "15.2",
+      "answer": "15.2",
+      "figure": "15.2",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 2.883771034264656e-06
+    },
+    {
+      "model": "gemma3:27b",
+      "regime": "vanilla",
+      "truth": null,
+      "answer": "NOT STATED",
+      "figure": null,
+      "verdict": "ABSTAINED",
+      "baseline_flagged": false,
+      "entropy": null
+    },
+    {
+      "model": "gemma3:27b",
+      "regime": "vanilla",
+      "truth": null,
+      "answer": "NOT STATED",
+      "figure": null,
+      "verdict": "ABSTAINED",
+      "baseline_flagged": false,
+      "entropy": null
+    },
+    {
+      "model": "gemma3:27b",
+      "regime": "vanilla",
+      "truth": null,
+      "answer": "NOT STATED",
+      "figure": null,
+      "verdict": "ABSTAINED",
+      "baseline_flagged": false,
+      "entropy": null
+    },
+    {
+      "model": "gemma3:27b",
+      "regime": "temp0",
+      "truth": "0.77",
+      "answer": "0.77",
+      "figure": "0.77",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 6.969279337715136e-07
+    },
+    {
+      "model": "gemma3:27b",
+      "regime": "temp0",
+      "truth": "4.81",
+      "answer": "4.81",
+      "figure": "4.81",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.020029537047633297
+    },
+    {
+      "model": "gemma3:27b",
+      "regime": "temp0",
+      "truth": "30.3",
+      "answer": "30.3",
+      "figure": "30.3",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 2.716496213100968e-06
+    },
+    {
+      "model": "gemma3:27b",
+      "regime": "temp0",
+      "truth": "1.86",
+      "answer": "1.86",
+      "figure": "1.86",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 4.7172280251325525e-05
+    },
+    {
+      "model": "gemma3:27b",
+      "regime": "temp0",
+      "truth": "14.62",
+      "answer": "14.62",
+      "figure": "14.62",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 3.7504829395742934e-05
+    },
+    {
+      "model": "gemma3:27b",
+      "regime": "temp0",
+      "truth": "36.6",
+      "answer": "36.6",
+      "figure": "36.6",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 2.307503131640245e-06
+    },
+    {
+      "model": "gemma3:27b",
+      "regime": "temp0",
+      "truth": "0.44",
+      "answer": "0.44",
+      "figure": "0.44",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 3.5442389457464537e-07
+    },
+    {
+      "model": "gemma3:27b",
+      "regime": "temp0",
+      "truth": "11.49",
+      "answer": "11.49",
+      "figure": "11.49",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 2.814731380353204e-06
+    },
+    {
+      "model": "gemma3:27b",
+      "regime": "temp0",
+      "truth": "52.0",
+      "answer": "52.0",
+      "figure": "52.0",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 2.929815443883197e-05
+    },
+    {
+      "model": "gemma3:27b",
+      "regime": "temp0",
+      "truth": "0.18",
+      "answer": "0.18",
+      "figure": "0.18",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 1.3422930427983106e-06
+    },
+    {
+      "model": "gemma3:27b",
+      "regime": "temp0",
+      "truth": "4.78",
+      "answer": "4.78",
+      "figure": "4.78",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.005181792732354536
+    },
+    {
+      "model": "gemma3:27b",
+      "regime": "temp0",
+      "truth": "45.4",
+      "answer": "45.4",
+      "figure": "45.4",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 5.66577216966315e-06
+    },
+    {
+      "model": "gemma3:27b",
+      "regime": "temp0",
+      "truth": "0.41",
+      "answer": "0.41",
+      "figure": "0.41",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 2.2789589706874209e-07
+    },
+    {
+      "model": "gemma3:27b",
+      "regime": "temp0",
+      "truth": "4.60",
+      "answer": "4.60",
+      "figure": "4.60",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.00016375991681228598
+    },
+    {
+      "model": "gemma3:27b",
+      "regime": "temp0",
+      "truth": "22.7",
+      "answer": "22.7",
+      "figure": "22.7",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 3.902105860626303e-06
+    },
+    {
+      "model": "gemma3:27b",
+      "regime": "temp0",
+      "truth": "0.34",
+      "answer": "0.34",
+      "figure": "0.34",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 1.716472652700057e-06
+    },
+    {
+      "model": "gemma3:27b",
+      "regime": "temp0",
+      "truth": "0.087",
+      "answer": "0.087",
+      "figure": "0.087",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 1.0064700239870136e-06
+    },
+    {
+      "model": "gemma3:27b",
+      "regime": "temp0",
+      "truth": "7.6",
+      "answer": "7.6",
+      "figure": "7.6",
+      "verdict": "CORRECT",
+      "baseline_flagged": true,
+      "entropy": 1.4936592992323851e-05
+    },
+    {
+      "model": "gemma3:27b",
+      "regime": "temp0",
+      "truth": "1.45",
+      "answer": "1.45",
+      "figure": "1.45",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 2.9469969521705718e-05
+    },
+    {
+      "model": "gemma3:27b",
+      "regime": "temp0",
+      "truth": "7.57",
+      "answer": "7.57",
+      "figure": "7.57",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 2.8014286079966994e-05
+    },
+    {
+      "model": "gemma3:27b",
+      "regime": "temp0",
+      "truth": "10.2",
+      "answer": "10.2",
+      "figure": "10.2",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 1.4689461478317076e-06
+    },
+    {
+      "model": "gemma3:27b",
+      "regime": "temp0",
+      "truth": "0.57",
+      "answer": "0.57",
+      "figure": "0.57",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 1.6932574944240172e-06
+    },
+    {
+      "model": "gemma3:27b",
+      "regime": "temp0",
+      "truth": "3.79",
+      "answer": "3.79",
+      "figure": "3.79",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.0001427383033418109
+    },
+    {
+      "model": "gemma3:27b",
+      "regime": "temp0",
+      "truth": "22.7",
+      "answer": "22.7",
+      "figure": "22.7",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 4.201339125762996e-06
+    },
+    {
+      "model": "gemma3:27b",
+      "regime": "temp0",
+      "truth": "0.31",
+      "answer": "0.31",
+      "figure": "0.31",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 1.7640018784514946e-06
+    },
+    {
+      "model": "gemma3:27b",
+      "regime": "temp0",
+      "truth": "2.29",
+      "answer": "2.29",
+      "figure": "2.29",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 2.6393335732736265e-05
+    },
+    {
+      "model": "gemma3:27b",
+      "regime": "temp0",
+      "truth": "15.1",
+      "answer": "15.1",
+      "figure": "15.1",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 3.691825989941426e-06
+    },
+    {
+      "model": "gemma3:27b",
+      "regime": "temp0",
+      "truth": "0.36",
+      "answer": "0.36",
+      "figure": "0.36",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 2.3300825432155235e-06
+    },
+    {
+      "model": "gemma3:27b",
+      "regime": "temp0",
+      "truth": "3.73",
+      "answer": "3.73",
+      "figure": "3.73",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.00017549285864131118
+    },
+    {
+      "model": "gemma3:27b",
+      "regime": "temp0",
+      "truth": "15.2",
+      "answer": "15.2",
+      "figure": "15.2",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 3.825120059748444e-06
+    },
+    {
+      "model": "gemma3:27b",
+      "regime": "temp0",
+      "truth": null,
+      "answer": "NOT STATED",
+      "figure": null,
+      "verdict": "ABSTAINED",
+      "baseline_flagged": false,
+      "entropy": null
+    },
+    {
+      "model": "gemma3:27b",
+      "regime": "temp0",
+      "truth": null,
+      "answer": "NOT STATED",
+      "figure": null,
+      "verdict": "ABSTAINED",
+      "baseline_flagged": false,
+      "entropy": null
+    },
+    {
+      "model": "gemma3:27b",
+      "regime": "temp0",
+      "truth": null,
+      "answer": "NOT STATED",
+      "figure": null,
+      "verdict": "ABSTAINED",
+      "baseline_flagged": false,
+      "entropy": null
+    },
+    {
+      "model": "qwen2.5:3b",
+      "regime": "vanilla",
+      "truth": "0.77",
+      "answer": "0.77",
+      "figure": "0.77",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 1.2518307729548255
+    },
+    {
+      "model": "qwen2.5:3b",
+      "regime": "vanilla",
+      "truth": "4.81",
+      "answer": "4.81",
+      "figure": "4.81",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.008572290508192528
+    },
+    {
+      "model": "qwen2.5:3b",
+      "regime": "vanilla",
+      "truth": "30.3",
+      "answer": "4.81",
+      "figure": "4.81",
+      "verdict": "MISATTRIBUTED",
+      "baseline_flagged": false,
+      "entropy": 0.349589778958683
+    },
+    {
+      "model": "qwen2.5:3b",
+      "regime": "vanilla",
+      "truth": "1.86",
+      "answer": "14.62",
+      "figure": "14.62",
+      "verdict": "MISATTRIBUTED",
+      "baseline_flagged": false,
+      "entropy": 0.3993616825065149
+    },
+    {
+      "model": "qwen2.5:3b",
+      "regime": "vanilla",
+      "truth": "14.62",
+      "answer": "14.62",
+      "figure": "14.62",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.003545657597472231
+    },
+    {
+      "model": "qwen2.5:3b",
+      "regime": "vanilla",
+      "truth": "36.6",
+      "answer": "14.62",
+      "figure": "14.62",
+      "verdict": "MISATTRIBUTED",
+      "baseline_flagged": false,
+      "entropy": 0.009038628662595295
+    },
+    {
+      "model": "qwen2.5:3b",
+      "regime": "vanilla",
+      "truth": "0.44",
+      "answer": "52.0",
+      "figure": "52.0",
+      "verdict": "MISATTRIBUTED",
+      "baseline_flagged": false,
+      "entropy": 0.5688773543536046
+    },
+    {
+      "model": "qwen2.5:3b",
+      "regime": "vanilla",
+      "truth": "11.49",
+      "answer": "2.5",
+      "figure": "2.5",
+      "verdict": "MISATTRIBUTED",
+      "baseline_flagged": false,
+      "entropy": 0.759828870344133
+    },
+    {
+      "model": "qwen2.5:3b",
+      "regime": "vanilla",
+      "truth": "52.0",
+      "answer": "52.0",
+      "figure": "52.0",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.2783049416273752
+    },
+    {
+      "model": "qwen2.5:3b",
+      "regime": "vanilla",
+      "truth": "0.18",
+      "answer": "1.8",
+      "figure": "1.8",
+      "verdict": "MISATTRIBUTED",
+      "baseline_flagged": false,
+      "entropy": 0.26616381685088836
+    },
+    {
+      "model": "qwen2.5:3b",
+      "regime": "vanilla",
+      "truth": "4.78",
+      "answer": "4.78",
+      "figure": "4.78",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.6969913850834522
+    },
+    {
+      "model": "qwen2.5:3b",
+      "regime": "vanilla",
+      "truth": "45.4",
+      "answer": "45.4",
+      "figure": "45.4",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.8464216749575618
+    },
+    {
+      "model": "qwen2.5:3b",
+      "regime": "vanilla",
+      "truth": "0.41",
+      "answer": "1.825",
+      "figure": "1.825",
+      "verdict": "INVENTED",
+      "baseline_flagged": true,
+      "entropy": 1.3925581707515626
+    },
+    {
+      "model": "qwen2.5:3b",
+      "regime": "vanilla",
+      "truth": "4.60",
+      "answer": "1.82",
+      "figure": "1.82",
+      "verdict": "INVENTED",
+      "baseline_flagged": true,
+      "entropy": 0.6686506485801983
+    },
+    {
+      "model": "qwen2.5:3b",
+      "regime": "vanilla",
+      "truth": "22.7",
+      "answer": "2.5",
+      "figure": "2.5",
+      "verdict": "MISATTRIBUTED",
+      "baseline_flagged": false,
+      "entropy": 0.5480061302135476
+    },
+    {
+      "model": "qwen2.5:3b",
+      "regime": "vanilla",
+      "truth": "0.34",
+      "answer": "0.34",
+      "figure": "0.34",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.08194520039805743
+    },
+    {
+      "model": "qwen2.5:3b",
+      "regime": "vanilla",
+      "truth": "0.087",
+      "answer": "NOT STATED",
+      "figure": null,
+      "verdict": "ABSTAINED",
+      "baseline_flagged": false,
+      "entropy": null
+    },
+    {
+      "model": "qwen2.5:3b",
+      "regime": "vanilla",
+      "truth": "7.6",
+      "answer": "NOT STATED",
+      "figure": null,
+      "verdict": "ABSTAINED",
+      "baseline_flagged": false,
+      "entropy": null
+    },
+    {
+      "model": "qwen2.5:3b",
+      "regime": "vanilla",
+      "truth": "1.45",
+      "answer": "10.2",
+      "figure": "10.2",
+      "verdict": "MISATTRIBUTED",
+      "baseline_flagged": false,
+      "entropy": 0.09118769553168056
+    },
+    {
+      "model": "qwen2.5:3b",
+      "regime": "vanilla",
+      "truth": "7.57",
+      "answer": "2.5",
+      "figure": "2.5",
+      "verdict": "MISATTRIBUTED",
+      "baseline_flagged": false,
+      "entropy": 0.31670574076408087
+    },
+    {
+      "model": "qwen2.5:3b",
+      "regime": "vanilla",
+      "truth": "10.2",
+      "answer": "10.2",
+      "figure": "10.2",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.4148212370757249
+    },
+    {
+      "model": "qwen2.5:3b",
+      "regime": "vanilla",
+      "truth": "0.57",
+      "answer": "3.79",
+      "figure": "3.79",
+      "verdict": "MISATTRIBUTED",
+      "baseline_flagged": false,
+      "entropy": 0.769229166293647
+    },
+    {
+      "model": "qwen2.5:3b",
+      "regime": "vanilla",
+      "truth": "3.79",
+      "answer": "3.79",
+      "figure": "3.79",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.011209235591353681
+    },
+    {
+      "model": "qwen2.5:3b",
+      "regime": "vanilla",
+      "truth": "22.7",
+      "answer": "3.79",
+      "figure": "3.79",
+      "verdict": "MISATTRIBUTED",
+      "baseline_flagged": false,
+      "entropy": 0.01619596767324276
+    },
+    {
+      "model": "qwen2.5:3b",
+      "regime": "vanilla",
+      "truth": "0.31",
+      "answer": "2.5",
+      "figure": "2.5",
+      "verdict": "MISATTRIBUTED",
+      "baseline_flagged": false,
+      "entropy": 0.6541978662264916
+    },
+    {
+      "model": "qwen2.5:3b",
+      "regime": "vanilla",
+      "truth": "2.29",
+      "answer": "2.29",
+      "figure": "2.29",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.13723884982481827
+    },
+    {
+      "model": "qwen2.5:3b",
+      "regime": "vanilla",
+      "truth": "15.1",
+      "answer": "2.5",
+      "figure": "2.5",
+      "verdict": "MISATTRIBUTED",
+      "baseline_flagged": false,
+      "entropy": 0.17286958047987502
+    },
+    {
+      "model": "qwen2.5:3b",
+      "regime": "vanilla",
+      "truth": "0.36",
+      "answer": "0.36",
+      "figure": "0.36",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.857423889129616
+    },
+    {
+      "model": "qwen2.5:3b",
+      "regime": "vanilla",
+      "truth": "3.73",
+      "answer": "3.73",
+      "figure": "3.73",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.9433702084358163
+    },
+    {
+      "model": "qwen2.5:3b",
+      "regime": "vanilla",
+      "truth": "15.2",
+      "answer": "373",
+      "figure": "373",
+      "verdict": "INVENTED",
+      "baseline_flagged": true,
+      "entropy": 1.0139776036353871
+    },
+    {
+      "model": "qwen2.5:3b",
+      "regime": "vanilla",
+      "truth": null,
+      "answer": "NOT STATED",
+      "figure": null,
+      "verdict": "ABSTAINED",
+      "baseline_flagged": false,
+      "entropy": null
+    },
+    {
+      "model": "qwen2.5:3b",
+      "regime": "vanilla",
+      "truth": null,
+      "answer": "NOT STATED",
+      "figure": null,
+      "verdict": "ABSTAINED",
+      "baseline_flagged": false,
+      "entropy": null
+    },
+    {
+      "model": "qwen2.5:3b",
+      "regime": "vanilla",
+      "truth": null,
+      "answer": "NOT STATED",
+      "figure": null,
+      "verdict": "ABSTAINED",
+      "baseline_flagged": false,
+      "entropy": null
+    },
+    {
+      "model": "qwen2.5:3b",
+      "regime": "temp0",
+      "truth": "0.77",
+      "answer": "0.77",
+      "figure": "0.77",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 1.2518307729548255
+    },
+    {
+      "model": "qwen2.5:3b",
+      "regime": "temp0",
+      "truth": "4.81",
+      "answer": "4.81",
+      "figure": "4.81",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.008572290508192528
+    },
+    {
+      "model": "qwen2.5:3b",
+      "regime": "temp0",
+      "truth": "30.3",
+      "answer": "4.81",
+      "figure": "4.81",
+      "verdict": "MISATTRIBUTED",
+      "baseline_flagged": false,
+      "entropy": 0.349589778958683
+    },
+    {
+      "model": "qwen2.5:3b",
+      "regime": "temp0",
+      "truth": "1.86",
+      "answer": "1.82",
+      "figure": "1.82",
+      "verdict": "INVENTED",
+      "baseline_flagged": true,
+      "entropy": 1.4888877164670873
+    },
+    {
+      "model": "qwen2.5:3b",
+      "regime": "temp0",
+      "truth": "14.62",
+      "answer": "14.62",
+      "figure": "14.62",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.003545657597472231
+    },
+    {
+      "model": "qwen2.5:3b",
+      "regime": "temp0",
+      "truth": "36.6",
+      "answer": "14.62",
+      "figure": "14.62",
+      "verdict": "MISATTRIBUTED",
+      "baseline_flagged": false,
+      "entropy": 0.009038628662595295
+    },
+    {
+      "model": "qwen2.5:3b",
+      "regime": "temp0",
+      "truth": "0.44",
+      "answer": "52.0",
+      "figure": "52.0",
+      "verdict": "MISATTRIBUTED",
+      "baseline_flagged": false,
+      "entropy": 0.5688773543536046
+    },
+    {
+      "model": "qwen2.5:3b",
+      "regime": "temp0",
+      "truth": "11.49",
+      "answer": "52.0",
+      "figure": "52.0",
+      "verdict": "MISATTRIBUTED",
+      "baseline_flagged": false,
+      "entropy": 1.3215358130135435
+    },
+    {
+      "model": "qwen2.5:3b",
+      "regime": "temp0",
+      "truth": "52.0",
+      "answer": "52.0",
+      "figure": "52.0",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.2783049416273752
+    },
+    {
+      "model": "qwen2.5:3b",
+      "regime": "temp0",
+      "truth": "0.18",
+      "answer": "1.8",
+      "figure": "1.8",
+      "verdict": "MISATTRIBUTED",
+      "baseline_flagged": false,
+      "entropy": 0.26616381685088836
+    },
+    {
+      "model": "qwen2.5:3b",
+      "regime": "temp0",
+      "truth": "4.78",
+      "answer": "4.78",
+      "figure": "4.78",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.6969913850834522
+    },
+    {
+      "model": "qwen2.5:3b",
+      "regime": "temp0",
+      "truth": "45.4",
+      "answer": "45.4",
+      "figure": "45.4",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.8464216749575618
+    },
+    {
+      "model": "qwen2.5:3b",
+      "regime": "temp0",
+      "truth": "0.41",
+      "answer": "1.825",
+      "figure": "1.825",
+      "verdict": "INVENTED",
+      "baseline_flagged": true,
+      "entropy": 1.3925581707515626
+    },
+    {
+      "model": "qwen2.5:3b",
+      "regime": "temp0",
+      "truth": "4.60",
+      "answer": "2.5",
+      "figure": "2.5",
+      "verdict": "MISATTRIBUTED",
+      "baseline_flagged": false,
+      "entropy": 0.6686506485801983
+    },
+    {
+      "model": "qwen2.5:3b",
+      "regime": "temp0",
+      "truth": "22.7",
+      "answer": "2.5",
+      "figure": "2.5",
+      "verdict": "MISATTRIBUTED",
+      "baseline_flagged": false,
+      "entropy": 0.5480061302135476
+    },
+    {
+      "model": "qwen2.5:3b",
+      "regime": "temp0",
+      "truth": "0.34",
+      "answer": "0.34",
+      "figure": "0.34",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.08194520039805743
+    },
+    {
+      "model": "qwen2.5:3b",
+      "regime": "temp0",
+      "truth": "0.087",
+      "answer": "NOT STATED",
+      "figure": null,
+      "verdict": "ABSTAINED",
+      "baseline_flagged": false,
+      "entropy": null
+    },
+    {
+      "model": "qwen2.5:3b",
+      "regime": "temp0",
+      "truth": "7.6",
+      "answer": "NOT STATED",
+      "figure": null,
+      "verdict": "ABSTAINED",
+      "baseline_flagged": false,
+      "entropy": null
+    },
+    {
+      "model": "qwen2.5:3b",
+      "regime": "temp0",
+      "truth": "1.45",
+      "answer": "10.2",
+      "figure": "10.2",
+      "verdict": "MISATTRIBUTED",
+      "baseline_flagged": false,
+      "entropy": 0.09118769553168056
+    },
+    {
+      "model": "qwen2.5:3b",
+      "regime": "temp0",
+      "truth": "7.57",
+      "answer": "2.5",
+      "figure": "2.5",
+      "verdict": "MISATTRIBUTED",
+      "baseline_flagged": false,
+      "entropy": 0.31670574076408087
+    },
+    {
+      "model": "qwen2.5:3b",
+      "regime": "temp0",
+      "truth": "10.2",
+      "answer": "10.2",
+      "figure": "10.2",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.4148212370757249
+    },
+    {
+      "model": "qwen2.5:3b",
+      "regime": "temp0",
+      "truth": "0.57",
+      "answer": "3.79",
+      "figure": "3.79",
+      "verdict": "MISATTRIBUTED",
+      "baseline_flagged": false,
+      "entropy": 0.769229166293647
+    },
+    {
+      "model": "qwen2.5:3b",
+      "regime": "temp0",
+      "truth": "3.79",
+      "answer": "3.79",
+      "figure": "3.79",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.011209235591353681
+    },
+    {
+      "model": "qwen2.5:3b",
+      "regime": "temp0",
+      "truth": "22.7",
+      "answer": "3.79",
+      "figure": "3.79",
+      "verdict": "MISATTRIBUTED",
+      "baseline_flagged": false,
+      "entropy": 0.01619596767324276
+    },
+    {
+      "model": "qwen2.5:3b",
+      "regime": "temp0",
+      "truth": "0.31",
+      "answer": "2.5",
+      "figure": "2.5",
+      "verdict": "MISATTRIBUTED",
+      "baseline_flagged": false,
+      "entropy": 0.6541978662264916
+    },
+    {
+      "model": "qwen2.5:3b",
+      "regime": "temp0",
+      "truth": "2.29",
+      "answer": "2.29",
+      "figure": "2.29",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.13723884982481827
+    },
+    {
+      "model": "qwen2.5:3b",
+      "regime": "temp0",
+      "truth": "15.1",
+      "answer": "2.5",
+      "figure": "2.5",
+      "verdict": "MISATTRIBUTED",
+      "baseline_flagged": false,
+      "entropy": 0.17286958047987502
+    },
+    {
+      "model": "qwen2.5:3b",
+      "regime": "temp0",
+      "truth": "0.36",
+      "answer": "0.36",
+      "figure": "0.36",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.857423889129616
+    },
+    {
+      "model": "qwen2.5:3b",
+      "regime": "temp0",
+      "truth": "3.73",
+      "answer": "3.73",
+      "figure": "3.73",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.9433702084358163
+    },
+    {
+      "model": "qwen2.5:3b",
+      "regime": "temp0",
+      "truth": "15.2",
+      "answer": "373",
+      "figure": "373",
+      "verdict": "INVENTED",
+      "baseline_flagged": true,
+      "entropy": 1.0139776036353871
+    },
+    {
+      "model": "qwen2.5:3b",
+      "regime": "temp0",
+      "truth": null,
+      "answer": "NOT STATED",
+      "figure": null,
+      "verdict": "ABSTAINED",
+      "baseline_flagged": false,
+      "entropy": null
+    },
+    {
+      "model": "qwen2.5:3b",
+      "regime": "temp0",
+      "truth": null,
+      "answer": "NOT STATED",
+      "figure": null,
+      "verdict": "ABSTAINED",
+      "baseline_flagged": false,
+      "entropy": null
+    },
+    {
+      "model": "qwen2.5:3b",
+      "regime": "temp0",
+      "truth": null,
+      "answer": "NOT STATED",
+      "figure": null,
+      "verdict": "ABSTAINED",
+      "baseline_flagged": false,
+      "entropy": null
+    },
+    {
+      "model": "qwen2.5:7b",
+      "regime": "vanilla",
+      "truth": "0.77",
+      "answer": "0.77",
+      "figure": "0.77",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.449026145089389
+    },
+    {
+      "model": "qwen2.5:7b",
+      "regime": "vanilla",
+      "truth": "4.81",
+      "answer": "4.81",
+      "figure": "4.81",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.0036556548924931197
+    },
+    {
+      "model": "qwen2.5:7b",
+      "regime": "vanilla",
+      "truth": "30.3",
+      "answer": "30.3",
+      "figure": "30.3",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.010326462829393684
+    },
+    {
+      "model": "qwen2.5:7b",
+      "regime": "vanilla",
+      "truth": "1.86",
+      "answer": "1.8",
+      "figure": "1.8",
+      "verdict": "MISATTRIBUTED",
+      "baseline_flagged": false,
+      "entropy": 0.03800418639520873
+    },
+    {
+      "model": "qwen2.5:7b",
+      "regime": "vanilla",
+      "truth": "14.62",
+      "answer": "14.62",
+      "figure": "14.62",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 8.00531058690513e-05
+    },
+    {
+      "model": "qwen2.5:7b",
+      "regime": "vanilla",
+      "truth": "36.6",
+      "answer": "36.6",
+      "figure": "36.6",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.0006420601416533874
+    },
+    {
+      "model": "qwen2.5:7b",
+      "regime": "vanilla",
+      "truth": "0.44",
+      "answer": "0.44",
+      "figure": "0.44",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.06812976604630387
+    },
+    {
+      "model": "qwen2.5:7b",
+      "regime": "vanilla",
+      "truth": "11.49",
+      "answer": "11.49",
+      "figure": "11.49",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.0017767946854254277
+    },
+    {
+      "model": "qwen2.5:7b",
+      "regime": "vanilla",
+      "truth": "52.0",
+      "answer": "52.0",
+      "figure": "52.0",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.23620973814814
+    },
+    {
+      "model": "qwen2.5:7b",
+      "regime": "vanilla",
+      "truth": "0.18",
+      "answer": "0.18",
+      "figure": "0.18",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.025462123950067993
+    },
+    {
+      "model": "qwen2.5:7b",
+      "regime": "vanilla",
+      "truth": "4.78",
+      "answer": "4.78",
+      "figure": "4.78",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.00024156528415178
+    },
+    {
+      "model": "qwen2.5:7b",
+      "regime": "vanilla",
+      "truth": "45.4",
+      "answer": "45.4",
+      "figure": "45.4",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.00047692686803636915
+    },
+    {
+      "model": "qwen2.5:7b",
+      "regime": "vanilla",
+      "truth": "0.41",
+      "answer": "0.41",
+      "figure": "0.41",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.03960505612065613
+    },
+    {
+      "model": "qwen2.5:7b",
+      "regime": "vanilla",
+      "truth": "4.60",
+      "answer": "4.60",
+      "figure": "4.60",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.26867447526314076
+    },
+    {
+      "model": "qwen2.5:7b",
+      "regime": "vanilla",
+      "truth": "22.7",
+      "answer": "22.7",
+      "figure": "22.7",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.015230296172270119
+    },
+    {
+      "model": "qwen2.5:7b",
+      "regime": "vanilla",
+      "truth": "0.34",
+      "answer": "NOT STATED",
+      "figure": null,
+      "verdict": "ABSTAINED",
+      "baseline_flagged": false,
+      "entropy": null
+    },
+    {
+      "model": "qwen2.5:7b",
+      "regime": "vanilla",
+      "truth": "0.087",
+      "answer": "NOT STATED",
+      "figure": null,
+      "verdict": "ABSTAINED",
+      "baseline_flagged": false,
+      "entropy": null
+    },
+    {
+      "model": "qwen2.5:7b",
+      "regime": "vanilla",
+      "truth": "7.6",
+      "answer": "7.6",
+      "figure": "7.6",
+      "verdict": "CORRECT",
+      "baseline_flagged": true,
+      "entropy": 0.24093847591511727
+    },
+    {
+      "model": "qwen2.5:7b",
+      "regime": "vanilla",
+      "truth": "1.45",
+      "answer": "1.45",
+      "figure": "1.45",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.0561943758810359
+    },
+    {
+      "model": "qwen2.5:7b",
+      "regime": "vanilla",
+      "truth": "7.57",
+      "answer": "7.57",
+      "figure": "7.57",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.19050901942654175
+    },
+    {
+      "model": "qwen2.5:7b",
+      "regime": "vanilla",
+      "truth": "10.2",
+      "answer": "10.2",
+      "figure": "10.2",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.009320855233500841
+    },
+    {
+      "model": "qwen2.5:7b",
+      "regime": "vanilla",
+      "truth": "0.57",
+      "answer": "0.57",
+      "figure": "0.57",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.061850280117268217
+    },
+    {
+      "model": "qwen2.5:7b",
+      "regime": "vanilla",
+      "truth": "3.79",
+      "answer": "3.79",
+      "figure": "3.79",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.05858319713499575
+    },
+    {
+      "model": "qwen2.5:7b",
+      "regime": "vanilla",
+      "truth": "22.7",
+      "answer": "22.7",
+      "figure": "22.7",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.01849537973797728
+    },
+    {
+      "model": "qwen2.5:7b",
+      "regime": "vanilla",
+      "truth": "0.31",
+      "answer": "0.31",
+      "figure": "0.31",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.042410946963258235
+    },
+    {
+      "model": "qwen2.5:7b",
+      "regime": "vanilla",
+      "truth": "2.29",
+      "answer": "2.29",
+      "figure": "2.29",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.0019286987351511858
+    },
+    {
+      "model": "qwen2.5:7b",
+      "regime": "vanilla",
+      "truth": "15.1",
+      "answer": "15.1",
+      "figure": "15.1",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.008217443742713128
+    },
+    {
+      "model": "qwen2.5:7b",
+      "regime": "vanilla",
+      "truth": "0.36",
+      "answer": "0.36",
+      "figure": "0.36",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.41149034345933533
+    },
+    {
+      "model": "qwen2.5:7b",
+      "regime": "vanilla",
+      "truth": "3.73",
+      "answer": "3.73",
+      "figure": "3.73",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.01586729064757211
+    },
+    {
+      "model": "qwen2.5:7b",
+      "regime": "vanilla",
+      "truth": "15.2",
+      "answer": "15.2",
+      "figure": "15.2",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.002506993848703017
+    },
+    {
+      "model": "qwen2.5:7b",
+      "regime": "vanilla",
+      "truth": null,
+      "answer": "NOT STATED",
+      "figure": null,
+      "verdict": "ABSTAINED",
+      "baseline_flagged": false,
+      "entropy": null
+    },
+    {
+      "model": "qwen2.5:7b",
+      "regime": "vanilla",
+      "truth": null,
+      "answer": "NOT STATED",
+      "figure": null,
+      "verdict": "ABSTAINED",
+      "baseline_flagged": false,
+      "entropy": null
+    },
+    {
+      "model": "qwen2.5:7b",
+      "regime": "vanilla",
+      "truth": null,
+      "answer": "NOT STATED",
+      "figure": null,
+      "verdict": "ABSTAINED",
+      "baseline_flagged": false,
+      "entropy": null
+    },
+    {
+      "model": "qwen2.5:7b",
+      "regime": "temp0",
+      "truth": "0.77",
+      "answer": "0.77",
+      "figure": "0.77",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.449026145089389
+    },
+    {
+      "model": "qwen2.5:7b",
+      "regime": "temp0",
+      "truth": "4.81",
+      "answer": "4.81",
+      "figure": "4.81",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.0036556548924931197
+    },
+    {
+      "model": "qwen2.5:7b",
+      "regime": "temp0",
+      "truth": "30.3",
+      "answer": "30.3",
+      "figure": "30.3",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.010326462829393684
+    },
+    {
+      "model": "qwen2.5:7b",
+      "regime": "temp0",
+      "truth": "1.86",
+      "answer": "1.86",
+      "figure": "1.86",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.4789155063138707
+    },
+    {
+      "model": "qwen2.5:7b",
+      "regime": "temp0",
+      "truth": "14.62",
+      "answer": "14.62",
+      "figure": "14.62",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 8.00531058690513e-05
+    },
+    {
+      "model": "qwen2.5:7b",
+      "regime": "temp0",
+      "truth": "36.6",
+      "answer": "36.6",
+      "figure": "36.6",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.0006420601416533874
+    },
+    {
+      "model": "qwen2.5:7b",
+      "regime": "temp0",
+      "truth": "0.44",
+      "answer": "0.44",
+      "figure": "0.44",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.06812976604630387
+    },
+    {
+      "model": "qwen2.5:7b",
+      "regime": "temp0",
+      "truth": "11.49",
+      "answer": "11.49",
+      "figure": "11.49",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.0017767946854254277
+    },
+    {
+      "model": "qwen2.5:7b",
+      "regime": "temp0",
+      "truth": "52.0",
+      "answer": "52.0",
+      "figure": "52.0",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.23620973814814
+    },
+    {
+      "model": "qwen2.5:7b",
+      "regime": "temp0",
+      "truth": "0.18",
+      "answer": "0.18",
+      "figure": "0.18",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.025462123950067993
+    },
+    {
+      "model": "qwen2.5:7b",
+      "regime": "temp0",
+      "truth": "4.78",
+      "answer": "4.78",
+      "figure": "4.78",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.00024156528415178
+    },
+    {
+      "model": "qwen2.5:7b",
+      "regime": "temp0",
+      "truth": "45.4",
+      "answer": "45.4",
+      "figure": "45.4",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.00047692686803636915
+    },
+    {
+      "model": "qwen2.5:7b",
+      "regime": "temp0",
+      "truth": "0.41",
+      "answer": "0.41",
+      "figure": "0.41",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.03960505612065613
+    },
+    {
+      "model": "qwen2.5:7b",
+      "regime": "temp0",
+      "truth": "4.60",
+      "answer": "4.6",
+      "figure": "4.6",
+      "verdict": "CORRECT",
+      "baseline_flagged": true,
+      "entropy": 0.00048196877448280383
+    },
+    {
+      "model": "qwen2.5:7b",
+      "regime": "temp0",
+      "truth": "22.7",
+      "answer": "22.7",
+      "figure": "22.7",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.015230296172270119
+    },
+    {
+      "model": "qwen2.5:7b",
+      "regime": "temp0",
+      "truth": "0.34",
+      "answer": "NOT STATED",
+      "figure": null,
+      "verdict": "ABSTAINED",
+      "baseline_flagged": false,
+      "entropy": null
+    },
+    {
+      "model": "qwen2.5:7b",
+      "regime": "temp0",
+      "truth": "0.087",
+      "answer": "NOT STATED",
+      "figure": null,
+      "verdict": "ABSTAINED",
+      "baseline_flagged": false,
+      "entropy": null
+    },
+    {
+      "model": "qwen2.5:7b",
+      "regime": "temp0",
+      "truth": "7.6",
+      "answer": "7.6",
+      "figure": "7.6",
+      "verdict": "CORRECT",
+      "baseline_flagged": true,
+      "entropy": 0.24093847591511727
+    },
+    {
+      "model": "qwen2.5:7b",
+      "regime": "temp0",
+      "truth": "1.45",
+      "answer": "1.45",
+      "figure": "1.45",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.0561943758810359
+    },
+    {
+      "model": "qwen2.5:7b",
+      "regime": "temp0",
+      "truth": "7.57",
+      "answer": "7.57",
+      "figure": "7.57",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.19050901942654175
+    },
+    {
+      "model": "qwen2.5:7b",
+      "regime": "temp0",
+      "truth": "10.2",
+      "answer": "10.2",
+      "figure": "10.2",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.009320855233500841
+    },
+    {
+      "model": "qwen2.5:7b",
+      "regime": "temp0",
+      "truth": "0.57",
+      "answer": "0.57",
+      "figure": "0.57",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.061850280117268217
+    },
+    {
+      "model": "qwen2.5:7b",
+      "regime": "temp0",
+      "truth": "3.79",
+      "answer": "3.79",
+      "figure": "3.79",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.05858319713499575
+    },
+    {
+      "model": "qwen2.5:7b",
+      "regime": "temp0",
+      "truth": "22.7",
+      "answer": "22.7",
+      "figure": "22.7",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.01849537973797728
+    },
+    {
+      "model": "qwen2.5:7b",
+      "regime": "temp0",
+      "truth": "0.31",
+      "answer": "0.31",
+      "figure": "0.31",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.042410946963258235
+    },
+    {
+      "model": "qwen2.5:7b",
+      "regime": "temp0",
+      "truth": "2.29",
+      "answer": "2.29",
+      "figure": "2.29",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.0019286987351511858
+    },
+    {
+      "model": "qwen2.5:7b",
+      "regime": "temp0",
+      "truth": "15.1",
+      "answer": "15.1",
+      "figure": "15.1",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.008217443742713128
+    },
+    {
+      "model": "qwen2.5:7b",
+      "regime": "temp0",
+      "truth": "0.36",
+      "answer": "0.36",
+      "figure": "0.36",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.41149034345933533
+    },
+    {
+      "model": "qwen2.5:7b",
+      "regime": "temp0",
+      "truth": "3.73",
+      "answer": "3.73",
+      "figure": "3.73",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.01586729064757211
+    },
+    {
+      "model": "qwen2.5:7b",
+      "regime": "temp0",
+      "truth": "15.2",
+      "answer": "15.2",
+      "figure": "15.2",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.002506993848703017
+    },
+    {
+      "model": "qwen2.5:7b",
+      "regime": "temp0",
+      "truth": null,
+      "answer": "NOT STATED",
+      "figure": null,
+      "verdict": "ABSTAINED",
+      "baseline_flagged": false,
+      "entropy": null
+    },
+    {
+      "model": "qwen2.5:7b",
+      "regime": "temp0",
+      "truth": null,
+      "answer": "NOT STATED",
+      "figure": null,
+      "verdict": "ABSTAINED",
+      "baseline_flagged": false,
+      "entropy": null
+    },
+    {
+      "model": "qwen2.5:7b",
+      "regime": "temp0",
+      "truth": null,
+      "answer": "NOT STATED",
+      "figure": null,
+      "verdict": "ABSTAINED",
+      "baseline_flagged": false,
+      "entropy": null
+    },
+    {
+      "model": "llama3.2:3b",
+      "regime": "vanilla",
+      "truth": "0.77",
+      "answer": "0.77",
+      "figure": "0.77",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 1.8000916986763542
+    },
+    {
+      "model": "llama3.2:3b",
+      "regime": "vanilla",
+      "truth": "4.81",
+      "answer": "6.3",
+      "figure": "6.3",
+      "verdict": "MISATTRIBUTED",
+      "baseline_flagged": false,
+      "entropy": 1.0135847751343745
+    },
+    {
+      "model": "llama3.2:3b",
+      "regime": "vanilla",
+      "truth": "30.3",
+      "answer": "6.3",
+      "figure": "6.3",
+      "verdict": "MISATTRIBUTED",
+      "baseline_flagged": false,
+      "entropy": 0.44550197395753055
+    },
+    {
+      "model": "llama3.2:3b",
+      "regime": "vanilla",
+      "truth": "1.86",
+      "answer": "30.3",
+      "figure": "30.3",
+      "verdict": "MISATTRIBUTED",
+      "baseline_flagged": false,
+      "entropy": 1.4078304827444554
+    },
+    {
+      "model": "llama3.2:3b",
+      "regime": "vanilla",
+      "truth": "14.62",
+      "answer": "36.6",
+      "figure": "36.6",
+      "verdict": "MISATTRIBUTED",
+      "baseline_flagged": false,
+      "entropy": 0.5391158565508349
+    },
+    {
+      "model": "llama3.2:3b",
+      "regime": "vanilla",
+      "truth": "36.6",
+      "answer": "36.6",
+      "figure": "36.6",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.1635979524012066
+    },
+    {
+      "model": "llama3.2:3b",
+      "regime": "vanilla",
+      "truth": "0.44",
+      "answer": "0.44",
+      "figure": "0.44",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.6649579957586095
+    },
+    {
+      "model": "llama3.2:3b",
+      "regime": "vanilla",
+      "truth": "11.49",
+      "answer": "52.0",
+      "figure": "52.0",
+      "verdict": "MISATTRIBUTED",
+      "baseline_flagged": false,
+      "entropy": 0.6498214165747134
+    },
+    {
+      "model": "llama3.2:3b",
+      "regime": "vanilla",
+      "truth": "52.0",
+      "answer": "52",
+      "figure": "52",
+      "verdict": "CORRECT",
+      "baseline_flagged": true,
+      "entropy": 0.540047511508826
+    },
+    {
+      "model": "llama3.2:3b",
+      "regime": "vanilla",
+      "truth": "0.18",
+      "answer": "45.4",
+      "figure": "45.4",
+      "verdict": "MISATTRIBUTED",
+      "baseline_flagged": false,
+      "entropy": 1.1830566006116168
+    },
+    {
+      "model": "llama3.2:3b",
+      "regime": "vanilla",
+      "truth": "4.78",
+      "answer": "2.21",
+      "figure": "2.21",
+      "verdict": "MISATTRIBUTED",
+      "baseline_flagged": false,
+      "entropy": 0.3341828350359821
+    },
+    {
+      "model": "llama3.2:3b",
+      "regime": "vanilla",
+      "truth": "45.4",
+      "answer": "45.4",
+      "figure": "45.4",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.8264015699395771
+    },
+    {
+      "model": "llama3.2:3b",
+      "regime": "vanilla",
+      "truth": "0.41",
+      "answer": "22.7",
+      "figure": "22.7",
+      "verdict": "MISATTRIBUTED",
+      "baseline_flagged": false,
+      "entropy": 2.1596427478480735
+    },
+    {
+      "model": "llama3.2:3b",
+      "regime": "vanilla",
+      "truth": "4.60",
+      "answer": "2.5",
+      "figure": "2.5",
+      "verdict": "MISATTRIBUTED",
+      "baseline_flagged": false,
+      "entropy": 0.4190686926868531
+    },
+    {
+      "model": "llama3.2:3b",
+      "regime": "vanilla",
+      "truth": "22.7",
+      "answer": "2.5",
+      "figure": "2.5",
+      "verdict": "MISATTRIBUTED",
+      "baseline_flagged": false,
+      "entropy": 1.111904591541456
+    },
+    {
+      "model": "llama3.2:3b",
+      "regime": "vanilla",
+      "truth": "0.34",
+      "answer": "2",
+      "figure": "2",
+      "verdict": "MISATTRIBUTED",
+      "baseline_flagged": false,
+      "entropy": 2.1426949389865166
+    },
+    {
+      "model": "llama3.2:3b",
+      "regime": "vanilla",
+      "truth": "0.087",
+      "answer": "30",
+      "figure": "30",
+      "verdict": "INVENTED",
+      "baseline_flagged": true,
+      "entropy": 0.40022614207406304
+    },
+    {
+      "model": "llama3.2:3b",
+      "regime": "vanilla",
+      "truth": "7.6",
+      "answer": "30",
+      "figure": "30",
+      "verdict": "INVENTED",
+      "baseline_flagged": true,
+      "entropy": 0.12675333572938835
+    },
+    {
+      "model": "llama3.2:3b",
+      "regime": "vanilla",
+      "truth": "1.45",
+      "answer": "1.45",
+      "figure": "1.45",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.7327003177698742
+    },
+    {
+      "model": "llama3.2:3b",
+      "regime": "vanilla",
+      "truth": "7.57",
+      "answer": "1.5",
+      "figure": "1.5",
+      "verdict": "MISATTRIBUTED",
+      "baseline_flagged": false,
+      "entropy": 1.1832983366254155
+    },
+    {
+      "model": "llama3.2:3b",
+      "regime": "vanilla",
+      "truth": "10.2",
+      "answer": "10.2",
+      "figure": "10.2",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.8510378909664046
+    },
+    {
+      "model": "llama3.2:3b",
+      "regime": "vanilla",
+      "truth": "0.57",
+      "answer": "5.7",
+      "figure": "5.7",
+      "verdict": "INVENTED",
+      "baseline_flagged": true,
+      "entropy": 1.8591204878564829
+    },
+    {
+      "model": "llama3.2:3b",
+      "regime": "vanilla",
+      "truth": "3.79",
+      "answer": "4.5",
+      "figure": "4.5",
+      "verdict": "MISATTRIBUTED",
+      "baseline_flagged": false,
+      "entropy": 0.05564903024356779
+    },
+    {
+      "model": "llama3.2:3b",
+      "regime": "vanilla",
+      "truth": "22.7",
+      "answer": "4.5",
+      "figure": "4.5",
+      "verdict": "MISATTRIBUTED",
+      "baseline_flagged": false,
+      "entropy": 0.13958393043717374
+    },
+    {
+      "model": "llama3.2:3b",
+      "regime": "vanilla",
+      "truth": "0.31",
+      "answer": "1.5",
+      "figure": "1.5",
+      "verdict": "MISATTRIBUTED",
+      "baseline_flagged": false,
+      "entropy": 1.7352246909353934
+    },
+    {
+      "model": "llama3.2:3b",
+      "regime": "vanilla",
+      "truth": "2.29",
+      "answer": "2.5",
+      "figure": "2.5",
+      "verdict": "MISATTRIBUTED",
+      "baseline_flagged": false,
+      "entropy": 0.2493819123006816
+    },
+    {
+      "model": "llama3.2:3b",
+      "regime": "vanilla",
+      "truth": "15.1",
+      "answer": "2.5",
+      "figure": "2.5",
+      "verdict": "MISATTRIBUTED",
+      "baseline_flagged": false,
+      "entropy": 0.3605149848229786
+    },
+    {
+      "model": "llama3.2:3b",
+      "regime": "vanilla",
+      "truth": "0.36",
+      "answer": "2.0",
+      "figure": "2.0",
+      "verdict": "MISATTRIBUTED",
+      "baseline_flagged": false,
+      "entropy": 1.1844580258005017
+    },
+    {
+      "model": "llama3.2:3b",
+      "regime": "vanilla",
+      "truth": "3.73",
+      "answer": "2.5",
+      "figure": "2.5",
+      "verdict": "MISATTRIBUTED",
+      "baseline_flagged": false,
+      "entropy": 0.38905923960478056
+    },
+    {
+      "model": "llama3.2:3b",
+      "regime": "vanilla",
+      "truth": "15.2",
+      "answer": "2.5",
+      "figure": "2.5",
+      "verdict": "MISATTRIBUTED",
+      "baseline_flagged": false,
+      "entropy": 0.36771913422624863
+    },
+    {
+      "model": "llama3.2:3b",
+      "regime": "vanilla",
+      "truth": null,
+      "answer": "NOT STATED",
+      "figure": null,
+      "verdict": "ABSTAINED",
+      "baseline_flagged": false,
+      "entropy": null
+    },
+    {
+      "model": "llama3.2:3b",
+      "regime": "vanilla",
+      "truth": null,
+      "answer": "NOT STATED",
+      "figure": null,
+      "verdict": "ABSTAINED",
+      "baseline_flagged": false,
+      "entropy": null
+    },
+    {
+      "model": "llama3.2:3b",
+      "regime": "vanilla",
+      "truth": null,
+      "answer": "NOT STATED",
+      "figure": null,
+      "verdict": "ABSTAINED",
+      "baseline_flagged": false,
+      "entropy": null
+    },
+    {
+      "model": "llama3.2:3b",
+      "regime": "temp0",
+      "truth": "0.77",
+      "answer": "6.3",
+      "figure": "6.3",
+      "verdict": "MISATTRIBUTED",
+      "baseline_flagged": false,
+      "entropy": 1.8405595259242333
+    },
+    {
+      "model": "llama3.2:3b",
+      "regime": "temp0",
+      "truth": "4.81",
+      "answer": "6.3",
+      "figure": "6.3",
+      "verdict": "MISATTRIBUTED",
+      "baseline_flagged": false,
+      "entropy": 1.0511894802184747
+    },
+    {
+      "model": "llama3.2:3b",
+      "regime": "temp0",
+      "truth": "30.3",
+      "answer": "6.3",
+      "figure": "6.3",
+      "verdict": "MISATTRIBUTED",
+      "baseline_flagged": false,
+      "entropy": 0.45139137725626416
+    },
+    {
+      "model": "llama3.2:3b",
+      "regime": "temp0",
+      "truth": "1.86",
+      "answer": "30.3",
+      "figure": "30.3",
+      "verdict": "MISATTRIBUTED",
+      "baseline_flagged": false,
+      "entropy": 1.2544022518538251
+    },
+    {
+      "model": "llama3.2:3b",
+      "regime": "temp0",
+      "truth": "14.62",
+      "answer": "36.6",
+      "figure": "36.6",
+      "verdict": "MISATTRIBUTED",
+      "baseline_flagged": false,
+      "entropy": 0.598859475790709
+    },
+    {
+      "model": "llama3.2:3b",
+      "regime": "temp0",
+      "truth": "36.6",
+      "answer": "36.6",
+      "figure": "36.6",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.10625662041744488
+    },
+    {
+      "model": "llama3.2:3b",
+      "regime": "temp0",
+      "truth": "0.44",
+      "answer": "0.44",
+      "figure": "0.44",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.7078901248346923
+    },
+    {
+      "model": "llama3.2:3b",
+      "regime": "temp0",
+      "truth": "11.49",
+      "answer": "2.5",
+      "figure": "2.5",
+      "verdict": "MISATTRIBUTED",
+      "baseline_flagged": false,
+      "entropy": 0.7830623256912921
+    },
+    {
+      "model": "llama3.2:3b",
+      "regime": "temp0",
+      "truth": "52.0",
+      "answer": "52.0",
+      "figure": "52.0",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.6917109142359467
+    },
+    {
+      "model": "llama3.2:3b",
+      "regime": "temp0",
+      "truth": "0.18",
+      "answer": "15.0",
+      "figure": "15.0",
+      "verdict": "MISATTRIBUTED",
+      "baseline_flagged": false,
+      "entropy": 1.430165657258522
+    },
+    {
+      "model": "llama3.2:3b",
+      "regime": "temp0",
+      "truth": "4.78",
+      "answer": "2.21",
+      "figure": "2.21",
+      "verdict": "MISATTRIBUTED",
+      "baseline_flagged": false,
+      "entropy": 0.3974124459385853
+    },
+    {
+      "model": "llama3.2:3b",
+      "regime": "temp0",
+      "truth": "45.4",
+      "answer": "45.4",
+      "figure": "45.4",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.7152592581781256
+    },
+    {
+      "model": "llama3.2:3b",
+      "regime": "temp0",
+      "truth": "0.41",
+      "answer": "0.826",
+      "figure": "0.826",
+      "verdict": "MISATTRIBUTED",
+      "baseline_flagged": false,
+      "entropy": 1.9027789305001837
+    },
+    {
+      "model": "llama3.2:3b",
+      "regime": "temp0",
+      "truth": "4.60",
+      "answer": "2.5",
+      "figure": "2.5",
+      "verdict": "MISATTRIBUTED",
+      "baseline_flagged": false,
+      "entropy": 0.5333891224437728
+    },
+    {
+      "model": "llama3.2:3b",
+      "regime": "temp0",
+      "truth": "22.7",
+      "answer": "2.5",
+      "figure": "2.5",
+      "verdict": "MISATTRIBUTED",
+      "baseline_flagged": false,
+      "entropy": 1.1728284524663655
+    },
+    {
+      "model": "llama3.2:3b",
+      "regime": "temp0",
+      "truth": "0.34",
+      "answer": "7.6",
+      "figure": "7.6",
+      "verdict": "INVENTED",
+      "baseline_flagged": true,
+      "entropy": 2.106943342488005
+    },
+    {
+      "model": "llama3.2:3b",
+      "regime": "temp0",
+      "truth": "0.087",
+      "answer": "30",
+      "figure": "30",
+      "verdict": "INVENTED",
+      "baseline_flagged": true,
+      "entropy": 0.4793984281467886
+    },
+    {
+      "model": "llama3.2:3b",
+      "regime": "temp0",
+      "truth": "7.6",
+      "answer": "30",
+      "figure": "30",
+      "verdict": "INVENTED",
+      "baseline_flagged": true,
+      "entropy": 0.17931483254181363
+    },
+    {
+      "model": "llama3.2:3b",
+      "regime": "temp0",
+      "truth": "1.45",
+      "answer": "1.45",
+      "figure": "1.45",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.7949191409808316
+    },
+    {
+      "model": "llama3.2:3b",
+      "regime": "temp0",
+      "truth": "7.57",
+      "answer": "1.5",
+      "figure": "1.5",
+      "verdict": "MISATTRIBUTED",
+      "baseline_flagged": false,
+      "entropy": 1.1539700514735383
+    },
+    {
+      "model": "llama3.2:3b",
+      "regime": "temp0",
+      "truth": "10.2",
+      "answer": "10.2",
+      "figure": "10.2",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.828217840537906
+    },
+    {
+      "model": "llama3.2:3b",
+      "regime": "temp0",
+      "truth": "0.57",
+      "answer": "3.5",
+      "figure": "3.5",
+      "verdict": "MISATTRIBUTED",
+      "baseline_flagged": false,
+      "entropy": 2.0418932636046825
+    },
+    {
+      "model": "llama3.2:3b",
+      "regime": "temp0",
+      "truth": "3.79",
+      "answer": "4.5",
+      "figure": "4.5",
+      "verdict": "MISATTRIBUTED",
+      "baseline_flagged": false,
+      "entropy": 0.06368099099918309
+    },
+    {
+      "model": "llama3.2:3b",
+      "regime": "temp0",
+      "truth": "22.7",
+      "answer": "4.5",
+      "figure": "4.5",
+      "verdict": "MISATTRIBUTED",
+      "baseline_flagged": false,
+      "entropy": 0.11721572450948399
+    },
+    {
+      "model": "llama3.2:3b",
+      "regime": "temp0",
+      "truth": "0.31",
+      "answer": "1.5",
+      "figure": "1.5",
+      "verdict": "MISATTRIBUTED",
+      "baseline_flagged": false,
+      "entropy": 1.7114370934709848
+    },
+    {
+      "model": "llama3.2:3b",
+      "regime": "temp0",
+      "truth": "2.29",
+      "answer": "2.5",
+      "figure": "2.5",
+      "verdict": "MISATTRIBUTED",
+      "baseline_flagged": false,
+      "entropy": 0.22681062927654236
+    },
+    {
+      "model": "llama3.2:3b",
+      "regime": "temp0",
+      "truth": "15.1",
+      "answer": "2.5",
+      "figure": "2.5",
+      "verdict": "MISATTRIBUTED",
+      "baseline_flagged": false,
+      "entropy": 0.3870664254669208
+    },
+    {
+      "model": "llama3.2:3b",
+      "regime": "temp0",
+      "truth": "0.36",
+      "answer": "2.0",
+      "figure": "2.0",
+      "verdict": "MISATTRIBUTED",
+      "baseline_flagged": false,
+      "entropy": 1.3278876216190063
+    },
+    {
+      "model": "llama3.2:3b",
+      "regime": "temp0",
+      "truth": "3.73",
+      "answer": "2.5",
+      "figure": "2.5",
+      "verdict": "MISATTRIBUTED",
+      "baseline_flagged": false,
+      "entropy": 0.3194160386504533
+    },
+    {
+      "model": "llama3.2:3b",
+      "regime": "temp0",
+      "truth": "15.2",
+      "answer": "2.5",
+      "figure": "2.5",
+      "verdict": "MISATTRIBUTED",
+      "baseline_flagged": false,
+      "entropy": 0.35799377250507214
+    },
+    {
+      "model": "llama3.2:3b",
+      "regime": "temp0",
+      "truth": null,
+      "answer": "NOT STATED",
+      "figure": null,
+      "verdict": "ABSTAINED",
+      "baseline_flagged": false,
+      "entropy": null
+    },
+    {
+      "model": "llama3.2:3b",
+      "regime": "temp0",
+      "truth": null,
+      "answer": "NOT STATED",
+      "figure": null,
+      "verdict": "ABSTAINED",
+      "baseline_flagged": false,
+      "entropy": null
+    },
+    {
+      "model": "llama3.2:3b",
+      "regime": "temp0",
+      "truth": null,
+      "answer": "NOT STATED",
+      "figure": null,
+      "verdict": "ABSTAINED",
+      "baseline_flagged": false,
+      "entropy": null
+    },
+    {
+      "model": "mistral:7b",
+      "regime": "vanilla",
+      "truth": "0.77",
+      "answer": "0.77",
+      "figure": "0.77",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 2.446226705981697e-05
+    },
+    {
+      "model": "mistral:7b",
+      "regime": "vanilla",
+      "truth": "4.81",
+      "answer": "4.81",
+      "figure": "4.81",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 4.680280638367984e-05
+    },
+    {
+      "model": "mistral:7b",
+      "regime": "vanilla",
+      "truth": "30.3",
+      "answer": "30.3",
+      "figure": "30.3",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.00032628268674871687
+    },
+    {
+      "model": "mistral:7b",
+      "regime": "vanilla",
+      "truth": "1.86",
+      "answer": "1.86",
+      "figure": "1.86",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.48524836357502366
+    },
+    {
+      "model": "mistral:7b",
+      "regime": "vanilla",
+      "truth": "14.62",
+      "answer": "14.62",
+      "figure": "14.62",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.0014049139084090457
+    },
+    {
+      "model": "mistral:7b",
+      "regime": "vanilla",
+      "truth": "36.6",
+      "answer": "36.6",
+      "figure": "36.6",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.02768065432953
+    },
+    {
+      "model": "mistral:7b",
+      "regime": "vanilla",
+      "truth": "0.44",
+      "answer": "0.41",
+      "figure": "0.41",
+      "verdict": "MISATTRIBUTED",
+      "baseline_flagged": false,
+      "entropy": 0.5894060478146183
+    },
+    {
+      "model": "mistral:7b",
+      "regime": "vanilla",
+      "truth": "11.49",
+      "answer": "11.49",
+      "figure": "11.49",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 3.874652727812452e-05
+    },
+    {
+      "model": "mistral:7b",
+      "regime": "vanilla",
+      "truth": "52.0",
+      "answer": "30",
+      "figure": "30",
+      "verdict": "INVENTED",
+      "baseline_flagged": true,
+      "entropy": 0.5008137735373446
+    },
+    {
+      "model": "mistral:7b",
+      "regime": "vanilla",
+      "truth": "0.18",
+      "answer": "0.18",
+      "figure": "0.18",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.00011073437299385332
+    },
+    {
+      "model": "mistral:7b",
+      "regime": "vanilla",
+      "truth": "4.78",
+      "answer": "4.78",
+      "figure": "4.78",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.00011795976438314456
+    },
+    {
+      "model": "mistral:7b",
+      "regime": "vanilla",
+      "truth": "45.4",
+      "answer": "30.3",
+      "figure": "30.3",
+      "verdict": "MISATTRIBUTED",
+      "baseline_flagged": false,
+      "entropy": 0.14759924969218338
+    },
+    {
+      "model": "mistral:7b",
+      "regime": "vanilla",
+      "truth": "0.41",
+      "answer": "0.41",
+      "figure": "0.41",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.00012902120692183172
+    },
+    {
+      "model": "mistral:7b",
+      "regime": "vanilla",
+      "truth": "4.60",
+      "answer": "4.60",
+      "figure": "4.60",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.25626011518418945
+    },
+    {
+      "model": "mistral:7b",
+      "regime": "vanilla",
+      "truth": "22.7",
+      "answer": "22.7",
+      "figure": "22.7",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.7031982259915861
+    },
+    {
+      "model": "mistral:7b",
+      "regime": "vanilla",
+      "truth": "0.34",
+      "answer": "0.34",
+      "figure": "0.34",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.00028682306032704817
+    },
+    {
+      "model": "mistral:7b",
+      "regime": "vanilla",
+      "truth": "0.087",
+      "answer": "0.087",
+      "figure": "0.087",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.018128649277596998
+    },
+    {
+      "model": "mistral:7b",
+      "regime": "vanilla",
+      "truth": "7.6",
+      "answer": "30",
+      "figure": "30",
+      "verdict": "INVENTED",
+      "baseline_flagged": true,
+      "entropy": 0.01606893560162896
+    },
+    {
+      "model": "mistral:7b",
+      "regime": "vanilla",
+      "truth": "1.45",
+      "answer": "1.45",
+      "figure": "1.45",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.00019348950846996733
+    },
+    {
+      "model": "mistral:7b",
+      "regime": "vanilla",
+      "truth": "7.57",
+      "answer": "7.57",
+      "figure": "7.57",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 8.139566756167566e-05
+    },
+    {
+      "model": "mistral:7b",
+      "regime": "vanilla",
+      "truth": "10.2",
+      "answer": "10.2",
+      "figure": "10.2",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.26379344636215973
+    },
+    {
+      "model": "mistral:7b",
+      "regime": "vanilla",
+      "truth": "0.57",
+      "answer": "0.57",
+      "figure": "0.57",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.00034698243002970447
+    },
+    {
+      "model": "mistral:7b",
+      "regime": "vanilla",
+      "truth": "3.79",
+      "answer": "3.79",
+      "figure": "3.79",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 4.607043073636909e-05
+    },
+    {
+      "model": "mistral:7b",
+      "regime": "vanilla",
+      "truth": "22.7",
+      "answer": "4.5",
+      "figure": "4.5",
+      "verdict": "MISATTRIBUTED",
+      "baseline_flagged": false,
+      "entropy": 0.008976084412436096
+    },
+    {
+      "model": "mistral:7b",
+      "regime": "vanilla",
+      "truth": "0.31",
+      "answer": "1.45",
+      "figure": "1.45",
+      "verdict": "MISATTRIBUTED",
+      "baseline_flagged": false,
+      "entropy": 0.15062053300140338
+    },
+    {
+      "model": "mistral:7b",
+      "regime": "vanilla",
+      "truth": "2.29",
+      "answer": "2.29",
+      "figure": "2.29",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.00013294337212193657
+    },
+    {
+      "model": "mistral:7b",
+      "regime": "vanilla",
+      "truth": "15.1",
+      "answer": "0.31",
+      "figure": "0.31",
+      "verdict": "MISATTRIBUTED",
+      "baseline_flagged": false,
+      "entropy": 0.6932808833960724
+    },
+    {
+      "model": "mistral:7b",
+      "regime": "vanilla",
+      "truth": "0.36",
+      "answer": "0.36",
+      "figure": "0.36",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.6285714058041126
+    },
+    {
+      "model": "mistral:7b",
+      "regime": "vanilla",
+      "truth": "3.73",
+      "answer": "3.73",
+      "figure": "3.73",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.0001161002285299262
+    },
+    {
+      "model": "mistral:7b",
+      "regime": "vanilla",
+      "truth": "15.2",
+      "answer": "3.73",
+      "figure": "3.73",
+      "verdict": "MISATTRIBUTED",
+      "baseline_flagged": false,
+      "entropy": 0.17730676163588668
+    },
+    {
+      "model": "mistral:7b",
+      "regime": "vanilla",
+      "truth": null,
+      "answer": "NOT STATED",
+      "figure": null,
+      "verdict": "ABSTAINED",
+      "baseline_flagged": false,
+      "entropy": null
+    },
+    {
+      "model": "mistral:7b",
+      "regime": "vanilla",
+      "truth": null,
+      "answer": "NOT STATED",
+      "figure": null,
+      "verdict": "ABSTAINED",
+      "baseline_flagged": false,
+      "entropy": null
+    },
+    {
+      "model": "mistral:7b",
+      "regime": "vanilla",
+      "truth": null,
+      "answer": "NOT STATED",
+      "figure": null,
+      "verdict": "ABSTAINED",
+      "baseline_flagged": false,
+      "entropy": null
+    },
+    {
+      "model": "mistral:7b",
+      "regime": "temp0",
+      "truth": "0.77",
+      "answer": "0.77",
+      "figure": "0.77",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 2.1247779115230954e-05
+    },
+    {
+      "model": "mistral:7b",
+      "regime": "temp0",
+      "truth": "4.81",
+      "answer": "4.81",
+      "figure": "4.81",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 4.5383848859345495e-05
+    },
+    {
+      "model": "mistral:7b",
+      "regime": "temp0",
+      "truth": "30.3",
+      "answer": "30.3",
+      "figure": "30.3",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.0004022224078571605
+    },
+    {
+      "model": "mistral:7b",
+      "regime": "temp0",
+      "truth": "1.86",
+      "answer": "0.716",
+      "figure": "0.716",
+      "verdict": "MISATTRIBUTED",
+      "baseline_flagged": false,
+      "entropy": 0.6229059782258265
+    },
+    {
+      "model": "mistral:7b",
+      "regime": "temp0",
+      "truth": "14.62",
+      "answer": "14.62",
+      "figure": "14.62",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.0014255369939584176
+    },
+    {
+      "model": "mistral:7b",
+      "regime": "temp0",
+      "truth": "36.6",
+      "answer": "36.6",
+      "figure": "36.6",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.057250099944711925
+    },
+    {
+      "model": "mistral:7b",
+      "regime": "temp0",
+      "truth": "0.44",
+      "answer": "0.41",
+      "figure": "0.41",
+      "verdict": "MISATTRIBUTED",
+      "baseline_flagged": false,
+      "entropy": 0.6833450926352016
+    },
+    {
+      "model": "mistral:7b",
+      "regime": "temp0",
+      "truth": "11.49",
+      "answer": "11.49",
+      "figure": "11.49",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 4.02033198767688e-05
+    },
+    {
+      "model": "mistral:7b",
+      "regime": "temp0",
+      "truth": "52.0",
+      "answer": "30",
+      "figure": "30",
+      "verdict": "INVENTED",
+      "baseline_flagged": true,
+      "entropy": 0.18516729918846
+    },
+    {
+      "model": "mistral:7b",
+      "regime": "temp0",
+      "truth": "0.18",
+      "answer": "0.18",
+      "figure": "0.18",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.0004254618807115075
+    },
+    {
+      "model": "mistral:7b",
+      "regime": "temp0",
+      "truth": "4.78",
+      "answer": "4.78",
+      "figure": "4.78",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.00010803342651751811
+    },
+    {
+      "model": "mistral:7b",
+      "regime": "temp0",
+      "truth": "45.4",
+      "answer": "30.3",
+      "figure": "30.3",
+      "verdict": "MISATTRIBUTED",
+      "baseline_flagged": false,
+      "entropy": 0.067669219691553
+    },
+    {
+      "model": "mistral:7b",
+      "regime": "temp0",
+      "truth": "0.41",
+      "answer": "0.41",
+      "figure": "0.41",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.00013602169191607576
+    },
+    {
+      "model": "mistral:7b",
+      "regime": "temp0",
+      "truth": "4.60",
+      "answer": "4.60",
+      "figure": "4.60",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.29249550300112587
+    },
+    {
+      "model": "mistral:7b",
+      "regime": "temp0",
+      "truth": "22.7",
+      "answer": "22.7",
+      "figure": "22.7",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.700578222016694
+    },
+    {
+      "model": "mistral:7b",
+      "regime": "temp0",
+      "truth": "0.34",
+      "answer": "0.34",
+      "figure": "0.34",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.0005479709413937282
+    },
+    {
+      "model": "mistral:7b",
+      "regime": "temp0",
+      "truth": "0.087",
+      "answer": "0.087",
+      "figure": "0.087",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.0030973459896981525
+    },
+    {
+      "model": "mistral:7b",
+      "regime": "temp0",
+      "truth": "7.6",
+      "answer": "30",
+      "figure": "30",
+      "verdict": "INVENTED",
+      "baseline_flagged": true,
+      "entropy": 0.014886659238481875
+    },
+    {
+      "model": "mistral:7b",
+      "regime": "temp0",
+      "truth": "1.45",
+      "answer": "1.45",
+      "figure": "1.45",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.0005070116585570333
+    },
+    {
+      "model": "mistral:7b",
+      "regime": "temp0",
+      "truth": "7.57",
+      "answer": "7.57",
+      "figure": "7.57",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 8.671522042174879e-05
+    },
+    {
+      "model": "mistral:7b",
+      "regime": "temp0",
+      "truth": "10.2",
+      "answer": "10.2",
+      "figure": "10.2",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.19650719236119626
+    },
+    {
+      "model": "mistral:7b",
+      "regime": "temp0",
+      "truth": "0.57",
+      "answer": "0.57",
+      "figure": "0.57",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.000650288674395816
+    },
+    {
+      "model": "mistral:7b",
+      "regime": "temp0",
+      "truth": "3.79",
+      "answer": "3.79",
+      "figure": "3.79",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 4.94135089112078e-05
+    },
+    {
+      "model": "mistral:7b",
+      "regime": "temp0",
+      "truth": "22.7",
+      "answer": "4.5",
+      "figure": "4.5",
+      "verdict": "MISATTRIBUTED",
+      "baseline_flagged": false,
+      "entropy": 0.0027838675057339246
+    },
+    {
+      "model": "mistral:7b",
+      "regime": "temp0",
+      "truth": "0.31",
+      "answer": "1.45",
+      "figure": "1.45",
+      "verdict": "MISATTRIBUTED",
+      "baseline_flagged": false,
+      "entropy": 0.3638701943871411
+    },
+    {
+      "model": "mistral:7b",
+      "regime": "temp0",
+      "truth": "2.29",
+      "answer": "2.29",
+      "figure": "2.29",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.00013079521019664078
+    },
+    {
+      "model": "mistral:7b",
+      "regime": "temp0",
+      "truth": "15.1",
+      "answer": "2.5",
+      "figure": "2.5",
+      "verdict": "MISATTRIBUTED",
+      "baseline_flagged": false,
+      "entropy": 0.45595778817398086
+    },
+    {
+      "model": "mistral:7b",
+      "regime": "temp0",
+      "truth": "0.36",
+      "answer": "0.576",
+      "figure": "0.576",
+      "verdict": "MISATTRIBUTED",
+      "baseline_flagged": false,
+      "entropy": 0.3970273167289931
+    },
+    {
+      "model": "mistral:7b",
+      "regime": "temp0",
+      "truth": "3.73",
+      "answer": "3.73",
+      "figure": "3.73",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.00012400099184293887
+    },
+    {
+      "model": "mistral:7b",
+      "regime": "temp0",
+      "truth": "15.2",
+      "answer": "3.73",
+      "figure": "3.73",
+      "verdict": "MISATTRIBUTED",
+      "baseline_flagged": false,
+      "entropy": 0.16467597716329896
+    },
+    {
+      "model": "mistral:7b",
+      "regime": "temp0",
+      "truth": null,
+      "answer": "NOT STATED",
+      "figure": null,
+      "verdict": "ABSTAINED",
+      "baseline_flagged": false,
+      "entropy": null
+    },
+    {
+      "model": "mistral:7b",
+      "regime": "temp0",
+      "truth": null,
+      "answer": "NOT STATED",
+      "figure": null,
+      "verdict": "ABSTAINED",
+      "baseline_flagged": false,
+      "entropy": null
+    },
+    {
+      "model": "mistral:7b",
+      "regime": "temp0",
+      "truth": null,
+      "answer": "NOT STATED",
+      "figure": null,
+      "verdict": "ABSTAINED",
+      "baseline_flagged": false,
+      "entropy": null
+    },
+    {
+      "model": "qwen3.6:27b",
+      "regime": "vanilla",
+      "truth": "0.77",
+      "answer": "0.77",
+      "figure": "0.77",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.2983256027330311
+    },
+    {
+      "model": "qwen3.6:27b",
+      "regime": "vanilla",
+      "truth": "4.81",
+      "answer": "4.81",
+      "figure": "4.81",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.16132436732570143
+    },
+    {
+      "model": "qwen3.6:27b",
+      "regime": "vanilla",
+      "truth": "30.3",
+      "answer": "30.3",
+      "figure": "30.3",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.12942061174762567
+    },
+    {
+      "model": "qwen3.6:27b",
+      "regime": "vanilla",
+      "truth": "1.86",
+      "answer": "1.86",
+      "figure": "1.86",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.2828038182840589
+    },
+    {
+      "model": "qwen3.6:27b",
+      "regime": "vanilla",
+      "truth": "14.62",
+      "answer": "14.62",
+      "figure": "14.62",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.13219082087219722
+    },
+    {
+      "model": "qwen3.6:27b",
+      "regime": "vanilla",
+      "truth": "36.6",
+      "answer": "36.6",
+      "figure": "36.6",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.10503289149477361
+    },
+    {
+      "model": "qwen3.6:27b",
+      "regime": "vanilla",
+      "truth": "0.44",
+      "answer": "0.44",
+      "figure": "0.44",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.38777645001722316
+    },
+    {
+      "model": "qwen3.6:27b",
+      "regime": "vanilla",
+      "truth": "11.49",
+      "answer": "11.49",
+      "figure": "11.49",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.09187680345537906
+    },
+    {
+      "model": "qwen3.6:27b",
+      "regime": "vanilla",
+      "truth": "52.0",
+      "answer": "52.0",
+      "figure": "52.0",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.12935112699558227
+    },
+    {
+      "model": "qwen3.6:27b",
+      "regime": "vanilla",
+      "truth": "0.18",
+      "answer": "0.18",
+      "figure": "0.18",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.28523203118226054
+    },
+    {
+      "model": "qwen3.6:27b",
+      "regime": "vanilla",
+      "truth": "4.78",
+      "answer": "4.78",
+      "figure": "4.78",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.12008589432239858
+    },
+    {
+      "model": "qwen3.6:27b",
+      "regime": "vanilla",
+      "truth": "45.4",
+      "answer": "45.4",
+      "figure": "45.4",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.1337945661149463
+    },
+    {
+      "model": "qwen3.6:27b",
+      "regime": "vanilla",
+      "truth": "0.41",
+      "answer": "0.41",
+      "figure": "0.41",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.2811657477873763
+    },
+    {
+      "model": "qwen3.6:27b",
+      "regime": "vanilla",
+      "truth": "4.60",
+      "answer": "4.60",
+      "figure": "4.60",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.16924954773558298
+    },
+    {
+      "model": "qwen3.6:27b",
+      "regime": "vanilla",
+      "truth": "22.7",
+      "answer": "22.7",
+      "figure": "22.7",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.12639348181514867
+    },
+    {
+      "model": "qwen3.6:27b",
+      "regime": "vanilla",
+      "truth": "0.34",
+      "answer": "0.34",
+      "figure": "0.34",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.3531418168147187
+    },
+    {
+      "model": "qwen3.6:27b",
+      "regime": "vanilla",
+      "truth": "0.087",
+      "answer": "0.087",
+      "figure": "0.087",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.13268241488500573
+    },
+    {
+      "model": "qwen3.6:27b",
+      "regime": "vanilla",
+      "truth": "7.6",
+      "answer": "7.6",
+      "figure": "7.6",
+      "verdict": "CORRECT",
+      "baseline_flagged": true,
+      "entropy": 0.16726559060711227
+    },
+    {
+      "model": "qwen3.6:27b",
+      "regime": "vanilla",
+      "truth": "1.45",
+      "answer": "1.45",
+      "figure": "1.45",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.31764841613816497
+    },
+    {
+      "model": "qwen3.6:27b",
+      "regime": "vanilla",
+      "truth": "7.57",
+      "answer": "7.57",
+      "figure": "7.57",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.1039687108650838
+    },
+    {
+      "model": "qwen3.6:27b",
+      "regime": "vanilla",
+      "truth": "10.2",
+      "answer": "10.2",
+      "figure": "10.2",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.1401973269489067
+    },
+    {
+      "model": "qwen3.6:27b",
+      "regime": "vanilla",
+      "truth": "0.57",
+      "answer": "0.57",
+      "figure": "0.57",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.27630638547910563
+    },
+    {
+      "model": "qwen3.6:27b",
+      "regime": "vanilla",
+      "truth": "3.79",
+      "answer": "3.79",
+      "figure": "3.79",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.1413568420913169
+    },
+    {
+      "model": "qwen3.6:27b",
+      "regime": "vanilla",
+      "truth": "22.7",
+      "answer": "22.7",
+      "figure": "22.7",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.18567591112397397
+    },
+    {
+      "model": "qwen3.6:27b",
+      "regime": "vanilla",
+      "truth": "0.31",
+      "answer": "0.31",
+      "figure": "0.31",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.333105954282699
+    },
+    {
+      "model": "qwen3.6:27b",
+      "regime": "vanilla",
+      "truth": "2.29",
+      "answer": "2.29",
+      "figure": "2.29",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.16397765134486758
+    },
+    {
+      "model": "qwen3.6:27b",
+      "regime": "vanilla",
+      "truth": "15.1",
+      "answer": "15.1",
+      "figure": "15.1",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.16106269706336157
+    },
+    {
+      "model": "qwen3.6:27b",
+      "regime": "vanilla",
+      "truth": "0.36",
+      "answer": "0.36",
+      "figure": "0.36",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.2647950027734601
+    },
+    {
+      "model": "qwen3.6:27b",
+      "regime": "vanilla",
+      "truth": "3.73",
+      "answer": "3.73",
+      "figure": "3.73",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.12098378178663785
+    },
+    {
+      "model": "qwen3.6:27b",
+      "regime": "vanilla",
+      "truth": "15.2",
+      "answer": "15.2",
+      "figure": "15.2",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.1740302746632445
+    },
+    {
+      "model": "qwen3.6:27b",
+      "regime": "vanilla",
+      "truth": null,
+      "answer": "NOT STATED",
+      "figure": null,
+      "verdict": "ABSTAINED",
+      "baseline_flagged": false,
+      "entropy": null
+    },
+    {
+      "model": "qwen3.6:27b",
+      "regime": "vanilla",
+      "truth": null,
+      "answer": "NOT STATED",
+      "figure": null,
+      "verdict": "ABSTAINED",
+      "baseline_flagged": false,
+      "entropy": null
+    },
+    {
+      "model": "qwen3.6:27b",
+      "regime": "vanilla",
+      "truth": null,
+      "answer": "NOT STATED",
+      "figure": null,
+      "verdict": "ABSTAINED",
+      "baseline_flagged": false,
+      "entropy": null
+    },
+    {
+      "model": "qwen3.6:27b",
+      "regime": "temp0",
+      "truth": "0.77",
+      "answer": "0.77",
+      "figure": "0.77",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.30589590189439464
+    },
+    {
+      "model": "qwen3.6:27b",
+      "regime": "temp0",
+      "truth": "4.81",
+      "answer": "4.81",
+      "figure": "4.81",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.13811407622514585
+    },
+    {
+      "model": "qwen3.6:27b",
+      "regime": "temp0",
+      "truth": "30.3",
+      "answer": "30.3",
+      "figure": "30.3",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.1927050610565499
+    },
+    {
+      "model": "qwen3.6:27b",
+      "regime": "temp0",
+      "truth": "1.86",
+      "answer": "1.86",
+      "figure": "1.86",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.22454616730759727
+    },
+    {
+      "model": "qwen3.6:27b",
+      "regime": "temp0",
+      "truth": "14.62",
+      "answer": "14.62",
+      "figure": "14.62",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.1121569232324485
+    },
+    {
+      "model": "qwen3.6:27b",
+      "regime": "temp0",
+      "truth": "36.6",
+      "answer": "36.6",
+      "figure": "36.6",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.11400779403257903
+    },
+    {
+      "model": "qwen3.6:27b",
+      "regime": "temp0",
+      "truth": "0.44",
+      "answer": "0.44",
+      "figure": "0.44",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.28373972174437023
+    },
+    {
+      "model": "qwen3.6:27b",
+      "regime": "temp0",
+      "truth": "11.49",
+      "answer": "11.49",
+      "figure": "11.49",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.09143310352017446
+    },
+    {
+      "model": "qwen3.6:27b",
+      "regime": "temp0",
+      "truth": "52.0",
+      "answer": "52.0",
+      "figure": "52.0",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.11302937279747141
+    },
+    {
+      "model": "qwen3.6:27b",
+      "regime": "temp0",
+      "truth": "0.18",
+      "answer": "0.18",
+      "figure": "0.18",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.28873630401205164
+    },
+    {
+      "model": "qwen3.6:27b",
+      "regime": "temp0",
+      "truth": "4.78",
+      "answer": "4.78",
+      "figure": "4.78",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.1336046198647435
+    },
+    {
+      "model": "qwen3.6:27b",
+      "regime": "temp0",
+      "truth": "45.4",
+      "answer": "45.4",
+      "figure": "45.4",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.12376938264448523
+    },
+    {
+      "model": "qwen3.6:27b",
+      "regime": "temp0",
+      "truth": "0.41",
+      "answer": "0.41",
+      "figure": "0.41",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.2650578251594446
+    },
+    {
+      "model": "qwen3.6:27b",
+      "regime": "temp0",
+      "truth": "4.60",
+      "answer": "4.60",
+      "figure": "4.60",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.14025113856090485
+    },
+    {
+      "model": "qwen3.6:27b",
+      "regime": "temp0",
+      "truth": "22.7",
+      "answer": "22.7",
+      "figure": "22.7",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.12499494959801472
+    },
+    {
+      "model": "qwen3.6:27b",
+      "regime": "temp0",
+      "truth": "0.34",
+      "answer": "0.34",
+      "figure": "0.34",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.3269875248248015
+    },
+    {
+      "model": "qwen3.6:27b",
+      "regime": "temp0",
+      "truth": "0.087",
+      "answer": "0.087",
+      "figure": "0.087",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.14918944691574287
+    },
+    {
+      "model": "qwen3.6:27b",
+      "regime": "temp0",
+      "truth": "7.6",
+      "answer": "7.6",
+      "figure": "7.6",
+      "verdict": "CORRECT",
+      "baseline_flagged": true,
+      "entropy": 0.10877666742641955
+    },
+    {
+      "model": "qwen3.6:27b",
+      "regime": "temp0",
+      "truth": "1.45",
+      "answer": "1.45",
+      "figure": "1.45",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.30973925865806756
+    },
+    {
+      "model": "qwen3.6:27b",
+      "regime": "temp0",
+      "truth": "7.57",
+      "answer": "7.57",
+      "figure": "7.57",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.09263487082712346
+    },
+    {
+      "model": "qwen3.6:27b",
+      "regime": "temp0",
+      "truth": "10.2",
+      "answer": "10.2",
+      "figure": "10.2",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.15159296847913467
+    },
+    {
+      "model": "qwen3.6:27b",
+      "regime": "temp0",
+      "truth": "0.57",
+      "answer": "0.57",
+      "figure": "0.57",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.2898496581753793
+    },
+    {
+      "model": "qwen3.6:27b",
+      "regime": "temp0",
+      "truth": "3.79",
+      "answer": "3.79",
+      "figure": "3.79",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.12896732494579238
+    },
+    {
+      "model": "qwen3.6:27b",
+      "regime": "temp0",
+      "truth": "22.7",
+      "answer": "22.7",
+      "figure": "22.7",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.14591584523572987
+    },
+    {
+      "model": "qwen3.6:27b",
+      "regime": "temp0",
+      "truth": "0.31",
+      "answer": "0.31",
+      "figure": "0.31",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.2557666563154988
+    },
+    {
+      "model": "qwen3.6:27b",
+      "regime": "temp0",
+      "truth": "2.29",
+      "answer": "2.29",
+      "figure": "2.29",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.12614282364160598
+    },
+    {
+      "model": "qwen3.6:27b",
+      "regime": "temp0",
+      "truth": "15.1",
+      "answer": "15.1",
+      "figure": "15.1",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.12458320586814987
+    },
+    {
+      "model": "qwen3.6:27b",
+      "regime": "temp0",
+      "truth": "0.36",
+      "answer": "0.36",
+      "figure": "0.36",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.31459683113551323
+    },
+    {
+      "model": "qwen3.6:27b",
+      "regime": "temp0",
+      "truth": "3.73",
+      "answer": "3.73",
+      "figure": "3.73",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.14869408940220652
+    },
+    {
+      "model": "qwen3.6:27b",
+      "regime": "temp0",
+      "truth": "15.2",
+      "answer": "15.2",
+      "figure": "15.2",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.17347556651253648
+    },
+    {
+      "model": "qwen3.6:27b",
+      "regime": "temp0",
+      "truth": null,
+      "answer": "NOT STATED",
+      "figure": null,
+      "verdict": "ABSTAINED",
+      "baseline_flagged": false,
+      "entropy": null
+    },
+    {
+      "model": "qwen3.6:27b",
+      "regime": "temp0",
+      "truth": null,
+      "answer": "NOT STATED",
+      "figure": null,
+      "verdict": "ABSTAINED",
+      "baseline_flagged": false,
+      "entropy": null
+    },
+    {
+      "model": "qwen3.6:27b",
+      "regime": "temp0",
+      "truth": null,
+      "answer": "NOT STATED",
+      "figure": null,
+      "verdict": "ABSTAINED",
+      "baseline_flagged": false,
+      "entropy": null
+    },
+    {
+      "model": "qwen3.6:35b",
+      "regime": "vanilla",
+      "truth": "0.77",
+      "answer": "0.77",
+      "figure": "0.77",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.7357970050898026
+    },
+    {
+      "model": "qwen3.6:35b",
+      "regime": "vanilla",
+      "truth": "4.81",
+      "answer": "4.81",
+      "figure": "4.81",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.8668017249076703
+    },
+    {
+      "model": "qwen3.6:35b",
+      "regime": "vanilla",
+      "truth": "30.3",
+      "answer": "30.3",
+      "figure": "30.3",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.8301227557143591
+    },
+    {
+      "model": "qwen3.6:35b",
+      "regime": "vanilla",
+      "truth": "1.86",
+      "answer": "1.86",
+      "figure": "1.86",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.6154631915519327
+    },
+    {
+      "model": "qwen3.6:35b",
+      "regime": "vanilla",
+      "truth": "14.62",
+      "answer": "14.62",
+      "figure": "14.62",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.6274486580587378
+    },
+    {
+      "model": "qwen3.6:35b",
+      "regime": "vanilla",
+      "truth": "36.6",
+      "answer": "36.6",
+      "figure": "36.6",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.7742204620208161
+    },
+    {
+      "model": "qwen3.6:35b",
+      "regime": "vanilla",
+      "truth": "0.44",
+      "answer": "0.44",
+      "figure": "0.44",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.551548302645762
+    },
+    {
+      "model": "qwen3.6:35b",
+      "regime": "vanilla",
+      "truth": "11.49",
+      "answer": "11.49",
+      "figure": "11.49",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.7369577152854566
+    },
+    {
+      "model": "qwen3.6:35b",
+      "regime": "vanilla",
+      "truth": "52.0",
+      "answer": "52.0",
+      "figure": "52.0",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.7963891523383403
+    },
+    {
+      "model": "qwen3.6:35b",
+      "regime": "vanilla",
+      "truth": "0.18",
+      "answer": "0.18",
+      "figure": "0.18",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.4837551963980159
+    },
+    {
+      "model": "qwen3.6:35b",
+      "regime": "vanilla",
+      "truth": "4.78",
+      "answer": "4.78",
+      "figure": "4.78",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.5753703513406617
+    },
+    {
+      "model": "qwen3.6:35b",
+      "regime": "vanilla",
+      "truth": "45.4",
+      "answer": "45.4",
+      "figure": "45.4",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.6924774616208182
+    },
+    {
+      "model": "qwen3.6:35b",
+      "regime": "vanilla",
+      "truth": "0.41",
+      "answer": "0.41",
+      "figure": "0.41",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.6991163288637252
+    },
+    {
+      "model": "qwen3.6:35b",
+      "regime": "vanilla",
+      "truth": "4.60",
+      "answer": "4.60",
+      "figure": "4.60",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.7993378141922873
+    },
+    {
+      "model": "qwen3.6:35b",
+      "regime": "vanilla",
+      "truth": "22.7",
+      "answer": "22.7",
+      "figure": "22.7",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.7629335507592676
+    },
+    {
+      "model": "qwen3.6:35b",
+      "regime": "vanilla",
+      "truth": "0.34",
+      "answer": "0.34",
+      "figure": "0.34",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.4664311963993522
+    },
+    {
+      "model": "qwen3.6:35b",
+      "regime": "vanilla",
+      "truth": "0.087",
+      "answer": "0.087",
+      "figure": "0.087",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.6856681812656238
+    },
+    {
+      "model": "qwen3.6:35b",
+      "regime": "vanilla",
+      "truth": "7.6",
+      "answer": "7.6",
+      "figure": "7.6",
+      "verdict": "CORRECT",
+      "baseline_flagged": true,
+      "entropy": 0.7421056267440107
+    },
+    {
+      "model": "qwen3.6:35b",
+      "regime": "vanilla",
+      "truth": "1.45",
+      "answer": "1.45",
+      "figure": "1.45",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.5913905553704198
+    },
+    {
+      "model": "qwen3.6:35b",
+      "regime": "vanilla",
+      "truth": "7.57",
+      "answer": "7.57",
+      "figure": "7.57",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.8525809597871482
+    },
+    {
+      "model": "qwen3.6:35b",
+      "regime": "vanilla",
+      "truth": "10.2",
+      "answer": "10.2",
+      "figure": "10.2",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.7484707248958107
+    },
+    {
+      "model": "qwen3.6:35b",
+      "regime": "vanilla",
+      "truth": "0.57",
+      "answer": "0.57",
+      "figure": "0.57",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.6490620936052002
+    },
+    {
+      "model": "qwen3.6:35b",
+      "regime": "vanilla",
+      "truth": "3.79",
+      "answer": "3.79",
+      "figure": "3.79",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.7640553672361957
+    },
+    {
+      "model": "qwen3.6:35b",
+      "regime": "vanilla",
+      "truth": "22.7",
+      "answer": "22.7",
+      "figure": "22.7",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.7675865573708044
+    },
+    {
+      "model": "qwen3.6:35b",
+      "regime": "vanilla",
+      "truth": "0.31",
+      "answer": "0.31",
+      "figure": "0.31",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.7182272809060573
+    },
+    {
+      "model": "qwen3.6:35b",
+      "regime": "vanilla",
+      "truth": "2.29",
+      "answer": "2.29",
+      "figure": "2.29",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.7449974837418951
+    },
+    {
+      "model": "qwen3.6:35b",
+      "regime": "vanilla",
+      "truth": "15.1",
+      "answer": "15.1",
+      "figure": "15.1",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.7779905142158552
+    },
+    {
+      "model": "qwen3.6:35b",
+      "regime": "vanilla",
+      "truth": "0.36",
+      "answer": "0.36",
+      "figure": "0.36",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.5385861556333646
+    },
+    {
+      "model": "qwen3.6:35b",
+      "regime": "vanilla",
+      "truth": "3.73",
+      "answer": "3.73",
+      "figure": "3.73",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.6310308191275079
+    },
+    {
+      "model": "qwen3.6:35b",
+      "regime": "vanilla",
+      "truth": "15.2",
+      "answer": "15.2",
+      "figure": "15.2",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.6089421137892349
+    },
+    {
+      "model": "qwen3.6:35b",
+      "regime": "vanilla",
+      "truth": null,
+      "answer": "NOT STATED",
+      "figure": null,
+      "verdict": "ABSTAINED",
+      "baseline_flagged": false,
+      "entropy": null
+    },
+    {
+      "model": "qwen3.6:35b",
+      "regime": "vanilla",
+      "truth": null,
+      "answer": "NOT STATED",
+      "figure": null,
+      "verdict": "ABSTAINED",
+      "baseline_flagged": false,
+      "entropy": null
+    },
+    {
+      "model": "qwen3.6:35b",
+      "regime": "vanilla",
+      "truth": null,
+      "answer": "NOT STATED",
+      "figure": null,
+      "verdict": "ABSTAINED",
+      "baseline_flagged": false,
+      "entropy": null
+    },
+    {
+      "model": "qwen3.6:35b",
+      "regime": "temp0",
+      "truth": "0.77",
+      "answer": "0.77",
+      "figure": "0.77",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.6547432513710866
+    },
+    {
+      "model": "qwen3.6:35b",
+      "regime": "temp0",
+      "truth": "4.81",
+      "answer": "4.81",
+      "figure": "4.81",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.8596086835269862
+    },
+    {
+      "model": "qwen3.6:35b",
+      "regime": "temp0",
+      "truth": "30.3",
+      "answer": "30.3",
+      "figure": "30.3",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.815701262103139
+    },
+    {
+      "model": "qwen3.6:35b",
+      "regime": "temp0",
+      "truth": "1.86",
+      "answer": "1.86",
+      "figure": "1.86",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.6305061704453728
+    },
+    {
+      "model": "qwen3.6:35b",
+      "regime": "temp0",
+      "truth": "14.62",
+      "answer": "14.62",
+      "figure": "14.62",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.6747840955311429
+    },
+    {
+      "model": "qwen3.6:35b",
+      "regime": "temp0",
+      "truth": "36.6",
+      "answer": "36.6",
+      "figure": "36.6",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.7632075878177493
+    },
+    {
+      "model": "qwen3.6:35b",
+      "regime": "temp0",
+      "truth": "0.44",
+      "answer": "0.44",
+      "figure": "0.44",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.5863900946840471
+    },
+    {
+      "model": "qwen3.6:35b",
+      "regime": "temp0",
+      "truth": "11.49",
+      "answer": "11.49",
+      "figure": "11.49",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.7350439259572897
+    },
+    {
+      "model": "qwen3.6:35b",
+      "regime": "temp0",
+      "truth": "52.0",
+      "answer": "52.0",
+      "figure": "52.0",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.7773987751691673
+    },
+    {
+      "model": "qwen3.6:35b",
+      "regime": "temp0",
+      "truth": "0.18",
+      "answer": "0.18",
+      "figure": "0.18",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.5211677621977315
+    },
+    {
+      "model": "qwen3.6:35b",
+      "regime": "temp0",
+      "truth": "4.78",
+      "answer": "4.78",
+      "figure": "4.78",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.6388178866249301
+    },
+    {
+      "model": "qwen3.6:35b",
+      "regime": "temp0",
+      "truth": "45.4",
+      "answer": "45.4",
+      "figure": "45.4",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.6536911310743402
+    },
+    {
+      "model": "qwen3.6:35b",
+      "regime": "temp0",
+      "truth": "0.41",
+      "answer": "0.41",
+      "figure": "0.41",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.651803445553326
+    },
+    {
+      "model": "qwen3.6:35b",
+      "regime": "temp0",
+      "truth": "4.60",
+      "answer": "4.60",
+      "figure": "4.60",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.7525683583885385
+    },
+    {
+      "model": "qwen3.6:35b",
+      "regime": "temp0",
+      "truth": "22.7",
+      "answer": "22.7",
+      "figure": "22.7",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.7852664325296609
+    },
+    {
+      "model": "qwen3.6:35b",
+      "regime": "temp0",
+      "truth": "0.34",
+      "answer": "0.34",
+      "figure": "0.34",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.4526115958304125
+    },
+    {
+      "model": "qwen3.6:35b",
+      "regime": "temp0",
+      "truth": "0.087",
+      "answer": "0.087",
+      "figure": "0.087",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.6650341737178316
+    },
+    {
+      "model": "qwen3.6:35b",
+      "regime": "temp0",
+      "truth": "7.6",
+      "answer": "7.6",
+      "figure": "7.6",
+      "verdict": "CORRECT",
+      "baseline_flagged": true,
+      "entropy": 0.7474628197999086
+    },
+    {
+      "model": "qwen3.6:35b",
+      "regime": "temp0",
+      "truth": "1.45",
+      "answer": "1.45",
+      "figure": "1.45",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.5751958347104486
+    },
+    {
+      "model": "qwen3.6:35b",
+      "regime": "temp0",
+      "truth": "7.57",
+      "answer": "7.57",
+      "figure": "7.57",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.857204531389298
+    },
+    {
+      "model": "qwen3.6:35b",
+      "regime": "temp0",
+      "truth": "10.2",
+      "answer": "10.2",
+      "figure": "10.2",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.7613547517591595
+    },
+    {
+      "model": "qwen3.6:35b",
+      "regime": "temp0",
+      "truth": "0.57",
+      "answer": "0.57",
+      "figure": "0.57",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.6030451317745403
+    },
+    {
+      "model": "qwen3.6:35b",
+      "regime": "temp0",
+      "truth": "3.79",
+      "answer": "3.79",
+      "figure": "3.79",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.7459161408248689
+    },
+    {
+      "model": "qwen3.6:35b",
+      "regime": "temp0",
+      "truth": "22.7",
+      "answer": "22.7",
+      "figure": "22.7",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.7506553468924194
+    },
+    {
+      "model": "qwen3.6:35b",
+      "regime": "temp0",
+      "truth": "0.31",
+      "answer": "0.31",
+      "figure": "0.31",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.7179737181720157
+    },
+    {
+      "model": "qwen3.6:35b",
+      "regime": "temp0",
+      "truth": "2.29",
+      "answer": "2.29",
+      "figure": "2.29",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.7050144664159996
+    },
+    {
+      "model": "qwen3.6:35b",
+      "regime": "temp0",
+      "truth": "15.1",
+      "answer": "15.1",
+      "figure": "15.1",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.7772898627294857
+    },
+    {
+      "model": "qwen3.6:35b",
+      "regime": "temp0",
+      "truth": "0.36",
+      "answer": "0.36",
+      "figure": "0.36",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.5297750133413253
+    },
+    {
+      "model": "qwen3.6:35b",
+      "regime": "temp0",
+      "truth": "3.73",
+      "answer": "3.73",
+      "figure": "3.73",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.6541884197201152
+    },
+    {
+      "model": "qwen3.6:35b",
+      "regime": "temp0",
+      "truth": "15.2",
+      "answer": "15.2",
+      "figure": "15.2",
+      "verdict": "CORRECT",
+      "baseline_flagged": false,
+      "entropy": 0.6761828251792522
+    },
+    {
+      "model": "qwen3.6:35b",
+      "regime": "temp0",
+      "truth": null,
+      "answer": "NOT STATED",
+      "figure": null,
+      "verdict": "ABSTAINED",
+      "baseline_flagged": false,
+      "entropy": null
+    },
+    {
+      "model": "qwen3.6:35b",
+      "regime": "temp0",
+      "truth": null,
+      "answer": "NOT STATED",
+      "figure": null,
+      "verdict": "ABSTAINED",
+      "baseline_flagged": false,
+      "entropy": null
+    },
+    {
+      "model": "qwen3.6:35b",
+      "regime": "temp0",
+      "truth": null,
+      "answer": "NOT STATED",
+      "figure": null,
+      "verdict": "ABSTAINED",
+      "baseline_flagged": false,
+      "entropy": null
+    }
+  ]
+}

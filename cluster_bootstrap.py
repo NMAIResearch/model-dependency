@@ -1,30 +1,13 @@
 #!/usr/bin/env python3
-"""cluster_bootstrap.py - the clustered analysis behind sections 4.1 and 4.3.
+# AI assistance: An Anthropic model assisted the original calculation; OpenAI GPT-6 assisted the checked output contract.
+"""Recompute filing-clustered misattribution contrasts from corrected stored outputs.
 
-WHY THIS EXISTS. Section 6 says every table is regenerable from stored per-call outputs,
-and until now the clustered intervals were the exception: they were computed once, by hand,
-and never committed. That is the reproducibility gap this paper is about, sitting inside the
-paper. This script closes it.
+Resampling uses the original fixed-seed algorithm and percentile indices. An
+interval excluding zero describes this resampling distribution, not invariance
+to a new filing population. The observed sample is not a random population draw.
 
-THE UNIT OF ANALYSIS IS THE FILING, NOT THE QUESTION. Twenty questions come from each
-filing and answers within a filing are correlated, so treating 472 questions as 472
-independent trials overstates the evidence. That error is what inflated the condition-E
-finding from a capability law to a single-family effect (see condition_e_worked_example.md).
-Here we resample FILINGS with replacement and recompute the statistic on each resample.
-
-STATISTIC. For a pair of conditions (X, Y), the aggregate misattribution DROP = count(X) -
-count(Y), summed over the resampled filings. A positive drop means Y has fewer
-misattributions than X, i.e. Y is the better rendering. A 95 percent percentile interval
-excluding zero means the effect does not depend on which filings are in the sample.
-
-SAMPLE. Restricted to the 25 filings condition A uses, because that is the only set every
-condition shares. The gemma3 models additionally carry a 90-company condition-B run from
-before the ticker filter existed; it is excluded here so the comparison is like for like.
-See section 8 on what that 25-filing restriction costs.
-
-Usage:
-    python3 cluster_bootstrap.py              # all pairs, all models
-    python3 cluster_bootstrap.py --n 20000    # more resamples
+Use --json for the complete result consumed by reproduce.py. Default output is
+human-readable. No network or model execution is performed.
 """
 import argparse
 import json
@@ -33,7 +16,7 @@ from collections import defaultdict
 from pathlib import Path
 
 HERE = Path(__file__).parent
-RESULTS = HERE / "hard_results.jsonl"
+RESULTS = HERE / "hard_results.corrected.jsonl"
 
 # (label, condition X, condition Y, what the comparison tests)
 PAIRS = [
@@ -61,7 +44,16 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--n", type=int, default=10000, help="bootstrap resamples")
     ap.add_argument("--seed", type=int, default=20260724)
+    ap.add_argument("--json", action="store_true", help="emit one complete structured result")
     a = ap.parse_args()
+    if a.n < 40:
+        ap.error("--n must be at least 40 for these percentile indices")
+
+    def display(*args):
+        if not a.json:
+            print(*args)
+
+    result_rows = []
 
     rows = load()
     fair = {r["ticker"] for r in rows if r["condition"] == "a"}
@@ -79,17 +71,17 @@ def main():
             mis[(r["model"], r["condition"], r["ticker"])] += 1
 
     tickers = sorted(fair)
-    print(f"cluster bootstrap: {a.n} resamples of {len(tickers)} filings, seed {a.seed}")
-    print("drop > 0 means the SECOND condition named has fewer misattributions\n")
+    display(f"cluster bootstrap: {a.n} resamples of {len(tickers)} filings, seed {a.seed}")
+    display("A vs B uses A-B; B vs C uses C-B; C vs D uses C-D; C vs E uses C-E.\n")
 
     for label, cx, cy, note in PAIRS:
-        print(f"=== {label}  ({note}) ===")
-        print(f"  {'model':18s} {'drop':>6s} {'95% CI':>16s}   survives")
+        display(f"=== {label}  ({note}) ===")
+        display(f"  {'model':18s} {'drop':>6s} {'95% CI':>16s}   survives")
         survived = 0
         eligible = 0
         for m in models:
             if not have.get((m, cx)) or not have.get((m, cy)):
-                print(f"  {m:18s} {'--':>6s} {'no data':>16s}")
+                display(f"  {m:18s} {'--':>6s} {'no data':>16s}")
                 continue
             eligible += 1
             per = {t: mis[(m, cx, t)] - mis[(m, cy, t)] for t in tickers}
@@ -104,8 +96,14 @@ def main():
             hi = draws[int(0.975 * a.n) - 1]
             ok = lo > 0 or hi < 0
             survived += ok
-            print(f"  {m:18s} {obs:6d} {f'[{lo}, {hi}]':>16s}   {'yes' if ok else 'no'}")
-        print(f"  --> survives clustering on {survived} of {eligible} models\n")
+            result_rows.append({"pair": label, "model": m, "drop": obs,
+                                "ci": [lo, hi], "excludes_zero": ok})
+            display(f"  {m:18s} {obs:6d} {f'[{lo}, {hi}]':>16s}   {'yes' if ok else 'no'}")
+        display(f"  --> survives clustering on {survived} of {eligible} models\n")
+
+    if a.json:
+        print(json.dumps({"schema": "model-dependency-bootstrap/1", "resamples": a.n,
+                          "seed": a.seed, "filings": len(tickers), "results": result_rows}))
 
 
 if __name__ == "__main__":

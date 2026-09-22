@@ -1,0 +1,368 @@
+{
+  "schema": "model-dependency-bootstrap/1",
+  "resamples": 10000,
+  "seed": 20260724,
+  "filings": 25,
+  "results": [
+    {
+      "pair": "A vs B",
+      "model": "gemma3:12b",
+      "drop": 149,
+      "ci": [
+        108,
+        188
+      ],
+      "excludes_zero": true
+    },
+    {
+      "pair": "A vs B",
+      "model": "gemma3:27b",
+      "drop": 125,
+      "ci": [
+        82,
+        168
+      ],
+      "excludes_zero": true
+    },
+    {
+      "pair": "A vs B",
+      "model": "gemma3:4b",
+      "drop": 144,
+      "ci": [
+        100,
+        185
+      ],
+      "excludes_zero": true
+    },
+    {
+      "pair": "A vs B",
+      "model": "llama3.2:3b",
+      "drop": 116,
+      "ci": [
+        74,
+        154
+      ],
+      "excludes_zero": true
+    },
+    {
+      "pair": "A vs B",
+      "model": "mistral:7b",
+      "drop": 155,
+      "ci": [
+        117,
+        190
+      ],
+      "excludes_zero": true
+    },
+    {
+      "pair": "A vs B",
+      "model": "qwen2.5:14b",
+      "drop": 137,
+      "ci": [
+        100,
+        173
+      ],
+      "excludes_zero": true
+    },
+    {
+      "pair": "A vs B",
+      "model": "qwen2.5:3b",
+      "drop": 95,
+      "ci": [
+        57,
+        133
+      ],
+      "excludes_zero": true
+    },
+    {
+      "pair": "A vs B",
+      "model": "qwen2.5:7b",
+      "drop": 138,
+      "ci": [
+        101,
+        175
+      ],
+      "excludes_zero": true
+    },
+    {
+      "pair": "A vs B",
+      "model": "qwen3.6:27b",
+      "drop": 67,
+      "ci": [
+        36,
+        100
+      ],
+      "excludes_zero": true
+    },
+    {
+      "pair": "B vs C",
+      "model": "gemma3:12b",
+      "drop": 64,
+      "ci": [
+        28,
+        103
+      ],
+      "excludes_zero": true
+    },
+    {
+      "pair": "B vs C",
+      "model": "gemma3:27b",
+      "drop": 70,
+      "ci": [
+        32,
+        111
+      ],
+      "excludes_zero": true
+    },
+    {
+      "pair": "B vs C",
+      "model": "gemma3:4b",
+      "drop": 64,
+      "ci": [
+        33,
+        97
+      ],
+      "excludes_zero": true
+    },
+    {
+      "pair": "B vs C",
+      "model": "llama3.2:3b",
+      "drop": 120,
+      "ci": [
+        83,
+        155
+      ],
+      "excludes_zero": true
+    },
+    {
+      "pair": "B vs C",
+      "model": "mistral:7b",
+      "drop": 103,
+      "ci": [
+        61,
+        145
+      ],
+      "excludes_zero": true
+    },
+    {
+      "pair": "B vs C",
+      "model": "qwen2.5:14b",
+      "drop": 48,
+      "ci": [
+        15,
+        87
+      ],
+      "excludes_zero": true
+    },
+    {
+      "pair": "B vs C",
+      "model": "qwen2.5:3b",
+      "drop": 56,
+      "ci": [
+        34,
+        79
+      ],
+      "excludes_zero": true
+    },
+    {
+      "pair": "B vs C",
+      "model": "qwen2.5:7b",
+      "drop": 45,
+      "ci": [
+        18,
+        75
+      ],
+      "excludes_zero": true
+    },
+    {
+      "pair": "B vs C",
+      "model": "qwen3.6:27b",
+      "drop": 1,
+      "ci": [
+        0,
+        3
+      ],
+      "excludes_zero": false
+    },
+    {
+      "pair": "C vs D",
+      "model": "gemma3:12b",
+      "drop": 44,
+      "ci": [
+        11,
+        81
+      ],
+      "excludes_zero": true
+    },
+    {
+      "pair": "C vs D",
+      "model": "gemma3:27b",
+      "drop": 54,
+      "ci": [
+        19,
+        93
+      ],
+      "excludes_zero": true
+    },
+    {
+      "pair": "C vs D",
+      "model": "gemma3:4b",
+      "drop": 41,
+      "ci": [
+        15,
+        69
+      ],
+      "excludes_zero": true
+    },
+    {
+      "pair": "C vs D",
+      "model": "llama3.2:3b",
+      "drop": 56,
+      "ci": [
+        23,
+        88
+      ],
+      "excludes_zero": true
+    },
+    {
+      "pair": "C vs D",
+      "model": "mistral:7b",
+      "drop": 92,
+      "ci": [
+        55,
+        130
+      ],
+      "excludes_zero": true
+    },
+    {
+      "pair": "C vs D",
+      "model": "qwen2.5:14b",
+      "drop": 45,
+      "ci": [
+        12,
+        84
+      ],
+      "excludes_zero": true
+    },
+    {
+      "pair": "C vs D",
+      "model": "qwen2.5:3b",
+      "drop": 28,
+      "ci": [
+        3,
+        54
+      ],
+      "excludes_zero": true
+    },
+    {
+      "pair": "C vs D",
+      "model": "qwen2.5:7b",
+      "drop": 26,
+      "ci": [
+        2,
+        53
+      ],
+      "excludes_zero": true
+    },
+    {
+      "pair": "C vs D",
+      "model": "qwen3.6:27b",
+      "drop": 0,
+      "ci": [
+        -3,
+        3
+      ],
+      "excludes_zero": false
+    },
+    {
+      "pair": "C vs E",
+      "model": "gemma3:12b",
+      "drop": 29,
+      "ci": [
+        -11,
+        74
+      ],
+      "excludes_zero": false
+    },
+    {
+      "pair": "C vs E",
+      "model": "gemma3:27b",
+      "drop": 35,
+      "ci": [
+        -7,
+        81
+      ],
+      "excludes_zero": false
+    },
+    {
+      "pair": "C vs E",
+      "model": "gemma3:4b",
+      "drop": 6,
+      "ci": [
+        -20,
+        34
+      ],
+      "excludes_zero": false
+    },
+    {
+      "pair": "C vs E",
+      "model": "llama3.2:3b",
+      "drop": 30,
+      "ci": [
+        -12,
+        74
+      ],
+      "excludes_zero": false
+    },
+    {
+      "pair": "C vs E",
+      "model": "mistral:7b",
+      "drop": 15,
+      "ci": [
+        -27,
+        61
+      ],
+      "excludes_zero": false
+    },
+    {
+      "pair": "C vs E",
+      "model": "qwen2.5:14b",
+      "drop": 37,
+      "ci": [
+        6,
+        73
+      ],
+      "excludes_zero": true
+    },
+    {
+      "pair": "C vs E",
+      "model": "qwen2.5:3b",
+      "drop": 32,
+      "ci": [
+        9,
+        55
+      ],
+      "excludes_zero": true
+    },
+    {
+      "pair": "C vs E",
+      "model": "qwen2.5:7b",
+      "drop": 29,
+      "ci": [
+        1,
+        59
+      ],
+      "excludes_zero": true
+    },
+    {
+      "pair": "C vs E",
+      "model": "qwen3.6:27b",
+      "drop": -3,
+      "ci": [
+        -10,
+        2
+      ],
+      "excludes_zero": false
+    }
+  ]
+}

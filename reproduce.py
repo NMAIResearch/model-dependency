@@ -1,51 +1,36 @@
 #!/usr/bin/env python3
-"""reproduce.py - regenerate and VERIFY every number in the paper from stored outputs.
+"""Verify selected stored-output calculations against a fixed revision reference.
 
-ONE COMMAND, NO GPU:
+Run python3 reproduce.py with Python's standard library only. This command does
+not execute models or verify source truth, complete run provenance, all paper
+claims, prose or the manuscript's current bytes. README.md enumerates coverage.
 
-    python3 reproduce.py
+The COF correction is a documented exception to direct XBRL sign labelling.
+The bootstrap reference contains every original model-pair result and uses the
+unchanged resampling algorithm. Empty successful child output is a failure.
 
-WHAT THIS IS. The paper's thesis is that a result can be bit-reproducible and still wrong, so
-a script that merely re-prints our numbers would be missing the point. This one regenerates
-each published table from the stored per-call outputs AND checks it against the value printed
-in the paper, then reports PASS or FAIL per table. A third party can run it and see whether
-our text matches our data without taking our word for either.
-
-It does not call a model. Re-running the models is a separate, optional, multi-day path
-documented in RUN_QUEUE.md; that path regenerates the inputs to this script. Every claim in
-the paper is checkable from the committed data alone, which is the point of committing it.
-
-DATA
-    rescored.json        first substrate, 9 models x 2 regimes, after the two scoring-fault
-                         corrections (verdict_new / flag_new are the corrected columns)
-    hard_results.jsonl   the hardened run: real SEC DEF 14A filings, conditions A-E
-    cluster_bootstrap.py the filing-level resampling behind sections 6.1 and 6.3
-
-EXPECTED values below are transcribed from the paper. A FAIL means the paper and the data
-disagree and one of them is wrong. That has happened twice in this project's history and both
-times the data was right, which is why this file exists.
-
-Stdlib only, matching the project's no-dependency house style.
-
-COI: assisted by an Anthropic model, a closed model, the comparator this work argues against.
-Every figure is from local runs on pinned open-weight models and is reproducible from here.
+Original implementation: Anthropic-assisted. Revision: OpenAI GPT-6-assisted.
+No OpenAI model was tested in the benchmark. Provider interests are disclosed
+in the correction note; independent review and author acceptance are separate.
 """
+import hashlib
 import json
 import math
 import statistics
 import subprocess
 import sys
-from collections import Counter, defaultdict
+from collections import Counter
 from pathlib import Path
 
-HERE = Path(__file__).parent
+HERE = Path(__file__).resolve().parent
 FAILURES = []
+INPUT_SHA256 = {'hard_results.corrected.jsonl': 'a390279e801df96f624cf3843664307c62c2d94f49613f2310abebec77ee5067', 'rescored.json': '8e4a6517f355074b8e2aed9883f9a35e6c43dd87e6cf41ddc41302a7a3a0657c', 'bootstrap_expected.json': '736a0208e249dc3306d1c05ff88e84bf365a3a1b7abfe677c0ffe2ed19213db9'}
 
 
 def check(label, got, want, tol=0):
     ok = abs(got - want) <= tol if isinstance(want, (int, float)) else got == want
     if not ok:
-        FAILURES.append(f"{label}: paper says {want}, data says {got}")
+        FAILURES.append(f"{label}: reference says {want}, data says {got}")
     return "ok" if ok else "FAIL"
 
 
@@ -96,22 +81,22 @@ def auc(correct_H, wrong_H):
 def first_substrate():
     rows = json.loads((HERE / "rescored.json").read_text())["rows"]
     print("=" * 78)
-    print("SECTION 4.1  A deterministic check is blind to misattribution")
+    print("PAPER 4.1  Membership-only check on stored first-substrate labels")
     print("=" * 78)
     mis = [r for r in rows if r["verdict_new"] == "MISATTRIBUTED"]
     cor = [r for r in rows if r["verdict_new"] == "CORRECT"]
     caught = sum(1 for r in mis if r["flag_new"])
     false_alarm = sum(1 for r in cor if r["flag_new"])
     print(f"  misattributions caught by the string check : {caught} of {len(mis)}"
-          f"   [{check('4.1 caught', caught, 0)}]")
+          f"   [{check('3.1 caught', caught, 0)}]")
     print(f"  false alarms on correct answers            : {false_alarm} of {len(cor)}"
-          f"   [{check('4.1 false alarms', false_alarm, 0)}]")
+          f"   [{check('3.1 false alarms', false_alarm, 0)}]")
     print(f"  denominator of correct answers             : {len(cor)}"
-          f"        [{check('4.1 n correct', len(cor), 419)}]")
+          f"        [{check('3.1 n correct', len(cor), 419)}]")
 
     print()
     print("=" * 78)
-    print("SECTION 5  Token entropy does not audit misattribution")
+    print("PAPER 5  Tested entropy operating points")
     print("=" * 78)
     expect = {           # model: (accuracy %, misattributions, H(correct), AUC or None)
         "llama3.2:3b": (20, 46, 0.7249, 0.500), "qwen2.5:3b": (36, 26, 0.4610, 0.490),
@@ -129,16 +114,15 @@ def first_substrate():
         h = statistics.mean([r["entropy"] for r in c if r["entropy"] is not None])
         a = auc([r["entropy"] for r in c if r["entropy"] is not None],
                 [r["entropy"] for r in w if r["entropy"] is not None])
-        flags = [check(f"5 {m} acc", acc, eacc), check(f"5 {m} misatt", len(w), emis),
-                 check(f"5 {m} H", round(h, 4), eh, tol=0.0001)]
+        flags = [check(f"3.4 {m} acc", acc, eacc), check(f"3.4 {m} misatt", len(w), emis),
+                 check(f"3.4 {m} H", round(h, 4), eh, tol=0.0001)]
         if eauc is not None:
-            flags.append(check(f"5 {m} AUC", round(a, 3), eauc, tol=0.001))
+            flags.append(check(f"3.4 {m} AUC", round(a, 3), eauc, tol=0.001))
         st = "ok" if all(f == "ok" for f in flags) else "FAIL"
         print(f"  {m:14s} {acc:4d}% {len(w):7d} {h:11.4f} "
               f"{(f'{a:.3f}' if a is not None else 'n/a'):>7s}   [{st}]")
-    print("  The signal exists only where the model is already too bad to use:")
-    print("  0 of 106 caught on every model above 76% accuracy; H(correct) spans ~700-fold")
-    print("  at identical 91% accuracy, so no cross-model threshold exists.")
+    print("  These values describe the tested entropy operating points on the first substrate.")
+    print("  They do not establish that a transferable threshold is impossible.")
 
     print()
     print("  Aggregate catch rate at the 95th-percentile operating point:")
@@ -148,14 +132,14 @@ def first_substrate():
         caught, total = aggregate(rows, scope, kind)
         print(f"    {label} : {caught:3d} of {total}  ({caught/total*100:2.0f}%)"
               f"   [{check(f'5 aggregate {label.strip()}', caught, want)}]")
-    print("  The aggregate moves with the convention; the per-model result above does not.")
+    print("  The aggregate changes with the calibration and percentile convention.")
 
 
 # --------------------------------------------------------------- hardened run
 
 def load_hard():
     rows = []
-    for line in (HERE / "hard_results.jsonl").read_text().splitlines():
+    for line in (HERE / "hard_results.corrected.jsonl").read_text().splitlines():
         if not line.strip():
             continue
         r = json.loads(line)
@@ -179,35 +163,37 @@ def hardened():
 
     print()
     print("=" * 78)
-    print("SECTION 6.2  Sign errors from accounting parentheses")
+    print("PAPER 6.2  Negative-answer subset")
     print("=" * 78)
     neg = [r for r in rows if r.get("negative") and r["ticker"] in fair]
     se = sum(1 for r in neg if r["verdict"] == "SIGN_ERROR")
     cases = {(r["ticker"], r["year"], r["field"]) for r in neg}
     filings = {r["ticker"] for r in neg}
-    # The base is the reason this check exists. An earlier draft quoted the CALL count as if
-    # it were a case count ("462 negative cases"), inflating 13 questions into a sample. That
-    # is the error section 4.3 documents, committed one page earlier. Assert the real base.
+    # Repeated model calls are not independent questions or filings.
     print(f"  distinct negative QUESTIONS : {len(cases):4d}"
-          f"        [{check('6.2 n questions', len(cases), 13)}]")
+          f"        [{check('4.2 n questions', len(cases), 13)}]")
     print(f"  distinct FILINGS they span  : {len(filings):4d}"
-          f"        [{check('6.2 n filings', len(filings), 9)}]")
+          f"        [{check('4.2 n filings', len(filings), 9)}]")
     print(f"  model CALLS (not the base)  : {len(neg):4d}"
-          f"        [{check('6.2 n calls', len(neg), 591)}]")
+          f"        [{check('4.2 n calls', len(neg), 598)}]")
     print(f"  sign errors                 : {se:4d}  ({se/len(neg)*100:.0f}% of calls)"
-          f"   [{check('6.2 sign errors', se, 45)}]")
+          f"   [{check('4.2 sign errors', se, 45)}]")
     print("  by condition (the rendering trade-off, NOT claimed as an effect: 9 clusters):")
     for c in "abcde":
         cn = [r for r in neg if r["condition"] == c]
         s = sum(1 for r in cn if r["verdict"] == "SIGN_ERROR")
+        expected_calls, expected_errors = {"a": (117, 9), "b": (130, 1), "c": (117, 4),
+                                           "d": (117, 16), "e": (117, 15)}[c]
+        check(f"negative {c} calls", len(cn), expected_calls)
+        check(f"negative {c} sign errors", s, expected_errors)
         print(f"    {c}: {s:3d} of {len(cn):4d} calls ({s/len(cn)*100:5.1f}%)")
     top = Counter(r["ticker"] for r in neg if r["verdict"] == "SIGN_ERROR").most_common(1)[0]
     print(f"  concentration: {top[0]} alone accounts for {top[1]} of {se}"
-          f"   [{check('6.2 top filing', top[1], 12)}]")
+          f"   [{check('4.2 top filing', top[1], 12)}]")
 
     print()
     print("=" * 78)
-    print("SECTION 7  The at-or-above-27B claim is model-specific")
+    print("PAPER 7  Two model-specific misattribution counts")
     print("=" * 78)
     expect = {"gemma3:27b": {"a": 133, "b": 8, "c": 78, "d": 24, "e": 43},
               "qwen3.6:27b": {"a": 67, "b": 0, "c": 1, "d": 1, "e": 4}}
@@ -224,20 +210,22 @@ def hardened():
 
     print()
     print("=" * 78)
-    print("SECTION 7.1  The quantisation arm: a null with no headroom")
+    print("PAPER 7.1  Paired quantisation counts")
     print("=" * 78)
     for m in ("qwen3.6:27b", "qwen3.6:27b-q8_0"):
         tot = n(m, "b")
         cor = sum(1 for r in rows if r["model"] == m and r["condition"] == "b"
                   and r["ticker"] in fair and r["verdict"] == "CORRECT")
+        check(f"quantisation {m} paired denominator", tot, 472)
+        check(f"quantisation {m} correct", cor, 472)
         print(f"  {m:20s} condition B  acc {cor}/{tot} ({cor/tot*100:.1f}%)  "
-              f"misattributions {mis(m,'b')}   [{check(f'7.1 {m}', mis(m,'b'), 0)}]")
-    print("  Indistinguishable, and uninformative: B is the rendering where this parent is")
-    print("  already at ceiling, so the comparison had no room to show a difference.")
+              f"misattributions {mis(m,'b')}   [{check(f'4.5 {m}', mis(m,'b'), 0)}]")
+    print("  Both builds have 472/472 correct stored answers after the COF label correction.")
+    print("  This condition supplies no observed error difference between the two builds.")
 
     print()
     print("=" * 78)
-    print("SECTION 11  The 25-filing benchmark is easier than the universe it comes from")
+    print("PAPER 11  Condition-B inside/outside counts")
     print("=" * 78)
     print(f"  {'model':14s} {'inside 25':>18s} {'outside (65 co)':>18s} {'ratio':>7s}   check")
     expect8 = {"gemma3:27b": (1.7, 9.8), "gemma3:12b": (3.0, 11.9), "gemma3:4b": (20.3, 29.2)}
@@ -252,35 +240,95 @@ def hardened():
         st = "ok" if f1 == f2 == "ok" else "FAIL"
         print(f"  {m:14s} {f'{ri:.1f}% of {len(inn)}':>18s} {f'{ro:.1f}% of {len(out)}':>18s} "
               f"{ro/ri:6.1f}x   [{st}]")
-    print("  The gap widens with capability, which is what an easy sample does: stronger")
-    print("  models reach ceiling on it and the ceiling conceals their errors.")
+    print("  These inside/outside rates apply to condition B and the stored company sets.")
+
+
+def strict_equal(got, expected):
+    """Compare the complete result contract, including JSON types and key sets."""
+    if type(got) is not type(expected):
+        return False
+    if isinstance(expected, dict):
+        return got.keys() == expected.keys() and all(
+            strict_equal(got[key], value) for key, value in expected.items())
+    if isinstance(expected, list):
+        return len(got) == len(expected) and all(
+            strict_equal(a, b) for a, b in zip(got, expected))
+    return got == expected
+
+
+def unique_object(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError("duplicate JSON key: " + key)
+        result[key] = value
+    return result
+
+
+def reject_nonfinite(value):
+    raise ValueError("non-finite JSON value: " + value)
 
 
 def bootstrap():
-    print()
-    print("=" * 78)
-    print("SECTIONS 6.1 and 6.3  Clustered contrasts (resampling filings)")
-    print("=" * 78)
-    r = subprocess.run([sys.executable, str(HERE / "cluster_bootstrap.py")],
-                       capture_output=True, text=True)
-    print("\n".join("  " + l for l in r.stdout.strip().splitlines()))
-    if r.returncode != 0:
-        FAILURES.append("cluster_bootstrap.py exited non-zero")
+    print("\nClustered contrasts: every model-pair result, fixed seed and resample count")
+    try:
+        result = subprocess.run(
+            [sys.executable, "-B", "-W", "error::ResourceWarning",
+             str(HERE / "cluster_bootstrap.py"), "--json", "--n", "10000", "--seed", "20260724"],
+            capture_output=True, text=True, timeout=60)
+    except (OSError, subprocess.TimeoutExpired) as error:
+        FAILURES.append(f"bootstrap execution failed: {type(error).__name__}")
+        return
+    if result.returncode != 0:
+        FAILURES.append(f"bootstrap exited non-zero ({result.returncode})")
+        if result.stderr:
+            print(result.stderr, file=sys.stderr, end="")
+        return
+    if result.stderr.strip():
+        FAILURES.append("bootstrap emitted unexpected stderr")
+        print(result.stderr, file=sys.stderr, end="")
+        return
+    try:
+        got = json.loads(result.stdout, parse_constant=reject_nonfinite, object_pairs_hook=unique_object)
+        expected = json.loads((HERE / "bootstrap_expected.json").read_text())
+    except (ValueError, OSError) as error:
+        FAILURES.append(f"bootstrap result missing or invalid: {type(error).__name__}")
+        return
+    if not strict_equal(got, expected):
+        FAILURES.append("bootstrap result differs from complete fixed reference (keys, types or values)")
+        return
+    print(f"  Verified {len(got['results'])} model-pair results, including drops and interval endpoints.")
+
+
+def input_identity():
+    """Bind the calculated data and complete expected bootstrap reference."""
+    expected = INPUT_SHA256
+    for name, digest in expected.items():
+        try:
+            got = hashlib.sha256((HERE / name).read_bytes()).hexdigest()
+        except OSError as error:
+            FAILURES.append(f"input unavailable: {name}: {type(error).__name__}")
+            continue
+        if got != digest:
+            FAILURES.append(f"input identity mismatch: {name}")
+    return not FAILURES
 
 
 def main():
-    first_substrate()
-    hardened()
-    bootstrap()
+    FAILURES.clear()
+    if input_identity():
+        first_substrate()
+        hardened()
+        bootstrap()
     print()
     print("=" * 78)
     if FAILURES:
-        print(f"RESULT: {len(FAILURES)} MISMATCH(ES) between the paper and the data")
+        print(f"RESULT: {len(FAILURES)} VERIFICATION FAILURE(S)")
         for f in FAILURES:
             print(f"  FAIL  {f}")
         print("=" * 78)
         return 1
-    print("RESULT: PASS. Every checked figure in the paper matches the stored data.")
+    print("RESULT: PASS. Selected stored-output checks match the revision reference; paper claims are not certified.")
     print("=" * 78)
     return 0
 

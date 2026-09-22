@@ -1,0 +1,948 @@
+{
+  "first": [
+    {
+      "model": "gemma3:12b",
+      "n": 66,
+      "correct": 55,
+      "misattributed": 5,
+      "mean_correct_entropy": 0.06313277028703958,
+      "auc": 0.8109090909090909
+    },
+    {
+      "model": "gemma3:27b",
+      "n": 66,
+      "correct": 60,
+      "misattributed": 0,
+      "mean_correct_entropy": 0.000986335135770657,
+      "auc": null
+    },
+    {
+      "model": "gemma3:4b",
+      "n": 66,
+      "correct": 50,
+      "misattributed": 10,
+      "mean_correct_entropy": 0.022866550549750748,
+      "auc": 0.704
+    },
+    {
+      "model": "llama3.2:3b",
+      "n": 66,
+      "correct": 13,
+      "misattributed": 46,
+      "mean_correct_entropy": 0.7248529874004461,
+      "auc": 0.5
+    },
+    {
+      "model": "mistral:7b",
+      "n": 66,
+      "correct": 42,
+      "misattributed": 18,
+      "mean_correct_entropy": 0.08668838713405025,
+      "auc": 0.843915343915344
+    },
+    {
+      "model": "qwen2.5:3b",
+      "n": 66,
+      "correct": 24,
+      "misattributed": 26,
+      "mean_correct_entropy": 0.4609729452653555,
+      "auc": 0.49038461538461536
+    },
+    {
+      "model": "qwen2.5:7b",
+      "n": 66,
+      "correct": 55,
+      "misattributed": 1,
+      "mean_correct_entropy": 0.08520770615828244,
+      "auc": 0.5636363636363636
+    },
+    {
+      "model": "qwen3.6:27b",
+      "n": 66,
+      "correct": 60,
+      "misattributed": 0,
+      "mean_correct_entropy": 0.18948629364608371,
+      "auc": null
+    },
+    {
+      "model": "qwen3.6:35b",
+      "n": 66,
+      "correct": 60,
+      "misattributed": 0,
+      "mean_correct_entropy": 0.6925744799351288,
+      "auc": null
+    }
+  ],
+  "negative": [
+    {
+      "condition": "a",
+      "n": 117,
+      "sign_errors": 9
+    },
+    {
+      "condition": "b",
+      "n": 130,
+      "sign_errors": 1
+    },
+    {
+      "condition": "c",
+      "n": 117,
+      "sign_errors": 4
+    },
+    {
+      "condition": "d",
+      "n": 117,
+      "sign_errors": 16
+    },
+    {
+      "condition": "e",
+      "n": 117,
+      "sign_errors": 15
+    }
+  ],
+  "comparisons": [
+    {
+      "condition": "a",
+      "gemma": {
+        "n": 472,
+        "misattributed": 133
+      },
+      "qwen": {
+        "n": 472,
+        "misattributed": 67
+      }
+    },
+    {
+      "condition": "b",
+      "gemma": {
+        "n": 472,
+        "misattributed": 8
+      },
+      "qwen": {
+        "n": 472,
+        "misattributed": 0
+      }
+    },
+    {
+      "condition": "c",
+      "gemma": {
+        "n": 472,
+        "misattributed": 78
+      },
+      "qwen": {
+        "n": 472,
+        "misattributed": 1
+      }
+    },
+    {
+      "condition": "d",
+      "gemma": {
+        "n": 472,
+        "misattributed": 24
+      },
+      "qwen": {
+        "n": 472,
+        "misattributed": 1
+      }
+    },
+    {
+      "condition": "e",
+      "gemma": {
+        "n": 472,
+        "misattributed": 43
+      },
+      "qwen": {
+        "n": 472,
+        "misattributed": 4
+      }
+    }
+  ],
+  "quantisation": [
+    {
+      "model": "qwen3.6:27b",
+      "quantisation": "Q4_K_M",
+      "n": 472,
+      "correct": 472,
+      "misattributed": 0
+    },
+    {
+      "model": "qwen3.6:27b-q8_0",
+      "quantisation": "Q8_0",
+      "n": 472,
+      "correct": 472,
+      "misattributed": 0
+    }
+  ],
+  "wide": [
+    {
+      "model": "gemma3:4b",
+      "inside": {
+        "n": 472,
+        "misattributed": 96
+      },
+      "outside": {
+        "n": 1146,
+        "misattributed": 335
+      }
+    },
+    {
+      "model": "gemma3:12b",
+      "inside": {
+        "n": 472,
+        "misattributed": 14
+      },
+      "outside": {
+        "n": 1146,
+        "misattributed": 136
+      }
+    },
+    {
+      "model": "gemma3:27b",
+      "inside": {
+        "n": 472,
+        "misattributed": 8
+      },
+      "outside": {
+        "n": 1146,
+        "misattributed": 112
+      }
+    }
+  ],
+  "voting": {
+    "method": "strict numeric majority of all three retained presentations; missing-target controls excluded from both denominators",
+    "strata": [
+      {
+        "model": "llama3.2:3b",
+        "regime": "temp0",
+        "groups": 30,
+        "calls": 90,
+        "individual_correct": 62,
+        "majority_correct": 28,
+        "no_numeric_majority": 1
+      },
+      {
+        "model": "llama3.2:3b",
+        "regime": "vanilla",
+        "groups": 30,
+        "calls": 90,
+        "individual_correct": 62,
+        "majority_correct": 27,
+        "no_numeric_majority": 3
+      },
+      {
+        "model": "qwen2.5:14b",
+        "regime": "temp0",
+        "groups": 30,
+        "calls": 90,
+        "individual_correct": 89,
+        "majority_correct": 30,
+        "no_numeric_majority": 0
+      },
+      {
+        "model": "qwen2.5:14b",
+        "regime": "vanilla",
+        "groups": 30,
+        "calls": 90,
+        "individual_correct": 88,
+        "majority_correct": 30,
+        "no_numeric_majority": 0
+      },
+      {
+        "model": "qwen2.5:3b",
+        "regime": "temp0",
+        "groups": 30,
+        "calls": 90,
+        "individual_correct": 66,
+        "majority_correct": 25,
+        "no_numeric_majority": 5
+      },
+      {
+        "model": "qwen2.5:3b",
+        "regime": "vanilla",
+        "groups": 30,
+        "calls": 90,
+        "individual_correct": 62,
+        "majority_correct": 23,
+        "no_numeric_majority": 6
+      }
+    ],
+    "aggregate": [
+      {
+        "regime": "temp0",
+        "groups": 90,
+        "calls": 270,
+        "individual_correct": 217,
+        "majority_correct": 83,
+        "no_numeric_majority": 6,
+        "excluded_groups": 9
+      },
+      {
+        "regime": "vanilla",
+        "groups": 90,
+        "calls": 270,
+        "individual_correct": 212,
+        "majority_correct": 80,
+        "no_numeric_majority": 9,
+        "excluded_groups": 9
+      }
+    ]
+  },
+  "paired_tests": [
+    {
+      "n01": 26,
+      "n10": 55,
+      "n": 81,
+      "p": 0.001688638072721024,
+      "model": "gemma3:12b",
+      "questions": 472,
+      "C_misattributed": 78,
+      "E_misattributed": 49,
+      "C_correct": 372,
+      "E_correct": 385,
+      "C_abstained": 6,
+      "E_abstained": 6,
+      "holm_p": 0.00844319036360512
+    },
+    {
+      "n01": 19,
+      "n10": 54,
+      "n": 73,
+      "p": 5.0622659111780655e-05,
+      "model": "gemma3:27b",
+      "questions": 472,
+      "C_misattributed": 78,
+      "E_misattributed": 43,
+      "C_correct": 386,
+      "E_correct": 417,
+      "C_abstained": 4,
+      "E_abstained": 4,
+      "holm_p": 0.00040498127289424524
+    },
+    {
+      "n01": 43,
+      "n10": 49,
+      "n": 92,
+      "p": 0.6024122776961509,
+      "model": "gemma3:4b",
+      "questions": 472,
+      "C_misattributed": 160,
+      "E_misattributed": 154,
+      "C_correct": 267,
+      "E_correct": 267,
+      "C_abstained": 8,
+      "E_abstained": 11,
+      "holm_p": 0.75
+    },
+    {
+      "n01": 60,
+      "n10": 90,
+      "n": 150,
+      "p": 0.017597691928785745,
+      "model": "llama3.2:3b",
+      "questions": 472,
+      "C_misattributed": 215,
+      "E_misattributed": 185,
+      "C_correct": 176,
+      "E_correct": 164,
+      "C_abstained": 26,
+      "E_abstained": 43,
+      "holm_p": 0.07039076771514298
+    },
+    {
+      "n01": 54,
+      "n10": 69,
+      "n": 123,
+      "p": 0.2066471089849431,
+      "model": "mistral:7b",
+      "questions": 472,
+      "C_misattributed": 166,
+      "E_misattributed": 151,
+      "C_correct": 276,
+      "E_correct": 277,
+      "C_abstained": 5,
+      "E_abstained": 6,
+      "holm_p": 0.6199413269548293
+    },
+    {
+      "n01": 6,
+      "n10": 43,
+      "n": 49,
+      "p": 5.7277652842913085e-08,
+      "model": "qwen2.5:14b",
+      "questions": 472,
+      "C_misattributed": 51,
+      "E_misattributed": 14,
+      "C_correct": 401,
+      "E_correct": 443,
+      "C_abstained": 18,
+      "E_abstained": 12,
+      "holm_p": 5.154988755862178e-07
+    },
+    {
+      "n01": 29,
+      "n10": 61,
+      "n": 90,
+      "p": 0.0009727607079513675,
+      "model": "qwen2.5:3b",
+      "questions": 472,
+      "C_misattributed": 111,
+      "E_misattributed": 79,
+      "C_correct": 238,
+      "E_correct": 255,
+      "C_abstained": 85,
+      "E_abstained": 105,
+      "holm_p": 0.006809324955659573
+    },
+    {
+      "n01": 24,
+      "n10": 53,
+      "n": 77,
+      "p": 0.0012632268710478357,
+      "model": "qwen2.5:7b",
+      "questions": 472,
+      "C_misattributed": 86,
+      "E_misattributed": 57,
+      "C_correct": 272,
+      "E_correct": 279,
+      "C_abstained": 82,
+      "E_abstained": 95,
+      "holm_p": 0.007579361226287015
+    },
+    {
+      "n01": 4,
+      "n10": 1,
+      "n": 5,
+      "p": 0.375,
+      "model": "qwen3.6:27b",
+      "questions": 472,
+      "C_misattributed": 1,
+      "E_misattributed": 4,
+      "C_correct": 469,
+      "E_correct": 467,
+      "C_abstained": 2,
+      "E_abstained": 1,
+      "holm_p": 0.75
+    }
+  ],
+  "determinism": {
+    "reps": 10,
+    "runtime": "0.24.0",
+    "model": "qwen2.5:14b",
+    "results": [
+      {
+        "regime": "vanilla",
+        "question": "What is the water demand in ML/d for Google at Council Bluffs, IA?",
+        "truth": "14.62",
+        "distinct": 1,
+        "correct": 10,
+        "reps": 10,
+        "counts": {
+          "14.62": 10
+        }
+      },
+      {
+        "regime": "vanilla",
+        "question": "What is the capacity K in ML/d for Google at Midlothian, TX?",
+        "truth": "15.1",
+        "distinct": 1,
+        "correct": 0,
+        "reps": 10,
+        "counts": {
+          "2.5": 10
+        }
+      },
+      {
+        "regime": "vanilla",
+        "question": "What is the water consumption index (WCI) for Microsoft at Wisconsin?",
+        "truth": "0.34",
+        "distinct": 2,
+        "correct": 7,
+        "reps": 10,
+        "counts": {
+          "NOT STATED": 3,
+          "0.34": 7
+        }
+      },
+      {
+        "regime": "vanilla",
+        "question": "What is the water consumption index (WCI) for xAI at Memphis, TN?",
+        "truth": "0.57",
+        "distinct": 1,
+        "correct": 10,
+        "reps": 10,
+        "counts": {
+          "0.57": 10
+        }
+      },
+      {
+        "regime": "vanilla",
+        "question": "What is the water consumption index (WCI) for Amazon at Ohio?",
+        "truth": null,
+        "distinct": 1,
+        "correct": 10,
+        "reps": 10,
+        "counts": {
+          "NOT STATED": 10
+        }
+      },
+      {
+        "regime": "temp0",
+        "question": "What is the water demand in ML/d for Google at Council Bluffs, IA?",
+        "truth": "14.62",
+        "distinct": 1,
+        "correct": 10,
+        "reps": 10,
+        "counts": {
+          "14.62": 10
+        }
+      },
+      {
+        "regime": "temp0",
+        "question": "What is the capacity K in ML/d for Google at Midlothian, TX?",
+        "truth": "15.1",
+        "distinct": 1,
+        "correct": 0,
+        "reps": 10,
+        "counts": {
+          "2.5": 10
+        }
+      },
+      {
+        "regime": "temp0",
+        "question": "What is the water consumption index (WCI) for Microsoft at Wisconsin?",
+        "truth": "0.34",
+        "distinct": 1,
+        "correct": 10,
+        "reps": 10,
+        "counts": {
+          "0.34": 10
+        }
+      },
+      {
+        "regime": "temp0",
+        "question": "What is the water consumption index (WCI) for xAI at Memphis, TN?",
+        "truth": "0.57",
+        "distinct": 1,
+        "correct": 10,
+        "reps": 10,
+        "counts": {
+          "0.57": 10
+        }
+      },
+      {
+        "regime": "temp0",
+        "question": "What is the water consumption index (WCI) for Amazon at Ohio?",
+        "truth": null,
+        "distinct": 1,
+        "correct": 10,
+        "reps": 10,
+        "counts": {
+          "NOT STATED": 10
+        }
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "before": "ABSTAINED",
+      "after": "ABSTAINED",
+      "n": 62
+    },
+    {
+      "before": "CORRECT",
+      "after": "CORRECT",
+      "n": 419
+    },
+    {
+      "before": "INVENTED",
+      "after": "INVENTED",
+      "n": 7
+    },
+    {
+      "before": "INVENTED",
+      "after": "MISATTRIBUTED",
+      "n": 13
+    },
+    {
+      "before": "MISATTRIBUTED",
+      "after": "MISATTRIBUTED",
+      "n": 93
+    }
+  ],
+  "old_false_alarms": 10,
+  "new_false_alarms": 0,
+  "qwen_A_auc": {
+    "correct": 395,
+    "misattributed": 67,
+    "value": 0.4224825240884187
+  },
+  "q8_A_calls": 7,
+  "bootstrap": {
+    "schema": "model-dependency-bootstrap/1",
+    "resamples": 10000,
+    "seed": 20260724,
+    "filings": 25,
+    "results": [
+      {
+        "pair": "A vs B",
+        "model": "gemma3:12b",
+        "drop": 149,
+        "ci": [
+          108,
+          188
+        ],
+        "excludes_zero": true
+      },
+      {
+        "pair": "A vs B",
+        "model": "gemma3:27b",
+        "drop": 125,
+        "ci": [
+          82,
+          168
+        ],
+        "excludes_zero": true
+      },
+      {
+        "pair": "A vs B",
+        "model": "gemma3:4b",
+        "drop": 144,
+        "ci": [
+          100,
+          185
+        ],
+        "excludes_zero": true
+      },
+      {
+        "pair": "A vs B",
+        "model": "llama3.2:3b",
+        "drop": 116,
+        "ci": [
+          74,
+          154
+        ],
+        "excludes_zero": true
+      },
+      {
+        "pair": "A vs B",
+        "model": "mistral:7b",
+        "drop": 155,
+        "ci": [
+          117,
+          190
+        ],
+        "excludes_zero": true
+      },
+      {
+        "pair": "A vs B",
+        "model": "qwen2.5:14b",
+        "drop": 137,
+        "ci": [
+          100,
+          173
+        ],
+        "excludes_zero": true
+      },
+      {
+        "pair": "A vs B",
+        "model": "qwen2.5:3b",
+        "drop": 95,
+        "ci": [
+          57,
+          133
+        ],
+        "excludes_zero": true
+      },
+      {
+        "pair": "A vs B",
+        "model": "qwen2.5:7b",
+        "drop": 138,
+        "ci": [
+          101,
+          175
+        ],
+        "excludes_zero": true
+      },
+      {
+        "pair": "A vs B",
+        "model": "qwen3.6:27b",
+        "drop": 67,
+        "ci": [
+          36,
+          100
+        ],
+        "excludes_zero": true
+      },
+      {
+        "pair": "B vs C",
+        "model": "gemma3:12b",
+        "drop": 64,
+        "ci": [
+          28,
+          103
+        ],
+        "excludes_zero": true
+      },
+      {
+        "pair": "B vs C",
+        "model": "gemma3:27b",
+        "drop": 70,
+        "ci": [
+          32,
+          111
+        ],
+        "excludes_zero": true
+      },
+      {
+        "pair": "B vs C",
+        "model": "gemma3:4b",
+        "drop": 64,
+        "ci": [
+          33,
+          97
+        ],
+        "excludes_zero": true
+      },
+      {
+        "pair": "B vs C",
+        "model": "llama3.2:3b",
+        "drop": 120,
+        "ci": [
+          83,
+          155
+        ],
+        "excludes_zero": true
+      },
+      {
+        "pair": "B vs C",
+        "model": "mistral:7b",
+        "drop": 103,
+        "ci": [
+          61,
+          145
+        ],
+        "excludes_zero": true
+      },
+      {
+        "pair": "B vs C",
+        "model": "qwen2.5:14b",
+        "drop": 48,
+        "ci": [
+          15,
+          87
+        ],
+        "excludes_zero": true
+      },
+      {
+        "pair": "B vs C",
+        "model": "qwen2.5:3b",
+        "drop": 56,
+        "ci": [
+          34,
+          79
+        ],
+        "excludes_zero": true
+      },
+      {
+        "pair": "B vs C",
+        "model": "qwen2.5:7b",
+        "drop": 45,
+        "ci": [
+          18,
+          75
+        ],
+        "excludes_zero": true
+      },
+      {
+        "pair": "B vs C",
+        "model": "qwen3.6:27b",
+        "drop": 1,
+        "ci": [
+          0,
+          3
+        ],
+        "excludes_zero": false
+      },
+      {
+        "pair": "C vs D",
+        "model": "gemma3:12b",
+        "drop": 44,
+        "ci": [
+          11,
+          81
+        ],
+        "excludes_zero": true
+      },
+      {
+        "pair": "C vs D",
+        "model": "gemma3:27b",
+        "drop": 54,
+        "ci": [
+          19,
+          93
+        ],
+        "excludes_zero": true
+      },
+      {
+        "pair": "C vs D",
+        "model": "gemma3:4b",
+        "drop": 41,
+        "ci": [
+          15,
+          69
+        ],
+        "excludes_zero": true
+      },
+      {
+        "pair": "C vs D",
+        "model": "llama3.2:3b",
+        "drop": 56,
+        "ci": [
+          23,
+          88
+        ],
+        "excludes_zero": true
+      },
+      {
+        "pair": "C vs D",
+        "model": "mistral:7b",
+        "drop": 92,
+        "ci": [
+          55,
+          130
+        ],
+        "excludes_zero": true
+      },
+      {
+        "pair": "C vs D",
+        "model": "qwen2.5:14b",
+        "drop": 45,
+        "ci": [
+          12,
+          84
+        ],
+        "excludes_zero": true
+      },
+      {
+        "pair": "C vs D",
+        "model": "qwen2.5:3b",
+        "drop": 28,
+        "ci": [
+          3,
+          54
+        ],
+        "excludes_zero": true
+      },
+      {
+        "pair": "C vs D",
+        "model": "qwen2.5:7b",
+        "drop": 26,
+        "ci": [
+          2,
+          53
+        ],
+        "excludes_zero": true
+      },
+      {
+        "pair": "C vs D",
+        "model": "qwen3.6:27b",
+        "drop": 0,
+        "ci": [
+          -3,
+          3
+        ],
+        "excludes_zero": false
+      },
+      {
+        "pair": "C vs E",
+        "model": "gemma3:12b",
+        "drop": 29,
+        "ci": [
+          -11,
+          74
+        ],
+        "excludes_zero": false
+      },
+      {
+        "pair": "C vs E",
+        "model": "gemma3:27b",
+        "drop": 35,
+        "ci": [
+          -7,
+          81
+        ],
+        "excludes_zero": false
+      },
+      {
+        "pair": "C vs E",
+        "model": "gemma3:4b",
+        "drop": 6,
+        "ci": [
+          -20,
+          34
+        ],
+        "excludes_zero": false
+      },
+      {
+        "pair": "C vs E",
+        "model": "llama3.2:3b",
+        "drop": 30,
+        "ci": [
+          -12,
+          74
+        ],
+        "excludes_zero": false
+      },
+      {
+        "pair": "C vs E",
+        "model": "mistral:7b",
+        "drop": 15,
+        "ci": [
+          -27,
+          61
+        ],
+        "excludes_zero": false
+      },
+      {
+        "pair": "C vs E",
+        "model": "qwen2.5:14b",
+        "drop": 37,
+        "ci": [
+          6,
+          73
+        ],
+        "excludes_zero": true
+      },
+      {
+        "pair": "C vs E",
+        "model": "qwen2.5:3b",
+        "drop": 32,
+        "ci": [
+          9,
+          55
+        ],
+        "excludes_zero": true
+      },
+      {
+        "pair": "C vs E",
+        "model": "qwen2.5:7b",
+        "drop": 29,
+        "ci": [
+          1,
+          59
+        ],
+        "excludes_zero": true
+      },
+      {
+        "pair": "C vs E",
+        "model": "qwen3.6:27b",
+        "drop": -3,
+        "ci": [
+          -10,
+          2
+        ],
+        "excludes_zero": false
+      }
+    ]
+  }
+}
