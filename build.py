@@ -459,7 +459,7 @@ function matrix(per, by){
   // Sequential single-hue ramp, light to dark, house blue. Not a rainbow, no diverging midpoint.
   const RAMP = ["#ebf8ff","#bee3f8","#90cdf4","#63b3ed","#4299e1","#3182ce","#2b6cb0","#2c5282","#1a365d"];
   const col = v => v === null ? "#fff" : RAMP[Math.min(8, Math.floor(v / 100 * 9))];
-  const ink = v => v !== null && v >= 45 ? "#fff" : "var(--body)";
+  const ink = v => RAMP.indexOf(col(v)) >= 6 ? "#fff" : "#000";
 
   document.getElementById("mx").innerHTML =
     `<thead><tr><th class="rowh">applied to &rarr;</th>` +
