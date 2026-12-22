@@ -3,7 +3,7 @@
 *This work was produced through an AI-assisted workflow directed and reviewed
 by the author.*
 
-NM AI Research · ORCID 0009-0003-4213-7769 · Version 1.1 · CC BY 4.0
+NMAI Research · ORCID 0009-0003-4213-7769 · Version 1.1 · CC BY 4.0
 
 Purpose: provide the corrected working paper, stored outputs, calculation scripts and entropy explorer for the numeric-extraction study.
 
