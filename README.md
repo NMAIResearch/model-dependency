@@ -1,6 +1,6 @@
 # The Model Is a Dependency
 
-**No longer kept up, since 23 December 2026.** The models tested here are old by now, and we know of faults. The main one: the finding that CSV without thousands commas gives fewer misattributions does not hold, because our scoring program read two neighbouring cells as one number. Also, the claim that an aligned grid beats pipes on every model that makes enough errors to order was never tested, and the AUC of 0.422 rests on values that probably do not belong to the numbers.
+**No longer kept up, since 23 December 2026.** The models tested here are old by now, and there are known faults. The main one: the finding that CSV without thousands commas gives fewer misattributions does not hold, because NMAI Research's scoring program read two neighbouring cells as one number. Also, the claim that an aligned grid beats pipes on every model that makes enough errors to order was never tested, and the AUC of 0.422 rests on values that probably do not belong to the numbers.
 
 *This work was produced through an AI-assisted workflow directed and reviewed
 by the author.*
